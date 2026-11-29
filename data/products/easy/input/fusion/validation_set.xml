@@ -1,0 +1,2203 @@
+<?xml version='1.0' encoding='utf-8'?>
+<products>
+  <product>
+    <source_ids>products_1_66284906,products_2_94735407,products_3_94836578,products_4_95303225</source_ids>
+    <brand provenance="products_1_66284906+products_2_94735407+products_3_94836578+products_4_95303225">ADATA</brand>
+    <model provenance="products_1_66284906+products_2_94735407+products_3_94836578+products_4_95303225">UV128 Dashdrive Retractable</model>
+    <model_number provenance="products_1_66284906+products_2_94735407+products_3_94836578+products_4_95303225">AUV128-32G-RBE</model_number>
+    <product_type provenance="products_1_66284906+products_2_94735407+products_3_94836578+products_4_95303225">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_66284906+products_2_94735407+products_3_94836578+products_4_95303225">64.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_66284906+products_2_94735407+products_3_94836578+products_4_95303225">90.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_66284906+products_2_94735407+products_3_94836578+products_4_95303225">40.0</write_speed_mb_s>
+    <bus_type provenance="products_1_66284906+products_2_94735407+products_3_94836578+products_4_95303225">USB 3.0</bus_type>
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="products_1_66284906+products_2_94735407+products_3_94836578+products_4_95303225">20.0</width_mm>
+    <length_mm provenance="products_1_66284906+products_2_94735407+products_3_94836578+products_4_95303225">60.0</length_mm>
+    <height_mm provenance="products_1_66284906+products_2_94735407+products_3_94836578+products_4_95303225">9.0</height_mm>
+    <weight_g provenance="products_1_66284906+products_2_94735407+products_3_94836578+products_4_95303225">10.0</weight_g>
+    <storage_connection_type provenance="" v2_removed="v2a-absent" />
+    <memory_type provenance="" />
+    <color provenance="products_1_66284906+products_2_94735407+products_3_94836578+products_4_95303225">Black/Blue</color>
+    <form_factor provenance="" />
+  </product>
+  <product>
+    <source_ids>products_1_94807470,products_2_27226970,products_3_78086660,products_4_79085544</source_ids>
+    <brand provenance="products_1_94807470+products_2_27226970+products_3_78086660+products_4_79085544">ADATA</brand>
+    <model provenance="products_1_94807470+products_2_27226970+products_3_78086660+products_4_79085544">DashDrive Series UV128</model>
+    <model_number provenance="products_1_94807470+products_2_27226970+products_3_78086660+products_4_79085544">AUV128-32G-RBE</model_number>
+    <product_type provenance="products_1_94807470+products_2_27226970+products_3_78086660+products_4_79085544">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_94807470+products_2_27226970+products_3_78086660+products_4_79085544">32.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_94807470+products_2_27226970+products_3_78086660+products_4_79085544">90.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_94807470+products_2_27226970+products_3_78086660+products_4_79085544">40.0</write_speed_mb_s>
+    <bus_type provenance="products_1_94807470+products_2_27226970+products_3_78086660+products_4_79085544">USB 3.0</bus_type>
+    <interface_type provenance="products_1_94807470+products_2_27226970+products_3_78086660+products_4_79085544">USB Type-A</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" v2_removed="v2a-absent" />
+    <memory_type provenance="" />
+    <color provenance="products_1_94807470+products_2_27226970+products_3_78086660+products_4_79085544">Black/Blue</color>
+    <form_factor provenance="" />
+  </product>
+  <product>
+    <source_ids>products_1_72380436,products_2_86677460,products_3_18207118,products_4_24687585</source_ids>
+    <brand provenance="products_1_72380436+products_2_86677460+products_3_18207118+products_4_24687585">Moweek</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="" />
+    <product_type provenance="products_1_72380436+products_2_86677460+products_3_18207118+products_4_24687585">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_72380436+products_2_86677460+products_3_18207118+products_4_24687585">128.0</storage_gb>
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="products_1_72380436+products_2_86677460+products_3_18207118+products_4_24687585">USB 2.0</bus_type>
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2b-unwinnable" />
+    <storage_connection_type provenance="" v2_removed="v2a-absent" />
+    <memory_type provenance="" />
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" />
+  </product>
+  <product>
+    <source_ids>products_1_24673290,products_2_14997181,products_3_18997869,products_4_22519203</source_ids>
+    <brand provenance="products_1_24673290+products_2_14997181+products_3_18997869+products_4_22519203">Biyetimi</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="" v2_removed="v2a-absent" />
+    <product_type provenance="products_1_24673290+products_2_14997181+products_3_18997869+products_4_22519203">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_24673290+products_2_14997181+products_3_18997869+products_4_22519203">64.0</storage_gb>
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="products_1_24673290+products_2_14997181+products_3_18997869+products_4_22519203">USB 2.0</bus_type>
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" />
+    <storage_connection_type provenance="" v2_removed="v2a-absent" />
+    <memory_type provenance="" />
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" />
+  </product>
+  <product>
+    <source_ids>products_1_73035052,products_2_5992480,products_3_10627843,products_4_15081125</source_ids>
+    <brand provenance="products_1_73035052+products_2_5992480+products_3_10627843+products_4_15081125">Wansenda</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="" v2_removed="v2a-absent" />
+    <product_type provenance="products_1_73035052+products_2_5992480+products_3_10627843+products_4_15081125">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="" v2_removed="v2a-absent" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="products_1_73035052+products_2_5992480+products_3_10627843+products_4_15081125">USB 3.0</bus_type>
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" v2_removed="v2a-absent" />
+    <memory_type provenance="" />
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" />
+  </product>
+  <product>
+    <source_ids>products_1_16479164,products_2_21730806,products_3_25774360,products_4_40216773</source_ids>
+    <brand provenance="products_1_16479164+products_2_21730806+products_3_25774360+products_4_40216773">Sandisk</brand>
+    <model provenance="products_1_16479164+products_2_21730806+products_3_25774360+products_4_40216773">iXpand Flash Drive</model>
+    <model_number provenance="products_1_16479164+products_2_21730806+products_3_25774360+products_4_40216773">SDIX30C-032G-GN6NN</model_number>
+    <product_type provenance="products_1_16479164+products_2_21730806+products_3_25774360+products_4_40216773">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_16479164+products_2_21730806+products_3_25774360+products_4_40216773">32.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_16479164+products_2_21730806+products_3_25774360+products_4_40216773">20.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_16479164+products_2_21730806+products_3_25774360+products_4_40216773">5.0</write_speed_mb_s>
+    <bus_type provenance="products_1_16479164+products_2_21730806+products_3_25774360+products_4_40216773">USB 3.0</bus_type>
+    <interface_type provenance="products_1_16479164+products_2_21730806+products_3_25774360+products_4_40216773">USB Type-A and Lightning</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" v2_removed="v2a-absent" />
+    <memory_type provenance="" />
+    <color provenance="products_1_16479164+products_2_21730806+products_3_25774360+products_4_40216773">Silver/Black</color>
+    <form_factor provenance="" />
+  </product>
+  <product>
+    <source_ids>products_1_27965637,products_2_37065189,products_3_39434551,products_4_64958976</source_ids>
+    <brand provenance="products_1_27965637+products_2_37065189+products_3_39434551+products_4_64958976">Kingston</brand>
+    <model provenance="products_1_27965637+products_2_37065189+products_3_39434551+products_4_64958976">DataTraveler MicroDuo 3C</model>
+    <model_number provenance="products_1_27965637+products_2_37065189+products_3_39434551+products_4_64958976">DTDUO3C/64GB</model_number>
+    <product_type provenance="products_1_27965637+products_2_37065189+products_3_39434551+products_4_64958976">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_27965637+products_2_37065189+products_3_39434551+products_4_64958976">64.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_27965637+products_2_37065189+products_3_39434551+products_4_64958976">100.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_27965637+products_2_37065189+products_3_39434551+products_4_64958976">15.0</write_speed_mb_s>
+    <bus_type provenance="products_1_27965637+products_2_37065189+products_3_39434551+products_4_64958976">USB 3.0</bus_type>
+    <interface_type provenance="products_1_27965637+products_2_37065189+products_3_39434551+products_4_64958976">USB Type-A / USB Type-C</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" v2_removed="v2b-unwinnable" />
+    <memory_type provenance="" />
+    <color provenance="" v2_removed="v2b-unwinnable" />
+    <form_factor provenance="" />
+  </product>
+  <product>
+    <source_ids>products_1_24038266,products_2_68662600,products_3_98078792,products_4_8387407</source_ids>
+    <brand provenance="products_1_24038266+products_2_68662600+products_3_98078792+products_4_8387407">ADATA</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_24038266+products_2_68662600+products_3_98078792+products_4_8387407">AS102P-32G-RGY</model_number>
+    <product_type provenance="products_1_24038266+products_2_68662600+products_3_98078792+products_4_8387407">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_24038266+products_2_68662600+products_3_98078792+products_4_8387407">32.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_24038266+products_2_68662600+products_3_98078792+products_4_8387407">100.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_24038266+products_2_68662600+products_3_98078792+products_4_8387407">50.0</write_speed_mb_s>
+    <bus_type provenance="products_1_24038266+products_2_68662600+products_3_98078792+products_4_8387407">USB 3.0</bus_type>
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" v2_removed="v2a-absent" />
+    <memory_type provenance="" />
+    <color provenance="products_1_24038266+products_2_68662600+products_3_98078792+products_4_8387407">Titanium Gray</color>
+    <form_factor provenance="" />
+  </product>
+  <product>
+    <source_ids>products_1_7871781,products_2_52338887,products_3_89550243</source_ids>
+    <brand provenance="products_1_7871781+products_2_52338887+products_3_89550243">ADATA</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_7871781+products_2_52338887+products_3_89550243">AC008-64G-RWE</model_number>
+    <product_type provenance="products_1_7871781+products_2_52338887+products_3_89550243">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_7871781+products_2_52338887+products_3_89550243">64.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="products_1_7871781+products_2_52338887+products_3_89550243">USB 2.0</bus_type>
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" v2_removed="v2a-absent" />
+    <memory_type provenance="" />
+    <color provenance="products_1_7871781+products_2_52338887+products_3_89550243">Blue/White</color>
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_85544471,products_2_82620263,products_3_5537930,products_4_24048664</source_ids>
+    <brand provenance="products_1_85544471+products_2_82620263+products_3_5537930+products_4_24048664">Qixing</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="" v2_removed="v2a-absent" />
+    <product_type provenance="products_1_85544471+products_2_82620263+products_3_5537930+products_4_24048664">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_85544471+products_2_82620263+products_3_5537930+products_4_24048664">32.0</storage_gb>
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="products_1_85544471+products_2_82620263+products_3_5537930+products_4_24048664">USB 2.0</bus_type>
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" />
+    <length_mm provenance="" />
+    <height_mm provenance="" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" v2_removed="v2a-absent" />
+    <memory_type provenance="" />
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" />
+  </product>
+  <product>
+    <source_ids>products_1_23694723,products_2_28963007,products_3_61198101,products_4_94651152</source_ids>
+    <brand provenance="products_1_23694723+products_2_28963007+products_3_61198101+products_4_94651152">Kingston</brand>
+    <model provenance="products_1_23694723+products_2_28963007+products_3_61198101+products_4_94651152">DataTraveler DTIG4</model>
+    <model_number provenance="products_1_23694723+products_2_28963007+products_3_61198101+products_4_94651152">DTIG4/8GB</model_number>
+    <product_type provenance="products_1_23694723+products_2_28963007+products_3_61198101+products_4_94651152">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_23694723+products_2_28963007+products_3_61198101+products_4_94651152">8.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="products_1_23694723+products_2_28963007+products_3_61198101+products_4_94651152">USB 3.0</bus_type>
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_23694723+products_2_28963007+products_3_61198101+products_4_94651152">USB Type-A</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="products_1_23694723+products_2_28963007+products_3_61198101+products_4_94651152">White/Yellow</color>
+    <form_factor provenance="" />
+  </product>
+  <product>
+    <source_ids>products_1_3957588,products_2_31237395,products_3_31447687,products_4_52499748</source_ids>
+    <brand provenance="products_1_3957588+products_2_31237395+products_3_31447687+products_4_52499748">Kingston</brand>
+    <model provenance="products_1_3957588+products_2_31237395+products_3_31447687+products_4_52499748">DataTraveler MicroDuo 3C</model>
+    <model_number provenance="products_1_3957588+products_2_31237395+products_3_31447687+products_4_52499748">DTDUO3C/32GB</model_number>
+    <product_type provenance="products_1_3957588+products_2_31237395+products_3_31447687+products_4_52499748">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_3957588+products_2_31237395+products_3_31447687+products_4_52499748">32.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_3957588+products_2_31237395+products_3_31447687+products_4_52499748">100.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_3957588+products_2_31237395+products_3_31447687+products_4_52499748">15.0</write_speed_mb_s>
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="products_1_3957588+products_2_31237395+products_3_31447687+products_4_52499748">USB Type-A / USB Type-C</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" v2_removed="v2b-unwinnable" />
+    <memory_type provenance="" />
+    <color provenance="products_1_3957588+products_2_31237395+products_3_31447687+products_4_52499748">Silver</color>
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_2237933,products_2_7582500,products_3_5160662</source_ids>
+    <brand provenance="products_1_2237933+products_2_7582500+products_3_5160662">Kingston</brand>
+    <model provenance="products_1_2237933+products_2_7582500+products_3_5160662">DataTraveler Elite G2</model>
+    <model_number provenance="products_1_2237933+products_2_7582500+products_3_5160662">DTEG2/64GB</model_number>
+    <product_type provenance="products_1_2237933+products_2_7582500+products_3_5160662">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_2237933+products_2_7582500+products_3_5160662">64.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_2237933+products_2_7582500+products_3_5160662">180.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_2237933+products_2_7582500+products_3_5160662">70.0</write_speed_mb_s>
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="products_1_2237933+products_2_7582500+products_3_5160662">USB Type-A</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_2237933+products_2_7582500+products_3_5160662">USB Type-A</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="products_1_2237933+products_2_7582500+products_3_5160662">Black</color>
+    <form_factor provenance="" />
+  </product>
+  <product>
+    <source_ids>products_1_13600999,products_2_88687859</source_ids>
+    <brand provenance="products_1_13600999+products_2_88687859">Sandisk</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_13600999+products_2_88687859">SDDDC3-256G-G46</model_number>
+    <product_type provenance="products_1_13600999+products_2_88687859">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_13600999+products_2_88687859">256.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2b-unwinnable" />
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="products_1_13600999+products_2_88687859">USB 3.0</bus_type>
+    <interface_type provenance="products_1_13600999+products_2_88687859">USB Type-A and Type-C</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" v2_removed="v2b-unwinnable" />
+    <memory_type provenance="" />
+    <color provenance="products_1_13600999+products_2_88687859">Black</color>
+    <form_factor provenance="" />
+  </product>
+  <product>
+    <source_ids>products_1_18451047,products_2_54361651,products_3_80768725</source_ids>
+    <brand provenance="products_1_18451047+products_2_54361651+products_3_80768725">Sandisk</brand>
+    <model provenance="products_1_18451047+products_2_54361651+products_3_80768725">ULTRA FLAIR</model>
+    <model_number provenance="" v2_removed="v2b-unwinnable" />
+    <product_type provenance="products_1_18451047+products_2_54361651+products_3_80768725">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_18451047+products_2_54361651+products_3_80768725">32.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_18451047+products_2_54361651+products_3_80768725">150.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="products_1_18451047+products_2_54361651+products_3_80768725">USB 3.0</bus_type>
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" v2_removed="v2a-absent" />
+    <memory_type provenance="" />
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_84278896,products_2_4557639,products_3_51601254,products_4_69971378</source_ids>
+    <brand provenance="products_1_84278896+products_2_4557639+products_3_51601254+products_4_69971378">Sandisk</brand>
+    <model provenance="products_1_84278896+products_2_4557639+products_3_51601254+products_4_69971378">iXpand Flash Drive Go</model>
+    <model_number provenance="products_1_84278896+products_2_4557639+products_3_51601254+products_4_69971378">SDIX60N-128G-GN6NE</model_number>
+    <product_type provenance="products_1_84278896+products_2_4557639+products_3_51601254+products_4_69971378">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_84278896+products_2_4557639+products_3_51601254+products_4_69971378">128.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="products_1_84278896+products_2_4557639+products_3_51601254+products_4_69971378">USB 3.0</bus_type>
+    <interface_type provenance="products_1_84278896+products_2_4557639+products_3_51601254+products_4_69971378">USB Type-A and Lightning</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" v2_removed="v2a-absent" />
+    <memory_type provenance="" />
+    <color provenance="" v2_removed="v2b-unwinnable" />
+    <form_factor provenance="" />
+  </product>
+  <product>
+    <source_ids>products_1_70026799,products_2_8846424,products_3_17471458,products_4_20551993</source_ids>
+    <brand provenance="products_1_70026799+products_2_8846424+products_3_17471458+products_4_20551993">Kingston</brand>
+    <model provenance="products_1_70026799+products_2_8846424+products_3_17471458+products_4_20551993">DataTraveler 80</model>
+    <model_number provenance="products_1_70026799+products_2_8846424+products_3_17471458+products_4_20551993">DT80/32GB</model_number>
+    <product_type provenance="products_1_70026799+products_2_8846424+products_3_17471458+products_4_20551993">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_70026799+products_2_8846424+products_3_17471458+products_4_20551993">32.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_70026799+products_2_8846424+products_3_17471458+products_4_20551993">200.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="products_1_70026799+products_2_8846424+products_3_17471458+products_4_20551993">USB 3.0</bus_type>
+    <interface_type provenance="products_1_70026799+products_2_8846424+products_3_17471458+products_4_20551993">USB Type-C</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_70026799+products_2_8846424+products_3_17471458+products_4_20551993">USB Type-C</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="products_1_70026799+products_2_8846424+products_3_17471458+products_4_20551993">Black/Silver</color>
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_13163468,products_2_22689923,products_3_17406325,products_4_23589087</source_ids>
+    <brand provenance="products_1_13163468+products_2_22689923+products_3_17406325+products_4_23589087">Kingston</brand>
+    <model provenance="products_1_13163468+products_2_22689923+products_3_17406325+products_4_23589087">DataTraveler MicroDuo OTG</model>
+    <model_number provenance="products_1_13163468+products_2_22689923+products_3_17406325+products_4_23589087">DTDUO3/64GB</model_number>
+    <product_type provenance="products_1_13163468+products_2_22689923+products_3_17406325+products_4_23589087">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_13163468+products_2_22689923+products_3_17406325+products_4_23589087">64.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_13163468+products_2_22689923+products_3_17406325+products_4_23589087">70.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_13163468+products_2_22689923+products_3_17406325+products_4_23589087">15.0</write_speed_mb_s>
+    <bus_type provenance="products_1_13163468+products_2_22689923+products_3_17406325+products_4_23589087">USB 3.0</bus_type>
+    <interface_type provenance="products_1_13163468+products_2_22689923+products_3_17406325+products_4_23589087">USB Type-A and Micro-USB</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" v2_removed="v2a-absent" />
+    <memory_type provenance="" />
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" />
+  </product>
+  <product>
+    <source_ids>products_1_12424905,products_2_23846849,products_3_96863812</source_ids>
+    <brand provenance="products_1_12424905+products_2_23846849+products_3_96863812">Sandisk</brand>
+    <model provenance="products_1_12424905+products_2_23846849+products_3_96863812">iXpand Flash Drive</model>
+    <model_number provenance="products_1_12424905+products_2_23846849+products_3_96863812">SDIX30C-128G-GN6NE</model_number>
+    <product_type provenance="products_1_12424905+products_2_23846849+products_3_96863812">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_12424905+products_2_23846849+products_3_96863812">128.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="products_1_12424905+products_2_23846849+products_3_96863812">USB 3.0</bus_type>
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="products_1_12424905+products_2_23846849+products_3_96863812">5.4</weight_g>
+    <storage_connection_type provenance="" v2_removed="v2a-absent" />
+    <memory_type provenance="" />
+    <color provenance="products_1_12424905+products_2_23846849+products_3_96863812">Black/Silver</color>
+    <form_factor provenance="" />
+  </product>
+  <product>
+    <source_ids>products_1_16849538,products_2_36176263,products_3_61906477</source_ids>
+    <brand provenance="products_1_16849538+products_2_36176263+products_3_61906477">Kingston</brand>
+    <model provenance="products_1_16849538+products_2_36176263+products_3_61906477">DataTraveler Locker+ G3</model>
+    <model_number provenance="" v2_removed="v2a-absent" />
+    <product_type provenance="products_1_16849538+products_2_36176263+products_3_61906477">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_16849538+products_2_36176263+products_3_61906477">64.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_16849538+products_2_36176263+products_3_61906477">135.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_16849538+products_2_36176263+products_3_61906477">40.0</write_speed_mb_s>
+    <bus_type provenance="products_1_16849538+products_2_36176263+products_3_61906477">USB 3.0</bus_type>
+    <interface_type provenance="products_1_16849538+products_2_36176263+products_3_61906477">USB Type-A</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_16849538+products_2_36176263+products_3_61906477">USB Type-A</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" v2_removed="v2b-unwinnable" />
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_65837616,products_2_69985226</source_ids>
+    <brand provenance="products_1_65837616+products_2_69985226">ADATA</brand>
+    <model provenance="products_1_65837616+products_2_69985226">Classic C008</model>
+    <model_number provenance="" />
+    <product_type provenance="products_1_65837616+products_2_69985226">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_65837616+products_2_69985226">16.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="" v2_removed="v2a-absent" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" v2_removed="v2a-absent" />
+    <memory_type provenance="" />
+    <color provenance="products_1_65837616+products_2_69985226">White/Blue</color>
+    <form_factor provenance="" />
+  </product>
+  <product>
+    <source_ids>products_1_12049659,products_2_69277053,products_3_50802898,products_4_80286980</source_ids>
+    <brand provenance="products_1_12049659+products_2_69277053+products_3_50802898+products_4_80286980">Wansenda</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="" v2_removed="v2a-absent" />
+    <product_type provenance="products_1_12049659+products_2_69277053+products_3_50802898+products_4_80286980">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="" v2_removed="v2b-unwinnable" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="products_1_12049659+products_2_69277053+products_3_50802898+products_4_80286980">USB 3.0</bus_type>
+    <interface_type provenance="products_1_12049659+products_2_69277053+products_3_50802898+products_4_80286980">USB Type-A and USB Type-C</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" v2_removed="v2b-unwinnable" />
+    <memory_type provenance="" />
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" />
+  </product>
+  <product>
+    <source_ids>products_1_86835292,products_2_95926675,products_3_53357791,products_4_43921466</source_ids>
+    <brand provenance="products_1_86835292+products_2_95926675+products_3_53357791+products_4_43921466">Kingston</brand>
+    <model provenance="products_1_86835292+products_2_95926675+products_3_53357791+products_4_43921466">DataTraveler SE9 G2</model>
+    <model_number provenance="" v2_removed="v2b-unwinnable" />
+    <product_type provenance="products_1_86835292+products_2_95926675+products_3_53357791+products_4_43921466">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_86835292+products_2_95926675+products_3_53357791+products_4_43921466">16.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="products_1_86835292+products_2_95926675+products_3_53357791+products_4_43921466">USB 3.0</bus_type>
+    <interface_type provenance="products_1_86835292+products_2_95926675+products_3_53357791+products_4_43921466">USB Type-A</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_86835292+products_2_95926675+products_3_53357791+products_4_43921466">USB Type-A</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="products_1_86835292+products_2_95926675+products_3_53357791+products_4_43921466">Silver</color>
+    <form_factor provenance="" />
+  </product>
+  <product>
+    <source_ids>products_1_1252810,products_2_3708141,products_3_22646558,products_4_60975501</source_ids>
+    <brand provenance="products_1_1252810+products_2_3708141+products_3_22646558+products_4_60975501">Kingston</brand>
+    <model provenance="products_1_1252810+products_2_3708141+products_3_22646558+products_4_60975501">DataTraveler SE9</model>
+    <model_number provenance="" v2_removed="v2a-absent" />
+    <product_type provenance="products_1_1252810+products_2_3708141+products_3_22646558+products_4_60975501">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_1252810+products_2_3708141+products_3_22646558+products_4_60975501">16.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="products_1_1252810+products_2_3708141+products_3_22646558+products_4_60975501">USB 2.0</bus_type>
+    <interface_type provenance="products_1_1252810+products_2_3708141+products_3_22646558+products_4_60975501">USB Type-A</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_1252810+products_2_3708141+products_3_22646558+products_4_60975501">USB Type-A</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="products_1_1252810+products_2_3708141+products_3_22646558+products_4_60975501">Silver</color>
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_16588524,products_2_33848192,products_3_82272597</source_ids>
+    <brand provenance="products_1_16588524+products_2_33848192+products_3_82272597">Sandisk</brand>
+    <model provenance="products_1_16588524+products_2_33848192+products_3_82272597">iXpand Flash Drive</model>
+    <model_number provenance="products_1_16588524+products_2_33848192+products_3_82272597">SDIX30C-016G-GN6NN</model_number>
+    <product_type provenance="products_1_16588524+products_2_33848192+products_3_82272597">USB_STICK</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_16588524+products_2_33848192+products_3_82272597">16.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2b-unwinnable" />
+    <write_speed_mb_s provenance="products_1_16588524+products_2_33848192+products_3_82272597">53.0</write_speed_mb_s>
+    <bus_type provenance="products_1_16588524+products_2_33848192+products_3_82272597">USB 3.0</bus_type>
+    <interface_type provenance="products_1_16588524+products_2_33848192+products_3_82272597">USB Type-A and Lightning</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_16588524+products_2_33848192+products_3_82272597">USB Type-A and Lightning</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" v2_removed="v2b-unwinnable" />
+    <form_factor provenance="" />
+  </product>
+  <product>
+    <source_ids>products_1_21663730,products_2_58710753,products_3_18175862,products_4_50360533</source_ids>
+    <brand provenance="" v2_removed="v2b-unwinnable" />
+    <model provenance="" />
+    <model_number provenance="products_1_21663730+products_2_58710753+products_3_18175862+products_4_50360533">759208-B21</model_number>
+    <product_type provenance="products_1_21663730+products_2_58710753+products_3_18175862+products_4_50360533">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_21663730+products_2_58710753+products_3_18175862+products_4_50360533">300.0</storage_gb>
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="products_1_21663730+products_2_58710753+products_3_18175862+products_4_50360533">SAS</bus_type>
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_21663730+products_2_58710753+products_3_18175862+products_4_50360533">2.5-inch SAS</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_21663730+products_2_58710753+products_3_18175862+products_4_50360533">2.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_14296399,products_2_51932172,products_3_47613152,products_4_51893803</source_ids>
+    <brand provenance="" v2_removed="v2b-unwinnable" />
+    <model provenance="products_1_14296399+products_2_51932172+products_3_47613152+products_4_51893803">Dual Port Enterprise</model>
+    <model_number provenance="products_1_14296399+products_2_51932172+products_3_47613152+products_4_51893803">619291-B21</model_number>
+    <product_type provenance="products_1_14296399+products_2_51932172+products_3_47613152+products_4_51893803">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_14296399+products_2_51932172+products_3_47613152+products_4_51893803">900.0</storage_gb>
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="products_1_14296399+products_2_51932172+products_3_47613152+products_4_51893803">SAS</bus_type>
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_14296399+products_2_51932172+products_3_47613152+products_4_51893803">2.5-inch SAS</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_14296399+products_2_51932172+products_3_47613152+products_4_51893803">2.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_21446102,products_2_25776315</source_ids>
+    <brand provenance="products_1_21446102+products_2_25776315">Western Digital</brand>
+    <model provenance="products_1_21446102+products_2_25776315">My Passport</model>
+    <model_number provenance="products_1_21446102+products_2_25776315">WDBYNN0010BWT-WESN</model_number>
+    <product_type provenance="products_1_21446102+products_2_25776315">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_21446102+products_2_25776315">1000.0</storage_gb>
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" v2_removed="v2a-absent" />
+    <memory_type provenance="" />
+    <color provenance="products_1_21446102+products_2_25776315">White</color>
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_71883742,products_2_75172014,products_3_29257602,products_4_45372457</source_ids>
+    <brand provenance="products_1_71883742+products_2_75172014+products_3_29257602+products_4_45372457">Western Digital</brand>
+    <model provenance="products_1_71883742+products_2_75172014+products_3_29257602+products_4_45372457">WD Red</model>
+    <model_number provenance="" v2_removed="v2b-unwinnable" />
+    <product_type provenance="products_1_71883742+products_2_75172014+products_3_29257602+products_4_45372457">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_71883742+products_2_75172014+products_3_29257602+products_4_45372457">10000.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="products_1_71883742+products_2_75172014+products_3_29257602+products_4_45372457">SATA</bus_type>
+    <interface_type provenance="products_1_71883742+products_2_75172014+products_3_29257602+products_4_45372457">SATA III</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_71883742+products_2_75172014+products_3_29257602+products_4_45372457">3.5-inch SATA</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="products_1_71883742+products_2_75172014+products_3_29257602+products_4_45372457">3.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_95573755,products_2_42633194,products_3_26401991,products_4_65070554</source_ids>
+    <brand provenance="products_1_95573755+products_2_42633194+products_3_26401991+products_4_65070554">Seagate</brand>
+    <model provenance="products_1_95573755+products_2_42633194+products_3_26401991+products_4_65070554">Constellation ES.3</model>
+    <model_number provenance="products_1_95573755+products_2_42633194+products_3_26401991+products_4_65070554">ST2000NM0023</model_number>
+    <product_type provenance="products_1_95573755+products_2_42633194+products_3_26401991+products_4_65070554">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_95573755+products_2_42633194+products_3_26401991+products_4_65070554">2000.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="products_1_95573755+products_2_42633194+products_3_26401991+products_4_65070554">SAS</bus_type>
+    <interface_type provenance="products_1_95573755+products_2_42633194+products_3_26401991+products_4_65070554">SAS 6G</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2b-unwinnable" />
+    <storage_connection_type provenance="products_1_95573755+products_2_42633194+products_3_26401991+products_4_65070554">3.5-inch SAS</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="products_1_95573755+products_2_42633194+products_3_26401991+products_4_65070554">3.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_47930825,products_2_61698087,products_3_693299,products_4_4601555</source_ids>
+    <brand provenance="products_1_47930825+products_2_61698087+products_3_693299+products_4_4601555">Western Digital</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_47930825+products_2_61698087+products_3_693299+products_4_4601555">WD101EFAX</model_number>
+    <product_type provenance="products_1_47930825+products_2_61698087+products_3_693299+products_4_4601555">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_47930825+products_2_61698087+products_3_693299+products_4_4601555">10000.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="products_1_47930825+products_2_61698087+products_3_693299+products_4_4601555">SATA</bus_type>
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_47930825+products_2_61698087+products_3_693299+products_4_4601555">3.5-inch SATA</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="products_1_47930825+products_2_61698087+products_3_693299+products_4_4601555">3.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_98624308,products_2_38470155,products_3_82337278</source_ids>
+    <brand provenance="products_1_98624308+products_2_38470155+products_3_82337278">Western Digital</brand>
+    <model provenance="products_1_98624308+products_2_38470155+products_3_82337278">WD Black</model>
+    <model_number provenance="products_1_98624308+products_2_38470155+products_3_82337278">WD2003FZEX</model_number>
+    <product_type provenance="products_1_98624308+products_2_38470155+products_3_82337278">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_98624308+products_2_38470155+products_3_82337278">2000.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="products_1_98624308+products_2_38470155+products_3_82337278">SATA</bus_type>
+    <interface_type provenance="products_1_98624308+products_2_38470155+products_3_82337278">SATA III</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_98624308+products_2_38470155+products_3_82337278">3.5-inch SATA</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="products_1_98624308+products_2_38470155+products_3_82337278">Black</color>
+    <form_factor provenance="products_1_98624308+products_2_38470155+products_3_82337278">3.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_97905619,products_2_37669303,products_3_66040433,products_4_9556599</source_ids>
+    <brand provenance="products_1_97905619+products_2_37669303+products_3_66040433+products_4_9556599">Toshiba</brand>
+    <model provenance="products_1_97905619+products_2_37669303+products_3_66040433+products_4_9556599">MG08 Series</model>
+    <model_number provenance="" v2_removed="v2b-unwinnable" />
+    <product_type provenance="products_1_97905619+products_2_37669303+products_3_66040433+products_4_9556599">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_97905619+products_2_37669303+products_3_66040433+products_4_9556599">16000.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="products_1_97905619+products_2_37669303+products_3_66040433+products_4_9556599">SATA</bus_type>
+    <interface_type provenance="products_1_97905619+products_2_37669303+products_3_66040433+products_4_9556599">SATA III</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="products_1_97905619+products_2_37669303+products_3_66040433+products_4_9556599">26.1</height_mm>
+    <weight_g provenance="products_1_97905619+products_2_37669303+products_3_66040433+products_4_9556599">720.0</weight_g>
+    <storage_connection_type provenance="products_1_97905619+products_2_37669303+products_3_66040433+products_4_9556599">3.5-inch SATA</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_97905619+products_2_37669303+products_3_66040433+products_4_9556599">3.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_48281373,products_2_91504889,products_3_58718563,products_4_68607451</source_ids>
+    <brand provenance="products_1_48281373+products_2_91504889+products_3_58718563+products_4_68607451">Seagate</brand>
+    <model provenance="products_1_48281373+products_2_91504889+products_3_58718563+products_4_68607451">Cheetah 15K.7</model>
+    <model_number provenance="products_1_48281373+products_2_91504889+products_3_58718563+products_4_68607451">ST3300657SS</model_number>
+    <product_type provenance="products_1_48281373+products_2_91504889+products_3_58718563+products_4_68607451">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_48281373+products_2_91504889+products_3_58718563+products_4_68607451">300.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="products_1_48281373+products_2_91504889+products_3_58718563+products_4_68607451">SAS</bus_type>
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="products_1_48281373+products_2_91504889+products_3_58718563+products_4_68607451">101.6</width_mm>
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="products_1_48281373+products_2_91504889+products_3_58718563+products_4_68607451">25.4</height_mm>
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_48281373+products_2_91504889+products_3_58718563+products_4_68607451">3.5-inch SAS</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_48281373+products_2_91504889+products_3_58718563+products_4_68607451">3.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_87572356,products_2_5623956,products_3_30114774,products_4_31966474</source_ids>
+    <brand provenance="" v2_removed="v2b-unwinnable" />
+    <model provenance="" />
+    <model_number provenance="products_1_87572356+products_2_5623956+products_3_30114774+products_4_31966474">652564-B21</model_number>
+    <product_type provenance="products_1_87572356+products_2_5623956+products_3_30114774+products_4_31966474">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_87572356+products_2_5623956+products_3_30114774+products_4_31966474">300.0</storage_gb>
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="products_1_87572356+products_2_5623956+products_3_30114774+products_4_31966474">SAS</bus_type>
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_87572356+products_2_5623956+products_3_30114774+products_4_31966474">2.5-inch SAS</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_87572356+products_2_5623956+products_3_30114774+products_4_31966474">2.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_82091590,products_2_97351682,products_3_52720711,products_4_62327624</source_ids>
+    <brand provenance="products_1_82091590+products_2_97351682+products_3_52720711+products_4_62327624">Seagate</brand>
+    <model provenance="products_1_82091590+products_2_97351682+products_3_52720711+products_4_62327624">Cheetah 15K.7</model>
+    <model_number provenance="products_1_82091590+products_2_97351682+products_3_52720711+products_4_62327624">ST3600057SS</model_number>
+    <product_type provenance="products_1_82091590+products_2_97351682+products_3_52720711+products_4_62327624">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_82091590+products_2_97351682+products_3_52720711+products_4_62327624">600.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="products_1_82091590+products_2_97351682+products_3_52720711+products_4_62327624">SAS</bus_type>
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_82091590+products_2_97351682+products_3_52720711+products_4_62327624">3.5-inch SAS</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_82091590+products_2_97351682+products_3_52720711+products_4_62327624">3.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_6557275,products_2_53105255,products_3_64571081</source_ids>
+    <brand provenance="" v2_removed="v2b-unwinnable" />
+    <model provenance="products_1_6557275+products_2_53105255+products_3_64571081">M3 Portable</model>
+    <model_number provenance="" v2_removed="v2a-absent" />
+    <product_type provenance="products_1_6557275+products_2_53105255+products_3_64571081">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_6557275+products_2_53105255+products_3_64571081">4000.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="products_1_6557275+products_2_53105255+products_3_64571081">USB 3.0</interface_type>
+    <width_mm provenance="products_1_6557275+products_2_53105255+products_3_64571081">82.0</width_mm>
+    <length_mm provenance="products_1_6557275+products_2_53105255+products_3_64571081">118.2</length_mm>
+    <height_mm provenance="products_1_6557275+products_2_53105255+products_3_64571081">19.85</height_mm>
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" v2_removed="v2b-unwinnable" />
+    <memory_type provenance="" />
+    <color provenance="products_1_6557275+products_2_53105255+products_3_64571081">Black</color>
+    <form_factor provenance="products_1_6557275+products_2_53105255+products_3_64571081">2.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_42551174,products_2_22018751,products_3_42008504,products_4_67818648</source_ids>
+    <brand provenance="products_1_42551174+products_2_22018751+products_3_42008504+products_4_67818648">Seagate</brand>
+    <model provenance="products_1_42551174+products_2_22018751+products_3_42008504+products_4_67818648">Constellation Es.2</model>
+    <model_number provenance="products_1_42551174+products_2_22018751+products_3_42008504+products_4_67818648">ST33000650NS</model_number>
+    <product_type provenance="products_1_42551174+products_2_22018751+products_3_42008504+products_4_67818648">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_42551174+products_2_22018751+products_3_42008504+products_4_67818648">3000.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="products_1_42551174+products_2_22018751+products_3_42008504+products_4_67818648">SATA</bus_type>
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="products_1_42551174+products_2_22018751+products_3_42008504+products_4_67818648">101.6</width_mm>
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="products_1_42551174+products_2_22018751+products_3_42008504+products_4_67818648">26.1</height_mm>
+    <weight_g provenance="" v2_removed="v2b-unwinnable" />
+    <storage_connection_type provenance="products_1_42551174+products_2_22018751+products_3_42008504+products_4_67818648">3.5-inch SATA</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_42551174+products_2_22018751+products_3_42008504+products_4_67818648">3.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_31239709,products_2_52606639,products_3_76507424,products_4_87067165</source_ids>
+    <brand provenance="products_1_31239709+products_2_52606639+products_3_76507424+products_4_87067165">Western Digital</brand>
+    <model provenance="products_1_31239709+products_2_52606639+products_3_76507424+products_4_87067165">WD Red</model>
+    <model_number provenance="products_1_31239709+products_2_52606639+products_3_76507424+products_4_87067165">WD80EFZX</model_number>
+    <product_type provenance="products_1_31239709+products_2_52606639+products_3_76507424+products_4_87067165">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_31239709+products_2_52606639+products_3_76507424+products_4_87067165">8000.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="products_1_31239709+products_2_52606639+products_3_76507424+products_4_87067165">SATA</bus_type>
+    <interface_type provenance="products_1_31239709+products_2_52606639+products_3_76507424+products_4_87067165">SATA III</interface_type>
+    <width_mm provenance="products_1_31239709+products_2_52606639+products_3_76507424+products_4_87067165">101.6</width_mm>
+    <length_mm provenance="products_1_31239709+products_2_52606639+products_3_76507424+products_4_87067165">147.0</length_mm>
+    <height_mm provenance="products_1_31239709+products_2_52606639+products_3_76507424+products_4_87067165">26.1</height_mm>
+    <weight_g provenance="" v2_removed="v2b-unwinnable" />
+    <storage_connection_type provenance="products_1_31239709+products_2_52606639+products_3_76507424+products_4_87067165">3.5-inch SATA</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="products_1_31239709+products_2_52606639+products_3_76507424+products_4_87067165">Red</color>
+    <form_factor provenance="products_1_31239709+products_2_52606639+products_3_76507424+products_4_87067165">3.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_53672855,products_2_56280047,products_3_55948609,products_4_57859900</source_ids>
+    <brand provenance="products_1_53672855+products_2_56280047+products_3_55948609+products_4_57859900">Toshiba</brand>
+    <model provenance="products_1_53672855+products_2_56280047+products_3_55948609+products_4_57859900">X300</model>
+    <model_number provenance="products_1_53672855+products_2_56280047+products_3_55948609+products_4_57859900">HDWE140EZSTA</model_number>
+    <product_type provenance="products_1_53672855+products_2_56280047+products_3_55948609+products_4_57859900">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_53672855+products_2_56280047+products_3_55948609+products_4_57859900">4000.0</storage_gb>
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="products_1_53672855+products_2_56280047+products_3_55948609+products_4_57859900">SATA</bus_type>
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="products_1_53672855+products_2_56280047+products_3_55948609+products_4_57859900">101.6</width_mm>
+    <length_mm provenance="products_1_53672855+products_2_56280047+products_3_55948609+products_4_57859900">147.0</length_mm>
+    <height_mm provenance="products_1_53672855+products_2_56280047+products_3_55948609+products_4_57859900">26.1</height_mm>
+    <weight_g provenance="products_1_53672855+products_2_56280047+products_3_55948609+products_4_57859900">720.0</weight_g>
+    <storage_connection_type provenance="products_1_53672855+products_2_56280047+products_3_55948609+products_4_57859900">3.5-inch SATA</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_53672855+products_2_56280047+products_3_55948609+products_4_57859900">3.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_47203114,products_2_86393668,products_3_35980976,products_4_85843294</source_ids>
+    <brand provenance="" v2_removed="v2b-unwinnable" />
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_47203114+products_2_86393668+products_3_35980976+products_4_85843294">872491-B21</model_number>
+    <product_type provenance="products_1_47203114+products_2_86393668+products_3_35980976+products_4_85843294">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_47203114+products_2_86393668+products_3_35980976+products_4_85843294">4000.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="products_1_47203114+products_2_86393668+products_3_35980976+products_4_85843294">SATA</bus_type>
+    <interface_type provenance="products_1_47203114+products_2_86393668+products_3_35980976+products_4_85843294">SATA III</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_47203114+products_2_86393668+products_3_35980976+products_4_85843294">3.5-inch SATA</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_47203114+products_2_86393668+products_3_35980976+products_4_85843294">3.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_28606757,products_2_1830308,products_3_5834181</source_ids>
+    <brand provenance="products_1_28606757+products_2_1830308+products_3_5834181">Western Digital</brand>
+    <model provenance="products_1_28606757+products_2_1830308+products_3_5834181">My Passport</model>
+    <model_number provenance="products_1_28606757+products_2_1830308+products_3_5834181">WDBYVG0010BBK-WESN</model_number>
+    <product_type provenance="products_1_28606757+products_2_1830308+products_3_5834181">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_28606757+products_2_1830308+products_3_5834181">1000.0</storage_gb>
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="products_1_28606757+products_2_1830308+products_3_5834181">USB 3.0</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" v2_removed="v2a-absent" />
+    <memory_type provenance="" />
+    <color provenance="products_1_28606757+products_2_1830308+products_3_5834181">Black</color>
+    <form_factor provenance="products_1_28606757+products_2_1830308+products_3_5834181">2.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_83479410,products_2_4784233,products_3_82786105</source_ids>
+    <brand provenance="" v2_removed="v2b-unwinnable" />
+    <model provenance="products_1_83479410+products_2_4784233+products_3_82786105">600GB 6G 15K 3.5" SAS DP SAS Server Hard Disk</model>
+    <model_number provenance="products_1_83479410+products_2_4784233+products_3_82786105">516828-B21</model_number>
+    <product_type provenance="products_1_83479410+products_2_4784233+products_3_82786105">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_83479410+products_2_4784233+products_3_82786105">600.0</storage_gb>
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="products_1_83479410+products_2_4784233+products_3_82786105">SAS</bus_type>
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" />
+    <storage_connection_type provenance="products_1_83479410+products_2_4784233+products_3_82786105">3.5-inch SAS</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_83479410+products_2_4784233+products_3_82786105">3.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_79539273,products_2_3427495,products_3_67086760</source_ids>
+    <brand provenance="products_1_79539273+products_2_3427495+products_3_67086760">Seagate</brand>
+    <model provenance="products_1_79539273+products_2_3427495+products_3_67086760">Constellation ES.3</model>
+    <model_number provenance="products_1_79539273+products_2_3427495+products_3_67086760">ST4000NM0023</model_number>
+    <product_type provenance="products_1_79539273+products_2_3427495+products_3_67086760">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_79539273+products_2_3427495+products_3_67086760">4000.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="products_1_79539273+products_2_3427495+products_3_67086760">SAS</bus_type>
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_79539273+products_2_3427495+products_3_67086760">3.5-inch SAS</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_79539273+products_2_3427495+products_3_67086760">3.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_18406024,products_2_41211362,products_3_91452319,products_4_3817876</source_ids>
+    <brand provenance="products_1_18406024+products_2_41211362+products_3_91452319+products_4_3817876">Seagate</brand>
+    <model provenance="products_1_18406024+products_2_41211362+products_3_91452319+products_4_3817876">Enterprise</model>
+    <model_number provenance="products_1_18406024+products_2_41211362+products_3_91452319+products_4_3817876">ST8000NM000A</model_number>
+    <product_type provenance="products_1_18406024+products_2_41211362+products_3_91452319+products_4_3817876">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_18406024+products_2_41211362+products_3_91452319+products_4_3817876">8000.0</storage_gb>
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="products_1_18406024+products_2_41211362+products_3_91452319+products_4_3817876">SATA</bus_type>
+    <interface_type provenance="products_1_18406024+products_2_41211362+products_3_91452319+products_4_3817876">SATA III</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_18406024+products_2_41211362+products_3_91452319+products_4_3817876">3.5-inch SATA</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_18406024+products_2_41211362+products_3_91452319+products_4_3817876">3.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_70715850,products_2_71688211,products_3_20462564,products_4_51881114</source_ids>
+    <brand provenance="products_1_70715850+products_2_71688211+products_3_20462564+products_4_51881114">Seagate</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_70715850+products_2_71688211+products_3_20462564+products_4_51881114">ST2000NX0253</model_number>
+    <product_type provenance="products_1_70715850+products_2_71688211+products_3_20462564+products_4_51881114">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_70715850+products_2_71688211+products_3_20462564+products_4_51881114">2000.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_70715850+products_2_71688211+products_3_20462564+products_4_51881114">136.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="products_1_70715850+products_2_71688211+products_3_20462564+products_4_51881114">SATA</bus_type>
+    <interface_type provenance="products_1_70715850+products_2_71688211+products_3_20462564+products_4_51881114">SATA III</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_70715850+products_2_71688211+products_3_20462564+products_4_51881114">2.5-inch SATA</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_70715850+products_2_71688211+products_3_20462564+products_4_51881114">2.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_23418968,products_2_35250546,products_3_56747635,products_4_74691870</source_ids>
+    <brand provenance="products_1_23418968+products_2_35250546+products_3_56747635+products_4_74691870">Seagate</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_23418968+products_2_35250546+products_3_56747635+products_4_74691870">ST4000NM0025</model_number>
+    <product_type provenance="products_1_23418968+products_2_35250546+products_3_56747635+products_4_74691870">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_23418968+products_2_35250546+products_3_56747635+products_4_74691870">4000.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_23418968+products_2_35250546+products_3_56747635+products_4_74691870">215.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="products_1_23418968+products_2_35250546+products_3_56747635+products_4_74691870">SAS</bus_type>
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="products_1_23418968+products_2_35250546+products_3_56747635+products_4_74691870">101.8</width_mm>
+    <length_mm provenance="products_1_23418968+products_2_35250546+products_3_56747635+products_4_74691870">147.0</length_mm>
+    <height_mm provenance="products_1_23418968+products_2_35250546+products_3_56747635+products_4_74691870">26.1</height_mm>
+    <weight_g provenance="products_1_23418968+products_2_35250546+products_3_56747635+products_4_74691870">680.0</weight_g>
+    <storage_connection_type provenance="products_1_23418968+products_2_35250546+products_3_56747635+products_4_74691870">3.5-inch SAS</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_23418968+products_2_35250546+products_3_56747635+products_4_74691870">3.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_4586576,products_2_82047845,products_3_84832709,products_4_85163859</source_ids>
+    <brand provenance="" v2_removed="v2b-unwinnable" />
+    <model provenance="products_1_4586576+products_2_82047845+products_3_84832709+products_4_85163859">600GB 6G SAS 10K 2.5" SC Server Hard Disk</model>
+    <model_number provenance="products_1_4586576+products_2_82047845+products_3_84832709+products_4_85163859">652583-B21</model_number>
+    <product_type provenance="products_1_4586576+products_2_82047845+products_3_84832709+products_4_85163859">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_4586576+products_2_82047845+products_3_84832709+products_4_85163859">600.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="products_1_4586576+products_2_82047845+products_3_84832709+products_4_85163859">SAS</bus_type>
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" />
+    <storage_connection_type provenance="products_1_4586576+products_2_82047845+products_3_84832709+products_4_85163859">2.5-inch SAS</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_4586576+products_2_82047845+products_3_84832709+products_4_85163859">2.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_92213757,products_2_63735890,products_3_50853852,products_4_92930814</source_ids>
+    <brand provenance="products_1_92213757+products_2_63735890+products_3_50853852+products_4_92930814">Western Digital</brand>
+    <model provenance="products_1_92213757+products_2_63735890+products_3_50853852+products_4_92930814">PURPLE NAS Hard Drive</model>
+    <model_number provenance="products_1_92213757+products_2_63735890+products_3_50853852+products_4_92930814">WD80PURZ</model_number>
+    <product_type provenance="products_1_92213757+products_2_63735890+products_3_50853852+products_4_92930814">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_92213757+products_2_63735890+products_3_50853852+products_4_92930814">8000.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="products_1_92213757+products_2_63735890+products_3_50853852+products_4_92930814">SATA</bus_type>
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_92213757+products_2_63735890+products_3_50853852+products_4_92930814">3.5-inch SATA</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="products_1_92213757+products_2_63735890+products_3_50853852+products_4_92930814">Purple</color>
+    <form_factor provenance="products_1_92213757+products_2_63735890+products_3_50853852+products_4_92930814">3.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_44551871,products_2_63973332,products_3_17899082,products_4_46802224</source_ids>
+    <brand provenance="" v2_removed="v2b-unwinnable" />
+    <model provenance="products_1_44551871+products_2_63973332+products_3_17899082+products_4_46802224">2.4TB SAS 12G 10K SFF SC 512E DS HDD</model>
+    <model_number provenance="products_1_44551871+products_2_63973332+products_3_17899082+products_4_46802224">881457-B21</model_number>
+    <product_type provenance="products_1_44551871+products_2_63973332+products_3_17899082+products_4_46802224">HDD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_44551871+products_2_63973332+products_3_17899082+products_4_46802224">2400.0</storage_gb>
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="products_1_44551871+products_2_63973332+products_3_17899082+products_4_46802224">SAS</bus_type>
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" />
+    <storage_connection_type provenance="" v2_removed="v2b-unwinnable" />
+    <memory_type provenance="" />
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="products_1_44551871+products_2_63973332+products_3_17899082+products_4_46802224">2.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_675322,products_2_57731827,products_3_2823713,products_4_77070657</source_ids>
+    <brand provenance="products_1_675322+products_2_57731827+products_3_2823713+products_4_77070657">Western Digital</brand>
+    <model provenance="products_1_675322+products_2_57731827+products_3_2823713+products_4_77070657">WD Blue</model>
+    <model_number provenance="products_1_675322+products_2_57731827+products_3_2823713+products_4_77070657">WDS500G1B0A</model_number>
+    <product_type provenance="products_1_675322+products_2_57731827+products_3_2823713+products_4_77070657">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_675322+products_2_57731827+products_3_2823713+products_4_77070657">500.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_675322+products_2_57731827+products_3_2823713+products_4_77070657">545.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_675322+products_2_57731827+products_3_2823713+products_4_77070657">525.0</write_speed_mb_s>
+    <bus_type provenance="products_1_675322+products_2_57731827+products_3_2823713+products_4_77070657">SATA</bus_type>
+    <interface_type provenance="products_1_675322+products_2_57731827+products_3_2823713+products_4_77070657">SATA III</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="products_1_675322+products_2_57731827+products_3_2823713+products_4_77070657">7.0</height_mm>
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_675322+products_2_57731827+products_3_2823713+products_4_77070657">2.5-inch SATA</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="products_1_675322+products_2_57731827+products_3_2823713+products_4_77070657">Blue</color>
+    <form_factor provenance="products_1_675322+products_2_57731827+products_3_2823713+products_4_77070657">2.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_25541170,products_2_63895377,products_3_92310352,products_4_66179582</source_ids>
+    <brand provenance="products_1_25541170+products_2_63895377+products_3_92310352+products_4_66179582">ADATA</brand>
+    <model provenance="products_1_25541170+products_2_63895377+products_3_92310352+products_4_66179582">XPG Spectrix S40G RGB</model>
+    <model_number provenance="products_1_25541170+products_2_63895377+products_3_92310352+products_4_66179582">AS40G-256GT-C</model_number>
+    <product_type provenance="products_1_25541170+products_2_63895377+products_3_92310352+products_4_66179582">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_25541170+products_2_63895377+products_3_92310352+products_4_66179582">256.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_25541170+products_2_63895377+products_3_92310352+products_4_66179582">3500.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_25541170+products_2_63895377+products_3_92310352+products_4_66179582">3000.0</write_speed_mb_s>
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_25541170+products_2_63895377+products_3_92310352+products_4_66179582">M.2</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_25541170+products_2_63895377+products_3_92310352+products_4_66179582">M.2 2280</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_36708398,products_2_44040429,products_3_12636108</source_ids>
+    <brand provenance="products_1_36708398+products_2_44040429+products_3_12636108">Seagate</brand>
+    <model provenance="products_1_36708398+products_2_44040429+products_3_12636108">Ironwolf 110</model>
+    <model_number provenance="products_1_36708398+products_2_44040429+products_3_12636108">ZA960NM10011</model_number>
+    <product_type provenance="products_1_36708398+products_2_44040429+products_3_12636108">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_36708398+products_2_44040429+products_3_12636108">960.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_36708398+products_2_44040429+products_3_12636108">560.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="products_1_36708398+products_2_44040429+products_3_12636108">SATA</bus_type>
+    <interface_type provenance="products_1_36708398+products_2_44040429+products_3_12636108">SATA III</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_36708398+products_2_44040429+products_3_12636108">2.5-inch SATA</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_36708398+products_2_44040429+products_3_12636108">2.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_67813666,products_2_49236530,products_3_58345950,products_4_93635611</source_ids>
+    <brand provenance="products_1_67813666+products_2_49236530+products_3_58345950+products_4_93635611">Intel</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_67813666+products_2_49236530+products_3_58345950+products_4_93635611">SSDSC2KB019T7</model_number>
+    <product_type provenance="products_1_67813666+products_2_49236530+products_3_58345950+products_4_93635611">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_67813666+products_2_49236530+products_3_58345950+products_4_93635611">1900.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_67813666+products_2_49236530+products_3_58345950+products_4_93635611">500.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_67813666+products_2_49236530+products_3_58345950+products_4_93635611">490.0</write_speed_mb_s>
+    <bus_type provenance="products_1_67813666+products_2_49236530+products_3_58345950+products_4_93635611">SATA</bus_type>
+    <interface_type provenance="products_1_67813666+products_2_49236530+products_3_58345950+products_4_93635611">SATA III</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_67813666+products_2_49236530+products_3_58345950+products_4_93635611">2.5-inch SATA</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_67813666+products_2_49236530+products_3_58345950+products_4_93635611">2.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_25370721,products_2_85950331,products_3_86362376,products_4_87017633</source_ids>
+    <brand provenance="products_1_25370721+products_2_85950331+products_3_86362376+products_4_87017633">Seagate</brand>
+    <model provenance="products_1_25370721+products_2_85950331+products_3_86362376+products_4_87017633">BarraCuda Fast Portable SSD</model>
+    <model_number provenance="products_1_25370721+products_2_85950331+products_3_86362376+products_4_87017633">STJM2000400</model_number>
+    <product_type provenance="products_1_25370721+products_2_85950331+products_3_86362376+products_4_87017633">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_25370721+products_2_85950331+products_3_86362376+products_4_87017633">2000.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_25370721+products_2_85950331+products_3_86362376+products_4_87017633">540.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_25370721+products_2_85950331+products_3_86362376+products_4_87017633">540.0</write_speed_mb_s>
+    <bus_type provenance="products_1_25370721+products_2_85950331+products_3_86362376+products_4_87017633">USB Type C</bus_type>
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_25370721+products_2_85950331+products_3_86362376+products_4_87017633">2.5-inch SATA</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_25370721+products_2_85950331+products_3_86362376+products_4_87017633">2.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_61786604,products_2_54049265,products_3_84153542</source_ids>
+    <brand provenance="products_1_61786604+products_2_54049265+products_3_84153542">ADATA</brand>
+    <model provenance="products_1_61786604+products_2_54049265+products_3_84153542">Spectrix S40G</model>
+    <model_number provenance="" v2_removed="v2a-absent" />
+    <product_type provenance="products_1_61786604+products_2_54049265+products_3_84153542">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_61786604+products_2_54049265+products_3_84153542">512.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_61786604+products_2_54049265+products_3_84153542">3500.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="" v2_removed="v2b-unwinnable" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="products_1_61786604+products_2_54049265+products_3_84153542">22.0</width_mm>
+    <length_mm provenance="products_1_61786604+products_2_54049265+products_3_84153542">80.0</length_mm>
+    <height_mm provenance="" v2_removed="v2b-unwinnable" />
+    <weight_g provenance="products_1_61786604+products_2_54049265+products_3_84153542">11.0</weight_g>
+    <storage_connection_type provenance="products_1_61786604+products_2_54049265+products_3_84153542">M.2</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_61786604+products_2_54049265+products_3_84153542">M.2 2280</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_72884596,products_2_10329471,products_3_49739678,products_4_63700999</source_ids>
+    <brand provenance="products_1_72884596+products_2_10329471+products_3_49739678+products_4_63700999">Samsung</brand>
+    <model provenance="products_1_72884596+products_2_10329471+products_3_49739678+products_4_63700999">860 EVO</model>
+    <model_number provenance="products_1_72884596+products_2_10329471+products_3_49739678+products_4_63700999">MZ-76E250B/EU</model_number>
+    <product_type provenance="products_1_72884596+products_2_10329471+products_3_49739678+products_4_63700999">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_72884596+products_2_10329471+products_3_49739678+products_4_63700999">250.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_72884596+products_2_10329471+products_3_49739678+products_4_63700999">550.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_72884596+products_2_10329471+products_3_49739678+products_4_63700999">520.0</write_speed_mb_s>
+    <bus_type provenance="products_1_72884596+products_2_10329471+products_3_49739678+products_4_63700999">SATA</bus_type>
+    <interface_type provenance="products_1_72884596+products_2_10329471+products_3_49739678+products_4_63700999">SATA III</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_72884596+products_2_10329471+products_3_49739678+products_4_63700999">2.5-inch SATA</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_72884596+products_2_10329471+products_3_49739678+products_4_63700999">2.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_62078047,products_2_7450716,products_3_12117192,products_4_22696080</source_ids>
+    <brand provenance="products_1_62078047+products_2_7450716+products_3_12117192+products_4_22696080">Samsung</brand>
+    <model provenance="products_1_62078047+products_2_7450716+products_3_12117192+products_4_22696080">SSD 870 QVO</model>
+    <model_number provenance="products_1_62078047+products_2_7450716+products_3_12117192+products_4_22696080">MZ-77Q1T0BW</model_number>
+    <product_type provenance="products_1_62078047+products_2_7450716+products_3_12117192+products_4_22696080">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_62078047+products_2_7450716+products_3_12117192+products_4_22696080">1000.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_62078047+products_2_7450716+products_3_12117192+products_4_22696080">560.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_62078047+products_2_7450716+products_3_12117192+products_4_22696080">530.0</write_speed_mb_s>
+    <bus_type provenance="products_1_62078047+products_2_7450716+products_3_12117192+products_4_22696080">SATA</bus_type>
+    <interface_type provenance="products_1_62078047+products_2_7450716+products_3_12117192+products_4_22696080">SATA III</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_62078047+products_2_7450716+products_3_12117192+products_4_22696080">2.5-inch SATA</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_62078047+products_2_7450716+products_3_12117192+products_4_22696080">2.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_26353099,products_2_55562405,products_3_9744227,products_4_43400546</source_ids>
+    <brand provenance="products_1_26353099+products_2_55562405+products_3_9744227+products_4_43400546">Samsung</brand>
+    <model provenance="products_1_26353099+products_2_55562405+products_3_9744227+products_4_43400546">970 EVO Plus</model>
+    <model_number provenance="products_1_26353099+products_2_55562405+products_3_9744227+products_4_43400546">MZ-V7S1T0B/AM</model_number>
+    <product_type provenance="products_1_26353099+products_2_55562405+products_3_9744227+products_4_43400546">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_26353099+products_2_55562405+products_3_9744227+products_4_43400546">1000.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_26353099+products_2_55562405+products_3_9744227+products_4_43400546">M.2</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="products_1_26353099+products_2_55562405+products_3_9744227+products_4_43400546">M.2 2280</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_32738830,products_2_35384524,products_3_43317133,products_4_49228214</source_ids>
+    <brand provenance="products_1_32738830+products_2_35384524+products_3_43317133+products_4_49228214">Patriot</brand>
+    <model provenance="products_1_32738830+products_2_35384524+products_3_43317133+products_4_49228214">Burst</model>
+    <model_number provenance="products_1_32738830+products_2_35384524+products_3_43317133+products_4_49228214">PBU240GS25SSDR</model_number>
+    <product_type provenance="products_1_32738830+products_2_35384524+products_3_43317133+products_4_49228214">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_32738830+products_2_35384524+products_3_43317133+products_4_49228214">240.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_32738830+products_2_35384524+products_3_43317133+products_4_49228214">555.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_32738830+products_2_35384524+products_3_43317133+products_4_49228214">500.0</write_speed_mb_s>
+    <bus_type provenance="products_1_32738830+products_2_35384524+products_3_43317133+products_4_49228214">SATA</bus_type>
+    <interface_type provenance="products_1_32738830+products_2_35384524+products_3_43317133+products_4_49228214">SATA III</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="products_1_32738830+products_2_35384524+products_3_43317133+products_4_49228214">7.0</height_mm>
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_32738830+products_2_35384524+products_3_43317133+products_4_49228214">2.5-inch SATA</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_32738830+products_2_35384524+products_3_43317133+products_4_49228214">2.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_80641070,products_2_46775597,products_3_86850217,products_4_77571226</source_ids>
+    <brand provenance="products_1_80641070+products_2_46775597+products_3_86850217+products_4_77571226">Corsair</brand>
+    <model provenance="products_1_80641070+products_2_46775597+products_3_86850217+products_4_77571226">Force Series MP510</model>
+    <model_number provenance="products_1_80641070+products_2_46775597+products_3_86850217+products_4_77571226">CSSD-F960GBMP510</model_number>
+    <product_type provenance="products_1_80641070+products_2_46775597+products_3_86850217+products_4_77571226">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_80641070+products_2_46775597+products_3_86850217+products_4_77571226">960.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_80641070+products_2_46775597+products_3_86850217+products_4_77571226">3480.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_80641070+products_2_46775597+products_3_86850217+products_4_77571226">3000.0</write_speed_mb_s>
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_80641070+products_2_46775597+products_3_86850217+products_4_77571226">M.2</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_80641070+products_2_46775597+products_3_86850217+products_4_77571226">M.2 2280</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_84704597,products_2_1856731,products_3_17756844,products_4_51924648</source_ids>
+    <brand provenance="products_1_84704597+products_2_1856731+products_3_17756844+products_4_51924648">Team Group</brand>
+    <model provenance="products_1_84704597+products_2_1856731+products_3_17756844+products_4_51924648">L3 EVO</model>
+    <model_number provenance="products_1_84704597+products_2_1856731+products_3_17756844+products_4_51924648">T253LE240GTC101</model_number>
+    <product_type provenance="products_1_84704597+products_2_1856731+products_3_17756844+products_4_51924648">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_84704597+products_2_1856731+products_3_17756844+products_4_51924648">240.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <write_speed_mb_s provenance="" v2_removed="v2a-absent" />
+    <bus_type provenance="products_1_84704597+products_2_1856731+products_3_17756844+products_4_51924648">SATA</bus_type>
+    <interface_type provenance="products_1_84704597+products_2_1856731+products_3_17756844+products_4_51924648">SATA III</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_84704597+products_2_1856731+products_3_17756844+products_4_51924648">2.5-inch SATA</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_84704597+products_2_1856731+products_3_17756844+products_4_51924648">2.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_15871125,products_2_43883075,products_3_23016862,products_4_67488123</source_ids>
+    <brand provenance="products_1_15871125+products_2_43883075+products_3_23016862+products_4_67488123">Gigabyte</brand>
+    <model provenance="products_1_15871125+products_2_43883075+products_3_23016862+products_4_67488123">GIGABYTE NVMe SSD</model>
+    <model_number provenance="products_1_15871125+products_2_43883075+products_3_23016862+products_4_67488123">GP-GSM2NE3128GNTD</model_number>
+    <product_type provenance="products_1_15871125+products_2_43883075+products_3_23016862+products_4_67488123">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_15871125+products_2_43883075+products_3_23016862+products_4_67488123">128.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_15871125+products_2_43883075+products_3_23016862+products_4_67488123">1550.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_15871125+products_2_43883075+products_3_23016862+products_4_67488123">550.0</write_speed_mb_s>
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="products_1_15871125+products_2_43883075+products_3_23016862+products_4_67488123">22.0</width_mm>
+    <length_mm provenance="products_1_15871125+products_2_43883075+products_3_23016862+products_4_67488123">80.0</length_mm>
+    <height_mm provenance="products_1_15871125+products_2_43883075+products_3_23016862+products_4_67488123">2.3</height_mm>
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_15871125+products_2_43883075+products_3_23016862+products_4_67488123">M.2</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_15871125+products_2_43883075+products_3_23016862+products_4_67488123">M.2 2280</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_62156844,products_2_11565762,products_3_34301207,products_4_52586114</source_ids>
+    <brand provenance="products_1_62156844+products_2_11565762+products_3_34301207+products_4_52586114">Western Digital</brand>
+    <model provenance="products_1_62156844+products_2_11565762+products_3_34301207+products_4_52586114">WD Blue</model>
+    <model_number provenance="products_1_62156844+products_2_11565762+products_3_34301207+products_4_52586114">WDS250G1B0A</model_number>
+    <product_type provenance="products_1_62156844+products_2_11565762+products_3_34301207+products_4_52586114">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_62156844+products_2_11565762+products_3_34301207+products_4_52586114">250.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_62156844+products_2_11565762+products_3_34301207+products_4_52586114">540.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_62156844+products_2_11565762+products_3_34301207+products_4_52586114">500.0</write_speed_mb_s>
+    <bus_type provenance="products_1_62156844+products_2_11565762+products_3_34301207+products_4_52586114">SATA</bus_type>
+    <interface_type provenance="products_1_62156844+products_2_11565762+products_3_34301207+products_4_52586114">SATA III</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_62156844+products_2_11565762+products_3_34301207+products_4_52586114">2.5-inch SATA</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="products_1_62156844+products_2_11565762+products_3_34301207+products_4_52586114">Blue</color>
+    <form_factor provenance="products_1_62156844+products_2_11565762+products_3_34301207+products_4_52586114">2.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_10006478,products_2_8399803,products_3_13012302,products_4_39947591</source_ids>
+    <brand provenance="products_1_10006478+products_2_8399803+products_3_13012302+products_4_39947591">Seagate</brand>
+    <model provenance="products_1_10006478+products_2_8399803+products_3_13012302+products_4_39947591">Nytro 1551</model>
+    <model_number provenance="products_1_10006478+products_2_8399803+products_3_13012302+products_4_39947591">XA480ME10063</model_number>
+    <product_type provenance="products_1_10006478+products_2_8399803+products_3_13012302+products_4_39947591">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_10006478+products_2_8399803+products_3_13012302+products_4_39947591">480.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_10006478+products_2_8399803+products_3_13012302+products_4_39947591">560.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_10006478+products_2_8399803+products_3_13012302+products_4_39947591">535.0</write_speed_mb_s>
+    <bus_type provenance="products_1_10006478+products_2_8399803+products_3_13012302+products_4_39947591">SATA</bus_type>
+    <interface_type provenance="products_1_10006478+products_2_8399803+products_3_13012302+products_4_39947591">SATA III</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_10006478+products_2_8399803+products_3_13012302+products_4_39947591">2.5-inch SATA</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_10006478+products_2_8399803+products_3_13012302+products_4_39947591">2.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_705891,products_2_59308229,products_3_93741977</source_ids>
+    <brand provenance="products_1_705891+products_2_59308229+products_3_93741977">Silicon Power</brand>
+    <model provenance="products_1_705891+products_2_59308229+products_3_93741977">Ace A80</model>
+    <model_number provenance="products_1_705891+products_2_59308229+products_3_93741977">SP256GBP34A80M28</model_number>
+    <product_type provenance="products_1_705891+products_2_59308229+products_3_93741977">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_705891+products_2_59308229+products_3_93741977">256.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_705891+products_2_59308229+products_3_93741977">3100.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_705891+products_2_59308229+products_3_93741977">1100.0</write_speed_mb_s>
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_705891+products_2_59308229+products_3_93741977">M.2</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_705891+products_2_59308229+products_3_93741977">M.2 2280</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_31663634,products_2_6540379,products_3_79517683,products_4_39481519</source_ids>
+    <brand provenance="products_1_31663634+products_2_6540379+products_3_79517683+products_4_39481519">Intel</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_31663634+products_2_6540379+products_3_79517683+products_4_39481519">SSDPEKNW512G8X1</model_number>
+    <product_type provenance="products_1_31663634+products_2_6540379+products_3_79517683+products_4_39481519">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_31663634+products_2_6540379+products_3_79517683+products_4_39481519">512.0</storage_gb>
+    <read_speed_mb_s provenance="" v2_removed="v2b-unwinnable" />
+    <write_speed_mb_s provenance="" v2_removed="v2b-unwinnable" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_31663634+products_2_6540379+products_3_79517683+products_4_39481519">M.2</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="products_1_31663634+products_2_6540379+products_3_79517683+products_4_39481519">M.2 2280</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_10565065,products_2_72827975,products_3_36838708,products_4_38328055</source_ids>
+    <brand provenance="products_1_10565065+products_2_72827975+products_3_36838708+products_4_38328055">Western Digital</brand>
+    <model provenance="products_1_10565065+products_2_72827975+products_3_36838708+products_4_38328055">WD Blue SN550</model>
+    <model_number provenance="products_1_10565065+products_2_72827975+products_3_36838708+products_4_38328055">WDS500G2B0C</model_number>
+    <product_type provenance="products_1_10565065+products_2_72827975+products_3_36838708+products_4_38328055">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_10565065+products_2_72827975+products_3_36838708+products_4_38328055">250.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_10565065+products_2_72827975+products_3_36838708+products_4_38328055">2400.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="" v2_removed="v2b-unwinnable" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="products_1_10565065+products_2_72827975+products_3_36838708+products_4_38328055">22.0</width_mm>
+    <length_mm provenance="products_1_10565065+products_2_72827975+products_3_36838708+products_4_38328055">80.0</length_mm>
+    <height_mm provenance="products_1_10565065+products_2_72827975+products_3_36838708+products_4_38328055">2.38</height_mm>
+    <weight_g provenance="products_1_10565065+products_2_72827975+products_3_36838708+products_4_38328055">6.5</weight_g>
+    <storage_connection_type provenance="products_1_10565065+products_2_72827975+products_3_36838708+products_4_38328055">M.2</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_10565065+products_2_72827975+products_3_36838708+products_4_38328055">M.2 2280</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_6186646,products_2_37639686,products_3_40157515,products_4_45835121</source_ids>
+    <brand provenance="products_1_6186646+products_2_37639686+products_3_40157515+products_4_45835121">Samsung</brand>
+    <model provenance="products_1_6186646+products_2_37639686+products_3_40157515+products_4_45835121">850 Series Evo Basic</model>
+    <model_number provenance="products_1_6186646+products_2_37639686+products_3_40157515+products_4_45835121">MZ-75E500B/EU</model_number>
+    <product_type provenance="products_1_6186646+products_2_37639686+products_3_40157515+products_4_45835121">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_6186646+products_2_37639686+products_3_40157515+products_4_45835121">500.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_6186646+products_2_37639686+products_3_40157515+products_4_45835121">540.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_6186646+products_2_37639686+products_3_40157515+products_4_45835121">520.0</write_speed_mb_s>
+    <bus_type provenance="products_1_6186646+products_2_37639686+products_3_40157515+products_4_45835121">SATA</bus_type>
+    <interface_type provenance="products_1_6186646+products_2_37639686+products_3_40157515+products_4_45835121">SATA III</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_6186646+products_2_37639686+products_3_40157515+products_4_45835121">2.5-inch SATA</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="products_1_6186646+products_2_37639686+products_3_40157515+products_4_45835121">2.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_8217265,products_2_3713348,products_3_4121449,products_4_59583035</source_ids>
+    <brand provenance="products_1_8217265+products_2_3713348+products_3_4121449+products_4_59583035">Western Digital</brand>
+    <model provenance="products_1_8217265+products_2_3713348+products_3_4121449+products_4_59583035">WD Blue SN550</model>
+    <model_number provenance="products_1_8217265+products_2_3713348+products_3_4121449+products_4_59583035">WDS250G2B0C</model_number>
+    <product_type provenance="products_1_8217265+products_2_3713348+products_3_4121449+products_4_59583035">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_8217265+products_2_3713348+products_3_4121449+products_4_59583035">250.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_8217265+products_2_3713348+products_3_4121449+products_4_59583035">2400.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_8217265+products_2_3713348+products_3_4121449+products_4_59583035">950.0</write_speed_mb_s>
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_8217265+products_2_3713348+products_3_4121449+products_4_59583035">M.2</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_8217265+products_2_3713348+products_3_4121449+products_4_59583035">M.2 2280</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_61307663,products_2_72477277,products_3_65987337,products_4_70539715</source_ids>
+    <brand provenance="products_1_61307663+products_2_72477277+products_3_65987337+products_4_70539715">Samsung</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_61307663+products_2_72477277+products_3_65987337+products_4_70539715">MU-PA1T0B/AM</model_number>
+    <product_type provenance="products_1_61307663+products_2_72477277+products_3_65987337+products_4_70539715">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_61307663+products_2_72477277+products_3_65987337+products_4_70539715">1000.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_61307663+products_2_72477277+products_3_65987337+products_4_70539715">540.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_61307663+products_2_72477277+products_3_65987337+products_4_70539715">540.0</write_speed_mb_s>
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" v2_removed="v2a-absent" />
+    <memory_type provenance="" />
+    <color provenance="products_1_61307663+products_2_72477277+products_3_65987337+products_4_70539715">Black</color>
+    <form_factor provenance="products_1_61307663+products_2_72477277+products_3_65987337+products_4_70539715">2.5-inch</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_61433092,products_2_33137302,products_3_49263678,products_4_58196146</source_ids>
+    <brand provenance="products_1_61433092+products_2_33137302+products_3_49263678+products_4_58196146">Kingston</brand>
+    <model provenance="products_1_61433092+products_2_33137302+products_3_49263678+products_4_58196146">A400</model>
+    <model_number provenance="" v2_removed="v2a-absent" />
+    <product_type provenance="products_1_61433092+products_2_33137302+products_3_49263678+products_4_58196146">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_61433092+products_2_33137302+products_3_49263678+products_4_58196146">240.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_61433092+products_2_33137302+products_3_49263678+products_4_58196146">500.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_61433092+products_2_33137302+products_3_49263678+products_4_58196146">350.0</write_speed_mb_s>
+    <bus_type provenance="products_1_61433092+products_2_33137302+products_3_49263678+products_4_58196146">SATA</bus_type>
+    <interface_type provenance="products_1_61433092+products_2_33137302+products_3_49263678+products_4_58196146">SATA III</interface_type>
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2b-unwinnable" />
+    <storage_connection_type provenance="" v2_removed="v2b-unwinnable" />
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="" v2_removed="v2b-unwinnable" />
+  </product>
+  <product>
+    <source_ids>products_1_19453676,products_2_69750969,products_3_38275815,products_4_54530409</source_ids>
+    <brand provenance="products_1_19453676+products_2_69750969+products_3_38275815+products_4_54530409">Western Digital</brand>
+    <model provenance="products_1_19453676+products_2_69750969+products_3_38275815+products_4_54530409">P1</model>
+    <model_number provenance="products_1_19453676+products_2_69750969+products_3_38275815+products_4_54530409">CT2000P1SSD8</model_number>
+    <product_type provenance="products_1_19453676+products_2_69750969+products_3_38275815+products_4_54530409">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_19453676+products_2_69750969+products_3_38275815+products_4_54530409">2000.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_19453676+products_2_69750969+products_3_38275815+products_4_54530409">2000.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_19453676+products_2_69750969+products_3_38275815+products_4_54530409">1700.0</write_speed_mb_s>
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" />
+    <length_mm provenance="" />
+    <height_mm provenance="" />
+    <weight_g provenance="" />
+    <storage_connection_type provenance="products_1_19453676+products_2_69750969+products_3_38275815+products_4_54530409">M.2</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="" />
+    <form_factor provenance="products_1_19453676+products_2_69750969+products_3_38275815+products_4_54530409">M.2 2280</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_1088849,products_2_21120495,products_3_18576054,products_4_21085676</source_ids>
+    <brand provenance="products_1_1088849+products_2_21120495+products_3_18576054+products_4_21085676">ADATA</brand>
+    <model provenance="products_1_1088849+products_2_21120495+products_3_18576054+products_4_21085676">XPG SX8200 Pro</model>
+    <model_number provenance="products_1_1088849+products_2_21120495+products_3_18576054+products_4_21085676">ASX8200PNP-512GT-C</model_number>
+    <product_type provenance="products_1_1088849+products_2_21120495+products_3_18576054+products_4_21085676">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_1088849+products_2_21120495+products_3_18576054+products_4_21085676">512.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_1088849+products_2_21120495+products_3_18576054+products_4_21085676">3500.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_1088849+products_2_21120495+products_3_18576054+products_4_21085676">3000.0</write_speed_mb_s>
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="products_1_1088849+products_2_21120495+products_3_18576054+products_4_21085676">22.0</width_mm>
+    <length_mm provenance="products_1_1088849+products_2_21120495+products_3_18576054+products_4_21085676">80.0</length_mm>
+    <height_mm provenance="products_1_1088849+products_2_21120495+products_3_18576054+products_4_21085676">3.5</height_mm>
+    <weight_g provenance="products_1_1088849+products_2_21120495+products_3_18576054+products_4_21085676">8.0</weight_g>
+    <storage_connection_type provenance="products_1_1088849+products_2_21120495+products_3_18576054+products_4_21085676">M.2</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="products_1_1088849+products_2_21120495+products_3_18576054+products_4_21085676">Black</color>
+    <form_factor provenance="products_1_1088849+products_2_21120495+products_3_18576054+products_4_21085676">M.2 2280</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_74635538,products_2_80184260,products_3_22323468,products_4_98406611</source_ids>
+    <brand provenance="products_1_74635538+products_2_80184260+products_3_22323468+products_4_98406611">Western Digital</brand>
+    <model provenance="products_1_74635538+products_2_80184260+products_3_22323468+products_4_98406611">WD Black SN750</model>
+    <model_number provenance="products_1_74635538+products_2_80184260+products_3_22323468+products_4_98406611">WDS500G3XHC</model_number>
+    <product_type provenance="products_1_74635538+products_2_80184260+products_3_22323468+products_4_98406611">SSD</product_type>
+    <chipset_name provenance="" />
+    <vram_gb provenance="" />
+    <storage_gb provenance="products_1_74635538+products_2_80184260+products_3_22323468+products_4_98406611">500.0</storage_gb>
+    <read_speed_mb_s provenance="products_1_74635538+products_2_80184260+products_3_22323468+products_4_98406611">3470.0</read_speed_mb_s>
+    <write_speed_mb_s provenance="products_1_74635538+products_2_80184260+products_3_22323468+products_4_98406611">2600.0</write_speed_mb_s>
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="products_1_74635538+products_2_80184260+products_3_22323468+products_4_98406611">M.2</storage_connection_type>
+    <memory_type provenance="" />
+    <color provenance="products_1_74635538+products_2_80184260+products_3_22323468+products_4_98406611">Black</color>
+    <form_factor provenance="products_1_74635538+products_2_80184260+products_3_22323468+products_4_98406611">M.2 2280</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_6817605,products_2_9479923,products_3_13750671,products_4_45991513</source_ids>
+    <brand provenance="products_1_6817605+products_2_9479923+products_3_13750671+products_4_45991513">Sapphire</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="" v2_removed="v2a-absent" />
+    <product_type provenance="products_1_6817605+products_2_9479923+products_3_13750671+products_4_45991513">GPU</product_type>
+    <chipset_name provenance="products_1_6817605+products_2_9479923+products_3_13750671+products_4_45991513">AMD Radeon RX 550</chipset_name>
+    <vram_gb provenance="products_1_6817605+products_2_9479923+products_3_13750671+products_4_45991513">2.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_6817605+products_2_9479923+products_3_13750671+products_4_45991513">GDDR5</memory_type>
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_39143445,products_2_49222969,products_3_63864528,products_4_6875909</source_ids>
+    <brand provenance="products_1_39143445+products_2_49222969+products_3_63864528+products_4_6875909">Gigabyte</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_39143445+products_2_49222969+products_3_63864528+products_4_6875909">GV-N1030SL-2GL</model_number>
+    <product_type provenance="products_1_39143445+products_2_49222969+products_3_63864528+products_4_6875909">GPU</product_type>
+    <chipset_name provenance="products_1_39143445+products_2_49222969+products_3_63864528+products_4_6875909">NVIDIA GeForce GT 1030</chipset_name>
+    <vram_gb provenance="products_1_39143445+products_2_49222969+products_3_63864528+products_4_6875909">2.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2b-unwinnable" />
+    <length_mm provenance="products_1_39143445+products_2_49222969+products_3_63864528+products_4_6875909">175.0</length_mm>
+    <height_mm provenance="" v2_removed="v2b-unwinnable" />
+    <weight_g provenance="" v2_removed="v2b-unwinnable" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_39143445+products_2_49222969+products_3_63864528+products_4_6875909">GDDR5</memory_type>
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" v2_removed="v2b-unwinnable" />
+  </product>
+  <product>
+    <source_ids>products_1_40530169,products_2_64306530,products_3_25666817,products_4_35456507</source_ids>
+    <brand provenance="products_1_40530169+products_2_64306530+products_3_25666817+products_4_35456507">Gigabyte</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_40530169+products_2_64306530+products_3_25666817+products_4_35456507">GV-N208TTURBO-11GC</model_number>
+    <product_type provenance="products_1_40530169+products_2_64306530+products_3_25666817+products_4_35456507">GPU</product_type>
+    <chipset_name provenance="products_1_40530169+products_2_64306530+products_3_25666817+products_4_35456507">NVIDIA GeForce RTX 2080 Ti</chipset_name>
+    <vram_gb provenance="products_1_40530169+products_2_64306530+products_3_25666817+products_4_35456507">11.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_40530169+products_2_64306530+products_3_25666817+products_4_35456507">GDDR6</memory_type>
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_52172790,products_2_9857576,products_3_37026032,products_4_97231319</source_ids>
+    <brand provenance="products_1_52172790+products_2_9857576+products_3_37026032+products_4_97231319">Zotac</brand>
+    <model provenance="products_1_52172790+products_2_9857576+products_3_37026032+products_4_97231319">GeForce RTX 2080 8GB GDDR6 SUPER AMP</model>
+    <model_number provenance="" v2_removed="v2a-absent" />
+    <product_type provenance="products_1_52172790+products_2_9857576+products_3_37026032+products_4_97231319">GPU</product_type>
+    <chipset_name provenance="products_1_52172790+products_2_9857576+products_3_37026032+products_4_97231319">GeForce RTX 2080 Super</chipset_name>
+    <vram_gb provenance="products_1_52172790+products_2_9857576+products_3_37026032+products_4_97231319">8.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2b-unwinnable" />
+    <length_mm provenance="products_1_52172790+products_2_9857576+products_3_37026032+products_4_97231319">298.0</length_mm>
+    <height_mm provenance="" v2_removed="v2b-unwinnable" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_52172790+products_2_9857576+products_3_37026032+products_4_97231319">GDDR6</memory_type>
+    <color provenance="" />
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_22055981,products_2_30142035,products_3_85807926</source_ids>
+    <brand provenance="products_1_22055981+products_2_30142035+products_3_85807926">Nvidia</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_22055981+products_2_30142035+products_3_85807926">VCQP400-PB</model_number>
+    <product_type provenance="products_1_22055981+products_2_30142035+products_3_85807926">GPU</product_type>
+    <chipset_name provenance="products_1_22055981+products_2_30142035+products_3_85807926">NVIDIA Quadro P400</chipset_name>
+    <vram_gb provenance="products_1_22055981+products_2_30142035+products_3_85807926">2.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="products_1_22055981+products_2_30142035+products_3_85807926">PCI Express x16</bus_type>
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_22055981+products_2_30142035+products_3_85807926">GDDR5</memory_type>
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="products_1_22055981+products_2_30142035+products_3_85807926">Single Slot</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_7179251,products_2_23373474,products_3_69586730,products_4_85028460</source_ids>
+    <brand provenance="products_1_7179251+products_2_23373474+products_3_69586730+products_4_85028460">Gigabyte</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_7179251+products_2_23373474+products_3_69586730+products_4_85028460">GV-N1660OC-6GD</model_number>
+    <product_type provenance="products_1_7179251+products_2_23373474+products_3_69586730+products_4_85028460">GPU</product_type>
+    <chipset_name provenance="products_1_7179251+products_2_23373474+products_3_69586730+products_4_85028460">NVIDIA GeForce GTX 1660</chipset_name>
+    <vram_gb provenance="products_1_7179251+products_2_23373474+products_3_69586730+products_4_85028460">6.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2b-unwinnable" />
+    <width_mm provenance="" v2_removed="v2b-unwinnable" />
+    <length_mm provenance="products_1_7179251+products_2_23373474+products_3_69586730+products_4_85028460">224.0</length_mm>
+    <height_mm provenance="products_1_7179251+products_2_23373474+products_3_69586730+products_4_85028460">121.0</height_mm>
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_7179251+products_2_23373474+products_3_69586730+products_4_85028460">GDDR5</memory_type>
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_68277426,products_2_98699269,products_3_60658347,products_4_65320459</source_ids>
+    <brand provenance="products_1_68277426+products_2_98699269+products_3_60658347+products_4_65320459">Gigabyte</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="" v2_removed="v2b-unwinnable" />
+    <product_type provenance="products_1_68277426+products_2_98699269+products_3_60658347+products_4_65320459">GPU</product_type>
+    <chipset_name provenance="products_1_68277426+products_2_98699269+products_3_60658347+products_4_65320459">NVIDIA GeForce GTX 1660 Ti</chipset_name>
+    <vram_gb provenance="products_1_68277426+products_2_98699269+products_3_60658347+products_4_65320459">6.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_68277426+products_2_98699269+products_3_60658347+products_4_65320459">GDDR6</memory_type>
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_66404124,products_2_11618943,products_3_420268,products_4_26193625</source_ids>
+    <brand provenance="products_1_66404124+products_2_11618943+products_3_420268+products_4_26193625">Palit</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="" v2_removed="v2a-absent" />
+    <product_type provenance="products_1_66404124+products_2_11618943+products_3_420268+products_4_26193625">GPU</product_type>
+    <chipset_name provenance="products_1_66404124+products_2_11618943+products_3_420268+products_4_26193625">NVIDIA GeForce RTX 3080</chipset_name>
+    <vram_gb provenance="products_1_66404124+products_2_11618943+products_3_420268+products_4_26193625">10.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_66404124+products_2_11618943+products_3_420268+products_4_26193625">GDDR6X</memory_type>
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_72112341,products_2_1697045,products_3_90625496,products_4_60632785</source_ids>
+    <brand provenance="products_1_72112341+products_2_1697045+products_3_90625496+products_4_60632785">Asus</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_72112341+products_2_1697045+products_3_90625496+products_4_60632785">PH-GTX1660-O6G</model_number>
+    <product_type provenance="products_1_72112341+products_2_1697045+products_3_90625496+products_4_60632785">GPU</product_type>
+    <chipset_name provenance="products_1_72112341+products_2_1697045+products_3_90625496+products_4_60632785">NVIDIA GeForce GTX 1660</chipset_name>
+    <vram_gb provenance="products_1_72112341+products_2_1697045+products_3_90625496+products_4_60632785">6.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_72112341+products_2_1697045+products_3_90625496+products_4_60632785">GDDR5</memory_type>
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_46100256,products_2_58630412,products_3_54755582,products_4_60529926</source_ids>
+    <brand provenance="products_1_46100256+products_2_58630412+products_3_54755582+products_4_60529926">MSI</brand>
+    <model provenance="products_1_46100256+products_2_58630412+products_3_54755582+products_4_60529926">GeForce GTX 1050 Ti 4GB Boost</model>
+    <model_number provenance="products_1_46100256+products_2_58630412+products_3_54755582+products_4_60529926">V809-2404R</model_number>
+    <product_type provenance="products_1_46100256+products_2_58630412+products_3_54755582+products_4_60529926">GPU</product_type>
+    <chipset_name provenance="products_1_46100256+products_2_58630412+products_3_54755582+products_4_60529926">GeForce GTX 1050 Ti</chipset_name>
+    <vram_gb provenance="products_1_46100256+products_2_58630412+products_3_54755582+products_4_60529926">4.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_46100256+products_2_58630412+products_3_54755582+products_4_60529926">GDDR5</memory_type>
+    <color provenance="" />
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_28212814,products_2_39418692,products_3_40032101,products_4_18197151</source_ids>
+    <brand provenance="products_1_28212814+products_2_39418692+products_3_40032101+products_4_18197151">PNY</brand>
+    <model provenance="products_1_28212814+products_2_39418692+products_3_40032101+products_4_18197151">GeForce RTX 2070 SUPER 8GB XLR8 Gaming OC Triple Fan Turing Graphics Card</model>
+    <model_number provenance="products_1_28212814+products_2_39418692+products_3_40032101+products_4_18197151">VCG20708STFMPB-O</model_number>
+    <product_type provenance="products_1_28212814+products_2_39418692+products_3_40032101+products_4_18197151">GPU</product_type>
+    <chipset_name provenance="products_1_28212814+products_2_39418692+products_3_40032101+products_4_18197151">GeForce RTX 2070 Super</chipset_name>
+    <vram_gb provenance="products_1_28212814+products_2_39418692+products_3_40032101+products_4_18197151">8.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="products_1_28212814+products_2_39418692+products_3_40032101+products_4_18197151">43.94</width_mm>
+    <length_mm provenance="products_1_28212814+products_2_39418692+products_3_40032101+products_4_18197151">313.94</length_mm>
+    <height_mm provenance="products_1_28212814+products_2_39418692+products_3_40032101+products_4_18197151">128.02</height_mm>
+    <weight_g provenance="" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_28212814+products_2_39418692+products_3_40032101+products_4_18197151">GDDR6</memory_type>
+    <color provenance="" />
+    <form_factor provenance="products_1_28212814+products_2_39418692+products_3_40032101+products_4_18197151">Dual Slot</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_46937084,products_2_76673511,products_3_87088183,products_4_7695737</source_ids>
+    <brand provenance="products_1_46937084+products_2_76673511+products_3_87088183+products_4_7695737">Gigabyte</brand>
+    <model provenance="products_1_46937084+products_2_76673511+products_3_87088183+products_4_7695737">GeForce GT 1030 Silent</model>
+    <model_number provenance="products_1_46937084+products_2_76673511+products_3_87088183+products_4_7695737">GV-N1030SL-2GL</model_number>
+    <product_type provenance="products_1_46937084+products_2_76673511+products_3_87088183+products_4_7695737">GPU</product_type>
+    <chipset_name provenance="products_1_46937084+products_2_76673511+products_3_87088183+products_4_7695737">GeForce GT 1030</chipset_name>
+    <vram_gb provenance="products_1_46937084+products_2_76673511+products_3_87088183+products_4_7695737">2.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_46937084+products_2_76673511+products_3_87088183+products_4_7695737">GDDR5</memory_type>
+    <color provenance="" />
+    <form_factor provenance="" v2_removed="v2b-unwinnable" />
+  </product>
+  <product>
+    <source_ids>products_1_98557440,products_2_13794201,products_3_12404184,products_4_75418922</source_ids>
+    <brand provenance="products_1_98557440+products_2_13794201+products_3_12404184+products_4_75418922">Asus</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_98557440+products_2_13794201+products_3_12404184+products_4_75418922">GT710-SL-2GD5-CSM</model_number>
+    <product_type provenance="products_1_98557440+products_2_13794201+products_3_12404184+products_4_75418922">GPU</product_type>
+    <chipset_name provenance="products_1_98557440+products_2_13794201+products_3_12404184+products_4_75418922">NVIDIA GeForce GT 710</chipset_name>
+    <vram_gb provenance="products_1_98557440+products_2_13794201+products_3_12404184+products_4_75418922">2.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_98557440+products_2_13794201+products_3_12404184+products_4_75418922">GDDR5</memory_type>
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_18374077,products_2_54337235</source_ids>
+    <brand provenance="products_1_18374077+products_2_54337235">Gigabyte</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_18374077+products_2_54337235">GV-N710D5-2GIL</model_number>
+    <product_type provenance="products_1_18374077+products_2_54337235">GPU</product_type>
+    <chipset_name provenance="products_1_18374077+products_2_54337235">NVIDIA GeForce GT 710</chipset_name>
+    <vram_gb provenance="products_1_18374077+products_2_54337235">2.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_18374077+products_2_54337235">GDDR5</memory_type>
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" v2_removed="v2b-unwinnable" />
+  </product>
+  <product>
+    <source_ids>products_1_26544937,products_2_71970308,products_3_55362281,products_4_70011599</source_ids>
+    <brand provenance="products_1_26544937+products_2_71970308+products_3_55362281+products_4_70011599">Gigabyte</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_26544937+products_2_71970308+products_3_55362281+products_4_70011599">GV-N208TGAMING OC-11GC</model_number>
+    <product_type provenance="products_1_26544937+products_2_71970308+products_3_55362281+products_4_70011599">GPU</product_type>
+    <chipset_name provenance="products_1_26544937+products_2_71970308+products_3_55362281+products_4_70011599">NVIDIA GeForce RTX 2080 Ti</chipset_name>
+    <vram_gb provenance="products_1_26544937+products_2_71970308+products_3_55362281+products_4_70011599">11.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="products_1_26544937+products_2_71970308+products_3_55362281+products_4_70011599">286.5</length_mm>
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_26544937+products_2_71970308+products_3_55362281+products_4_70011599">GDDR6</memory_type>
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_5371368,products_2_14653650,products_3_18402228,products_4_66415332</source_ids>
+    <brand provenance="products_1_5371368+products_2_14653650+products_3_18402228+products_4_66415332">EVGA</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_5371368+products_2_14653650+products_3_18402228+products_4_66415332">02G-P3-2717-KR</model_number>
+    <product_type provenance="products_1_5371368+products_2_14653650+products_3_18402228+products_4_66415332">GPU</product_type>
+    <chipset_name provenance="products_1_5371368+products_2_14653650+products_3_18402228+products_4_66415332">NVIDIA GeForce GT 710</chipset_name>
+    <vram_gb provenance="products_1_5371368+products_2_14653650+products_3_18402228+products_4_66415332">2.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_5371368+products_2_14653650+products_3_18402228+products_4_66415332">DDR3</memory_type>
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="products_1_5371368+products_2_14653650+products_3_18402228+products_4_66415332">Single Slot</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_22326836,products_2_62202192,products_3_47205216,products_4_76264958</source_ids>
+    <brand provenance="products_1_22326836+products_2_62202192+products_3_47205216+products_4_76264958">Sapphire</brand>
+    <model provenance="products_1_22326836+products_2_62202192+products_3_47205216+products_4_76264958">Radeon RX 580 Overclocked Pulse Dual-Fan</model>
+    <model_number provenance="" />
+    <product_type provenance="products_1_22326836+products_2_62202192+products_3_47205216+products_4_76264958">GPU</product_type>
+    <chipset_name provenance="products_1_22326836+products_2_62202192+products_3_47205216+products_4_76264958">Radeon RX 580</chipset_name>
+    <vram_gb provenance="products_1_22326836+products_2_62202192+products_3_47205216+products_4_76264958">8.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_22326836+products_2_62202192+products_3_47205216+products_4_76264958">GDDR5</memory_type>
+    <color provenance="" />
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_8904814,products_2_5278516,products_3_45917002,products_4_4210690</source_ids>
+    <brand provenance="products_1_8904814+products_2_5278516+products_3_45917002+products_4_4210690">Gigabyte</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_8904814+products_2_5278516+products_3_45917002+products_4_4210690">GV-N166TAORUS-6GD</model_number>
+    <product_type provenance="products_1_8904814+products_2_5278516+products_3_45917002+products_4_4210690">GPU</product_type>
+    <chipset_name provenance="products_1_8904814+products_2_5278516+products_3_45917002+products_4_4210690">NVIDIA GeForce GTX 1660 Ti</chipset_name>
+    <vram_gb provenance="products_1_8904814+products_2_5278516+products_3_45917002+products_4_4210690">6.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="products_1_8904814+products_2_5278516+products_3_45917002+products_4_4210690">PCI Express x16</bus_type>
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_8904814+products_2_5278516+products_3_45917002+products_4_4210690">GDDR6</memory_type>
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_9569117,products_2_15708615,products_3_56037532,products_4_90172558</source_ids>
+    <brand provenance="products_1_9569117+products_2_15708615+products_3_56037532+products_4_90172558">AMD</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_9569117+products_2_15708615+products_3_56037532+products_4_90172558">100-505826</model_number>
+    <product_type provenance="products_1_9569117+products_2_15708615+products_3_56037532+products_4_90172558">GPU</product_type>
+    <chipset_name provenance="products_1_9569117+products_2_15708615+products_3_56037532+products_4_90172558">AMD Radeon Pro WX 7100</chipset_name>
+    <vram_gb provenance="products_1_9569117+products_2_15708615+products_3_56037532+products_4_90172558">8.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_9569117+products_2_15708615+products_3_56037532+products_4_90172558">GDDR5</memory_type>
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="products_1_9569117+products_2_15708615+products_3_56037532+products_4_90172558">Single Slot</form_factor>
+  </product>
+  <product>
+    <source_ids>products_1_24614355,products_2_29928344,products_3_47160280,products_4_86658262</source_ids>
+    <brand provenance="products_1_24614355+products_2_29928344+products_3_47160280+products_4_86658262">MSI</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_24614355+products_2_29928344+products_3_47160280+products_4_86658262">912-V371-026</model_number>
+    <product_type provenance="products_1_24614355+products_2_29928344+products_3_47160280+products_4_86658262">GPU</product_type>
+    <chipset_name provenance="products_1_24614355+products_2_29928344+products_3_47160280+products_4_86658262">NVIDIA GeForce RTX 2080 Ti</chipset_name>
+    <vram_gb provenance="products_1_24614355+products_2_29928344+products_3_47160280+products_4_86658262">11.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_24614355+products_2_29928344+products_3_47160280+products_4_86658262">GDDR6</memory_type>
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_44678762,products_2_66038575,products_3_89923273,products_4_66417148</source_ids>
+    <brand provenance="products_1_44678762+products_2_66038575+products_3_89923273+products_4_66417148">Asus</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="" v2_removed="v2b-unwinnable" />
+    <product_type provenance="products_1_44678762+products_2_66038575+products_3_89923273+products_4_66417148">GPU</product_type>
+    <chipset_name provenance="products_1_44678762+products_2_66038575+products_3_89923273+products_4_66417148">NVIDIA GeForce RTX 2060 SUPER</chipset_name>
+    <vram_gb provenance="products_1_44678762+products_2_66038575+products_3_89923273+products_4_66417148">8.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_44678762+products_2_66038575+products_3_89923273+products_4_66417148">GDDR6</memory_type>
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_19733045,products_2_90143852,products_3_93281278,products_4_52225477</source_ids>
+    <brand provenance="products_1_19733045+products_2_90143852+products_3_93281278+products_4_52225477">Asus</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_19733045+products_2_90143852+products_3_93281278+products_4_52225477">ROG-STRIX-RTX2070-O8G-GAMING</model_number>
+    <product_type provenance="products_1_19733045+products_2_90143852+products_3_93281278+products_4_52225477">GPU</product_type>
+    <chipset_name provenance="products_1_19733045+products_2_90143852+products_3_93281278+products_4_52225477">NVIDIA GeForce RTX 2070</chipset_name>
+    <vram_gb provenance="products_1_19733045+products_2_90143852+products_3_93281278+products_4_52225477">8.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_19733045+products_2_90143852+products_3_93281278+products_4_52225477">GDDR6</memory_type>
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_19807424,products_2_8975311,products_3_64356572,products_4_71377449</source_ids>
+    <brand provenance="products_1_19807424+products_2_8975311+products_3_64356572+products_4_71377449">Asus</brand>
+    <model provenance="products_1_19807424+products_2_8975311+products_3_64356572+products_4_71377449">GeForce GTX 1660 6GB TUF Boost</model>
+    <model_number provenance="products_1_19807424+products_2_8975311+products_3_64356572+products_4_71377449">TUF-GTX1660-6G-GAMING</model_number>
+    <product_type provenance="products_1_19807424+products_2_8975311+products_3_64356572+products_4_71377449">GPU</product_type>
+    <chipset_name provenance="products_1_19807424+products_2_8975311+products_3_64356572+products_4_71377449">GeForce GTX 1660</chipset_name>
+    <vram_gb provenance="products_1_19807424+products_2_8975311+products_3_64356572+products_4_71377449">6.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_19807424+products_2_8975311+products_3_64356572+products_4_71377449">GDDR5</memory_type>
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_35479899,products_2_41594394,products_3_87884973,products_4_32492686</source_ids>
+    <brand provenance="products_1_35479899+products_2_41594394+products_3_87884973+products_4_32492686">Gigabyte</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_35479899+products_2_41594394+products_3_87884973+products_4_32492686">GV-R57XTGAMING OC-8GD</model_number>
+    <product_type provenance="products_1_35479899+products_2_41594394+products_3_87884973+products_4_32492686">GPU</product_type>
+    <chipset_name provenance="products_1_35479899+products_2_41594394+products_3_87884973+products_4_32492686">AMD Radeon RX 5700 XT</chipset_name>
+    <vram_gb provenance="products_1_35479899+products_2_41594394+products_3_87884973+products_4_32492686">8.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="products_1_35479899+products_2_41594394+products_3_87884973+products_4_32492686">280.0</length_mm>
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="" v2_removed="v2a-absent" />
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_35479899+products_2_41594394+products_3_87884973+products_4_32492686">GDDR6</memory_type>
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+  <product>
+    <source_ids>products_1_19001308,products_2_55013364,products_3_18687923,products_4_22290248</source_ids>
+    <brand provenance="products_1_19001308+products_2_55013364+products_3_18687923+products_4_22290248">Gigabyte</brand>
+    <model provenance="" v2_removed="v2b-unwinnable" />
+    <model_number provenance="products_1_19001308+products_2_55013364+products_3_18687923+products_4_22290248">GV-N105TOC-4GD</model_number>
+    <product_type provenance="products_1_19001308+products_2_55013364+products_3_18687923+products_4_22290248">GPU</product_type>
+    <chipset_name provenance="products_1_19001308+products_2_55013364+products_3_18687923+products_4_22290248">NVIDIA GeForce GTX 1050 Ti</chipset_name>
+    <vram_gb provenance="products_1_19001308+products_2_55013364+products_3_18687923+products_4_22290248">4.0</vram_gb>
+    <storage_gb provenance="" />
+    <read_speed_mb_s provenance="" />
+    <write_speed_mb_s provenance="" />
+    <bus_type provenance="" v2_removed="v2b-unwinnable" />
+    <interface_type provenance="" v2_removed="v2a-absent" />
+    <width_mm provenance="" v2_removed="v2a-absent" />
+    <length_mm provenance="" v2_removed="v2a-absent" />
+    <height_mm provenance="" v2_removed="v2a-absent" />
+    <weight_g provenance="products_1_19001308+products_2_55013364+products_3_18687923+products_4_22290248">600.0</weight_g>
+    <storage_connection_type provenance="" />
+    <memory_type provenance="products_1_19001308+products_2_55013364+products_3_18687923+products_4_22290248">GDDR5</memory_type>
+    <color provenance="" v2_removed="v2a-absent" />
+    <form_factor provenance="" v2_removed="v2a-absent" />
+  </product>
+</products>

@@ -1,0 +1,1159 @@
+<?xml version='1.0' encoding='utf-8'?>
+<companies>
+    <company>
+        <id>http://www.forbes.com/companies/avago-technologies/</id>
+        <name provenance="fullcontact_122">Avago Technologies</name>
+        <country provenance="fullcontact_122+fullcontact_885">United States</country>
+        <city provenance="fullcontact_122">San Jose</city>
+        <industry>Semiconductors &amp; Semiconductor Equipment</industry>
+        <assets provenance="http://www.forbes.com/companies/avago-technologies/">3500000000</assets>
+        <revenue provenance="http://www.forbes.com/companies/avago-technologies/">2700000000</revenue>
+        <founded provenance="">2005-01-01</founded>
+        <keypeople />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/cp-all/</id>
+        <name provenance="http://dbpedia.org/resource/CP_ALL">CP ALL</name>
+        <country provenance="http://www.forbes.com/companies/cp-all/+http://dbpedia.org/resource/CP_ALL">Thailand</country>
+        <city provenance="http://dbpedia.org/resource/CP_ALL">Si Lom Bangkok Bang Rak District</city>
+        <industry>Consumer Staples Distribution &amp; Retail</industry>
+        <assets provenance="http://www.forbes.com/companies/cp-all/">8800000000</assets>
+        <revenue provenance="http://www.forbes.com/companies/cp-all/">8900000000</revenue>
+        <founded provenance="">1988-01-01</founded>
+        <keypeople>
+            <name />
+            <name>Charoen Pokphand</name>
+        </keypeople>
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/vale/</id>
+        <name provenance="http://www.forbes.com/companies/vale/">Vale</name>
+        <country provenance="http://www.forbes.com/companies/vale/">Brazil</country>
+        <city provenance="">Rio de Janeiro</city>
+        <industry>Metals &amp; Mining</industry>
+        <assets provenance="http://www.forbes.com/companies/vale/">123700000000</assets>
+        <revenue provenance="http://www.forbes.com/companies/vale/">47600000000</revenue>
+        <founded provenance="" v2_removed="v2b-unwinnable" />
+        <keypeople />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/hitachi/</id>
+        <name provenance="fullcontact_382">Hitachi</name>
+        <country provenance="http://dbpedia.org/resource/Hitachi+http://www.forbes.com/companies/hitachi/">Japan</country>
+        <city provenance="http://dbpedia.org/resource/Hitachi">Chiyoda, Tokyo</city>
+        <industry>Industrial Conglomerates</industry>
+        <assets provenance="http://www.forbes.com/companies/hitachi/">104700000000</assets>
+        <revenue provenance="http://www.forbes.com/companies/hitachi/">95700000000</revenue>
+        <founded provenance="">1910-01-01</founded>
+        <keypeople>
+            <name />
+            <name>Namihei Odaira</name>
+        </keypeople>
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/gd-power-development/</id>
+        <name provenance="http://dbpedia.org/resource/GD_Power_Development_Company">GD Power Development Company</name>
+        <country provenance="http://dbpedia.org/resource/GD_Power_Development_Company+http://www.forbes.com/companies/gd-power-development/">China</country>
+        <city provenance="http://dbpedia.org/resource/GD_Power_Development_Company">Beijing</city>
+        <industry>Electric Utilities</industry>
+        <assets provenance="http://www.forbes.com/companies/gd-power-development/">40400000000</assets>
+        <revenue provenance="http://www.forbes.com/companies/gd-power-development/">10800000000</revenue>
+        <founded provenance="">1992-01-01</founded>
+        <keypeople />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/inditex/</id>
+        <name provenance="http://www.forbes.com/companies/inditex/">Inditex</name>
+        <country provenance="http://dbpedia.org/resource/Inditex+http://www.forbes.com/companies/inditex/">Spain</country>
+        <city provenance="http://dbpedia.org/resource/Inditex">Arteixo</city>
+        <industry>Specialty Retail</industry>
+        <assets provenance="http://dbpedia.org/resource/Inditex">10950000000</assets>
+        <revenue provenance="http://dbpedia.org/resource/Inditex">13790000000</revenue>
+        <founded provenance="">1985-01-01</founded>
+        <keypeople>
+            <name>Rosalia Mera</name>
+            <name>Amancio Ortega Gaona</name>
+        </keypeople>
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/ppg-industries/</id>
+        <name provenance="http://dbpedia.org/resource/PPG_Industries">PPG Industries</name>
+        <country provenance="http://dbpedia.org/resource/PPG_Industries">United States</country>
+        <city provenance="">Pittsburgh</city>
+        <industry>Chemicals</industry>
+        <assets provenance="http://dbpedia.org/resource/PPG_Industries">14240000000</assets>
+        <revenue provenance="http://dbpedia.org/resource/PPG_Industries">15200000000</revenue>
+        <founded provenance="">1883-01-01</founded>
+        <keypeople>
+            <name>John Baptiste Ford</name>
+            <name>John Pitcairn</name>
+        </keypeople>
+    </company>
+    <company>
+        <id>http://dbpedia.org/resource/China_Shenhua_Energy_Company</id>
+        <name provenance="http://dbpedia.org/resource/China_Shenhua_Energy_Company">China Shenhua Energy Company</name>
+        <country provenance="http://dbpedia.org/resource/China_Shenhua_Energy_Company">China</country>
+        <city provenance="http://dbpedia.org/resource/China_Shenhua_Energy_Company">Beijing</city>
+        <industry>Oil Gas &amp; Consumable Fuels</industry>
+        <name provenance="" />
+        <assets provenance="">80400000000</assets>
+        <revenue provenance="">42800000000</revenue>
+        <founded provenance="">1995-01-01</founded>
+        <keypeople />
+    </company>
+    <company>
+        <id>http://dbpedia.org/resource/Larsen_&amp;_Toubro</id>
+        <name provenance="http://dbpedia.org/resource/Larsen_&amp;_Toubro">Larsen &amp; Toubro</name>
+        <country provenance="http://dbpedia.org/resource/Larsen_&amp;_Toubro">India</country>
+        <city provenance="http://dbpedia.org/resource/Larsen_&amp;_Toubro">Ballard EstateMumbaiMaharashtra</city>
+        <industry>Construction &amp; Engineering</industry>
+        <name provenance="" />
+        <assets provenance="">26700000000</assets>
+        <revenue provenance="http://dbpedia.org/resource/Larsen_&amp;_Toubro">136000000000</revenue>
+        <founded provenance="">1938-01-01</founded>
+        <keypeople>
+            <name>Henning Holck-Larsen</name>
+            <name>Soren Kristian Toubro</name>
+        </keypeople>
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/sherwin-williams/</id>
+        <name provenance="fullcontact_663">Sherwin-Williams</name>
+        <country provenance="fullcontact_663">United States</country>
+        <city provenance="fullcontact_663">Cleveland</city>
+        <industry>Chemicals</industry>
+        <name provenance="" />
+        <assets provenance="">6382000000</assets>
+        <revenue provenance="">10</revenue>
+        <founded provenance="">1866-01-01</founded>
+        <keypeople>
+            <name>Henry Sherwin</name>
+            <name>Edward Williams</name>
+        </keypeople>
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/sistema/</id>
+        <name provenance="fullcontact_678">Sistema</name>
+        <country provenance="http://www.forbes.com/companies/sistema/">Russia</country>
+        <city provenance="fullcontact_678">Moscow</city>
+        <industry>Financial Services</industry>
+        <assets provenance="http://www.forbes.com/companies/sistema/">44400000000</assets>
+        <revenue provenance="http://www.forbes.com/companies/sistema/">35500000000</revenue>
+        <founded provenance="">1993-01-01</founded>
+        <keypeople />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/hewlett-packard/</id>
+        <name provenance="fullcontact_389">Hewlett-Packard</name>
+        <country provenance="http://dbpedia.org/resource/Hewlett-Packard+fullcontact_389">United States</country>
+        <city provenance="fullcontact_389">Palo Alto</city>
+        <industry>Technology Hardware Storage &amp; Peripherals</industry>
+        <assets provenance="http://dbpedia.org/resource/Hewlett-Packard">105676000000</assets>
+        <revenue provenance="http://www.forbes.com/companies/hewlett-packard/">112100000000</revenue>
+        <founded provenance="">1939-01-01</founded>
+        <keypeople v2_removed="v2b-unwinnable" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/china-communications-services/</id>
+        <name provenance="http://dbpedia.org/resource/China_Communications_Services_Corporation">China Communications Services Corporation</name>
+        <country provenance="http://www.forbes.com/companies/china-communications-services/+http://dbpedia.org/resource/China_Communications_Services_Corporation">China</country>
+        <city provenance="http://dbpedia.org/resource/China_Communications_Services_Corporation">BeijingChina</city>
+        <industry>IT Services</industry>
+        <name provenance="" />
+        <assets provenance="http://www.forbes.com/companies/china-communications-services/">9200000000</assets>
+        <revenue provenance="http://www.forbes.com/companies/china-communications-services/">13500000000</revenue>
+        <founded provenance="">2006-01-01</founded>
+        <keypeople />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/swatch-group/</id>
+        <name provenance="fullcontact_709">Swatch Group</name>
+        <country provenance="fullcontact_709+http://www.forbes.com/companies/swatch-group/">Switzerland</country>
+        <city provenance="fullcontact_709">Biel</city>
+        <industry>Textiles Apparel &amp; Luxury Goods</industry>
+        <name provenance="" />
+        <assets provenance="http://www.forbes.com/companies/swatch-group/">11300000000</assets>
+        <revenue provenance="http://www.forbes.com/companies/swatch-group/">9100000000</revenue>
+        <founded provenance="">1983-01-01</founded>
+        <keypeople>
+            <name />
+            <name>Nicolas G. Hayek</name>
+        </keypeople>
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/abu-dhabi-commercial/</id>
+        <name provenance="http://www.forbes.com/companies/abu-dhabi-commercial/">Abu Dhabi Commercial Bank</name>
+        <country provenance="http://www.forbes.com/companies/abu-dhabi-commercial/+http://dbpedia.org/resource/Abu_Dhabi_Commercial_Bank">United Arab Emirates</country>
+        <city provenance="http://dbpedia.org/resource/Abu_Dhabi_Commercial_Bank">Abu Dhabi</city>
+        <industry>Banks</industry>
+        <name provenance="" />
+        <assets provenance="http://www.forbes.com/companies/abu-dhabi-commercial/">49900000000</assets>
+        <revenue provenance="http://www.forbes.com/companies/abu-dhabi-commercial/">2500000000</revenue>
+        <founded provenance="">1985-01-01</founded>
+        <keypeople />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/l-3-communications/</id>
+        <name provenance="http://dbpedia.org/resource/L-3_Communications">L-3 Communications</name>
+        <country provenance="http://dbpedia.org/resource/L-3_Communications">United States</country>
+        <city provenance="http://dbpedia.org/resource/L-3_Communications">New York</city>
+        <industry>Aerospace &amp; Defense</industry>
+        <name provenance="" />
+        <assets provenance="http://dbpedia.org/resource/L-3_Communications">14000000000</assets>
+        <revenue provenance="http://dbpedia.org/resource/L-3_Communications">12600000000</revenue>
+        <founded provenance="">1997-01-01</founded>
+        <keypeople />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/wells-fargo/</id>
+        <name provenance="http://dbpedia.org/resource/Wells_Fargo">Wells Fargo</name>
+        <country provenance="http://dbpedia.org/resource/Wells_Fargo">United States</country>
+        <city provenance="">Grafton</city>
+        <industry>Banks</industry>
+        <name provenance="" />
+        <assets provenance="http://dbpedia.org/resource/Wells_Fargo">1527000000000</assets>
+        <revenue provenance="http://dbpedia.org/resource/Wells_Fargo">83780000000</revenue>
+        <founded provenance="">1852-01-01</founded>
+        <keypeople>
+            <name />
+            <name>William Fargo</name>
+            <name>Henry Wells</name>
+        </keypeople>
+    </company>
+    <company>
+        <id>http://dbpedia.org/resource/Israel_Discount_Bank</id>
+        <name provenance="http://dbpedia.org/resource/Israel_Discount_Bank">Israel Discount Bank</name>
+        <country provenance="http://dbpedia.org/resource/Israel_Discount_Bank">Israel</country>
+        <city provenance="http://dbpedia.org/resource/Israel_Discount_Bank">Tel Aviv</city>
+        <industry>Banks</industry>
+        <name provenance="" />
+        <assets provenance="">57800000000</assets>
+        <revenue provenance="http://dbpedia.org/resource/Israel_Discount_Bank">4000000</revenue>
+        <founded provenance="">1935-01-01</founded>
+        <keypeople />
+    </company>
+    <company>
+        <id>http://dbpedia.org/resource/HollyFrontier</id>
+        <name provenance="http://dbpedia.org/resource/HollyFrontier">HollyFrontier</name>
+        <country provenance="">United States</country>
+        <city provenance="manual">Dallas, Texas</city>
+        <industry>Oil Gas &amp; Consumable Fuels</industry>
+        <assets provenance="manual">10060000000</assets>
+        <revenue provenance="manual">20160000000</revenue>
+        <founded provenance="manual" v2_removed="v2b-unwinnable" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/standard-chartered/</id>
+        <name provenance="http://www.forbes.com/companies/standard-chartered/+http://dbpedia.org/resource/Standard_Chartered+fullcontact_1297">Standard Chartered</name>
+        <country provenance="http://www.forbes.com/companies/standard-chartered/">United Kingdom</country>
+        <city provenance="http://dbpedia.org/resource/Standard_Chartered">London</city>
+        <industry>Banks</industry>
+        <assets provenance="manual">674380000000</assets>
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="manual" v2_removed="v2b-unwinnable" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/frontier-communications/</id>
+        <name provenance="http://www.forbes.com/companies/frontier-communications/+http://dbpedia.org/resource/Frontier_Communications">Frontier Communications</name>
+        <country provenance="http://www.forbes.com/companies/frontier-communications/">United States</country>
+        <city provenance="http://dbpedia.org/resource/Frontier_Communications">Stamford, Connecticut</city>
+        <industry>Diversified Telecommunication Services</industry>
+        <assets provenance="manual">16635000000</assets>
+        <revenue provenance="manual">4762000000</revenue>
+        <founded provenance="http://dbpedia.org/resource/Frontier_Communications">1935-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/nokia/</id>
+        <name provenance="http://www.forbes.com/companies/nokia/">Nokia</name>
+        <country provenance="http://www.forbes.com/companies/nokia/+fullcontact_545">Finland</country>
+        <city provenance="">Espoo</city>
+        <industry>Communications Equipment</industry>
+        <assets provenance="manual">34790000000</assets>
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="">1865-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/united-continental-holdings/</id>
+        <name provenance="http://www.forbes.com/companies/united-continental-holdings/+http://dbpedia.org/resource/United_Continental_Holdings">United Continental Holdings</name>
+        <country provenance="http://www.forbes.com/companies/united-continental-holdings/">United States</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Passenger Airlines</industry>
+        <assets provenance="manual">36810000000</assets>
+        <revenue provenance="manual">38280000000</revenue>
+        <founded provenance="http://dbpedia.org/resource/United_Continental_Holdings">2010-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/royal-bank-of-scotland/</id>
+        <name provenance="http://www.forbes.com/companies/royal-bank-of-scotland/">Royal Bank of Scotland</name>
+        <country provenance="http://www.forbes.com/companies/royal-bank-of-scotland/">United Kingdom</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Banks</industry>
+        <assets provenance="manual" v2_removed="v2b-unwinnable" />
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="manual" v2_removed="v2b-unwinnable" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/microsoft/</id>
+        <name provenance="http://www.forbes.com/companies/microsoft/+http://dbpedia.org/resource/Microsoft+fullcontact_512">Microsoft</name>
+        <country provenance="http://www.forbes.com/companies/microsoft/">United States</country>
+        <city provenance="http://dbpedia.org/resource/Microsoft">Microsoft Redmond CampusRedmond, Washington</city>
+        <industry>Software</industry>
+        <assets provenance="manual">153540000000</assets>
+        <revenue provenance="manual">83430000000</revenue>
+        <founded provenance="http://dbpedia.org/resource/Microsoft">1975-01-01</founded>
+        <keypeople provenance="http://dbpedia.org/resource/Microsoft">
+            <name>Paul Allen</name>
+            <name>Bill Gates</name>
+        </keypeople>
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/actavis/</id>
+        <name provenance="http://www.forbes.com/companies/actavis/">Actavis</name>
+        <country provenance="http://www.forbes.com/companies/actavis/">Ireland</country>
+        <city provenance="">Dublin</city>
+        <industry>Pharmaceuticals</industry>
+        <assets provenance="manual">22725900000</assets>
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="manual" v2_removed="v2a-absent" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/bunzl/</id>
+        <name provenance="http://www.forbes.com/companies/bunzl/">Bunzl</name>
+        <country provenance="http://www.forbes.com/companies/bunzl/">United Kingdom</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Trading Companies &amp; Distributors</industry>
+        <assets provenance="manual">5240000000</assets>
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="manual" v2_removed="v2a-absent" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://dbpedia.org/resource/Pegatron</id>
+        <name provenance="http://dbpedia.org/resource/Pegatron">Pegatron</name>
+        <country provenance="http://dbpedia.org/resource/Pegatron">Taiwan</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Electronic Equipment Instruments &amp; Components</industry>
+        <assets provenance="manual">13860000000</assets>
+        <revenue provenance="manual">32370000000</revenue>
+        <founded provenance="http://dbpedia.org/resource/Pegatron">2007-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/smith-nephew/</id>
+        <name provenance="http://www.forbes.com/companies/smith-nephew/">Smith &amp; Nephew</name>
+        <country provenance="http://www.forbes.com/companies/smith-nephew/">United Kingdom</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Health Care Equipment &amp; Supplies</industry>
+        <assets provenance="manual">5820000000</assets>
+        <revenue provenance="manual">4350000000</revenue>
+        <founded provenance="">1856-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/prada/</id>
+        <name provenance="http://www.forbes.com/companies/prada/+http://dbpedia.org/resource/Prada+fullcontact_598">Prada</name>
+        <country provenance="http://www.forbes.com/companies/prada/+http://dbpedia.org/resource/Prada">Italy</country>
+        <city provenance="http://dbpedia.org/resource/Prada">Milan</city>
+        <industry>Textiles Apparel &amp; Luxury Goods</industry>
+        <assets provenance="manual">5270000000</assets>
+        <revenue provenance="manual">4470000000</revenue>
+        <founded provenance="http://dbpedia.org/resource/Prada">1913-01-01</founded>
+        <keypeople provenance="http://dbpedia.org/resource/Prada">
+            <name>Mario Prada</name>
+        </keypeople>
+    </company>
+    <company>
+        <id>fullcontact_529</id>
+        <name provenance="">NCC Group</name>
+        <country provenance="">Sweden</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Construction &amp; Engineering</industry>
+        <assets provenance="manual">6050000000</assets>
+        <revenue provenance="manual">8900000000</revenue>
+        <founded provenance="manual" v2_removed="v2a-absent" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/crown-holdings/</id>
+        <name provenance="http://www.forbes.com/companies/crown-holdings/">Crown Holdings</name>
+        <country provenance="http://www.forbes.com/companies/crown-holdings/">United States</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Containers &amp; Packaging</industry>
+        <assets provenance="manual">8030000000</assets>
+        <revenue provenance="manual">8660000000</revenue>
+        <founded provenance="manual" v2_removed="v2b-unwinnable" />
+        <keypeople provenance="http://dbpedia.org/resource/Crown_Media_Holdings">
+            <name>Hallmark Cards</name>
+        </keypeople>
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/neste-oil/</id>
+        <name provenance="http://www.forbes.com/companies/neste-oil/">Neste Oil</name>
+        <country provenance="http://www.forbes.com/companies/neste-oil/+fullcontact_533">Finland</country>
+        <city provenance="fullcontact_533">Espoo</city>
+        <industry>Oil Gas &amp; Consumable Fuels</industry>
+        <assets provenance="manual">9730000000</assets>
+        <revenue provenance="manual">23240000000</revenue>
+        <founded provenance="manual" v2_removed="v2b-unwinnable" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/infosys/</id>
+        <name provenance="http://www.forbes.com/companies/infosys/+http://dbpedia.org/resource/Infosys">Infosys</name>
+        <country provenance="http://www.forbes.com/companies/infosys/+http://dbpedia.org/resource/Infosys">India</country>
+        <city provenance="">Bangalore</city>
+        <industry>IT Services</industry>
+        <assets provenance="manual">8730000000</assets>
+        <revenue provenance="manual">8100000000</revenue>
+        <founded provenance="http://dbpedia.org/resource/Infosys">1981-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2b-unwinnable" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/societe-generale/</id>
+        <name provenance="http://www.forbes.com/companies/societe-generale/">Société Générale</name>
+        <country provenance="http://www.forbes.com/companies/societe-generale/+fullcontact_686">France</country>
+        <city provenance="fullcontact_686">Paris</city>
+        <industry>Banks</industry>
+        <assets provenance="manual">1680000000000</assets>
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="fullcontact_686">1864-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/petronas-dagangan/</id>
+        <name provenance="http://www.forbes.com/companies/petronas-dagangan/">Petronas Dagangan</name>
+        <country provenance="http://www.forbes.com/companies/petronas-dagangan/+http://dbpedia.org/resource/Petronas">Malaysia</country>
+        <city provenance="http://dbpedia.org/resource/Petronas">Kuala Lumpur</city>
+        <industry>Oil Gas &amp; Consumable Fuels</industry>
+        <assets provenance="manual">161189024390</assets>
+        <revenue provenance="manual">96737804878</revenue>
+        <founded provenance="http://dbpedia.org/resource/Petronas">1974-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/tcl-corp/</id>
+        <name provenance="http://www.forbes.com/companies/tcl-corp/">TCL Corp</name>
+        <country provenance="http://www.forbes.com/companies/tcl-corp/">China</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Household Durables</industry>
+        <assets provenance="manual">12900000000</assets>
+        <revenue provenance="manual">13970000000</revenue>
+        <founded provenance="fullcontact_55">2001-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>fullcontact_985</id>
+        <name provenance="">OHL Group</name>
+        <country provenance="">Spain</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Construction &amp; Engineering</industry>
+        <assets provenance="manual">18780000000</assets>
+        <revenue provenance="manual">4910000000</revenue>
+        <founded provenance="manual" v2_removed="v2b-unwinnable" />
+        <keypeople provenance="manual" v2_removed="v2b-unwinnable" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/noble-energy/</id>
+        <name provenance="http://www.forbes.com/companies/noble-energy/+http://dbpedia.org/resource/Noble_Energy">Noble Energy</name>
+        <country provenance="http://www.forbes.com/companies/noble-energy/">United States</country>
+        <city provenance="manual">Houston, Texas</city>
+        <industry>Oil Gas &amp; Consumable Fuels</industry>
+        <assets provenance="manual">19642000000</assets>
+        <revenue provenance="manual">5015000000</revenue>
+        <founded provenance="http://dbpedia.org/resource/Noble_Energy">1932-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/saic-motor/</id>
+        <name provenance="http://www.forbes.com/companies/saic-motor/">SAIC Motor</name>
+        <country provenance="http://www.forbes.com/companies/saic-motor/">China</country>
+        <city provenance="">Shanghai</city>
+        <industry>Automobiles</industry>
+        <assets provenance="manual" v2_removed="v2b-unwinnable" />
+        <revenue provenance="manual">92360000000</revenue>
+        <founded provenance="manual" v2_removed="v2b-unwinnable" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>fullcontact_35</id>
+        <name provenance="">Thomson Reuters</name>
+        <country provenance="manual">Canada</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Professional Services</industry>
+        <assets provenance="manual">32440000000</assets>
+        <revenue provenance="manual">12700000000</revenue>
+        <founded provenance="manual" v2_removed="v2a-absent" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/bae-systems/</id>
+        <name provenance="http://www.forbes.com/companies/bae-systems/">BAE Systems</name>
+        <country provenance="http://www.forbes.com/companies/bae-systems/">United Kingdom</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Aerospace &amp; Defense</industry>
+        <assets provenance="manual">32460000000</assets>
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="manual" v2_removed="v2b-unwinnable" />
+        <keypeople provenance="manual" v2_removed="v2b-unwinnable" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/upm-kymmene/</id>
+        <name provenance="http://www.forbes.com/companies/upm-kymmene/">UPM-Kymmene</name>
+        <country provenance="http://www.forbes.com/companies/upm-kymmene/+http://dbpedia.org/resource/UPM_(company)+fullcontact_778">Finland</country>
+        <city provenance="http://dbpedia.org/resource/UPM_(company)+fullcontact_778">Helsinki</city>
+        <industry>Paper &amp; Forest Products</industry>
+        <assets provenance="manual">20160000000</assets>
+        <revenue provenance="manual">13370000000</revenue>
+        <founded provenance="http://dbpedia.org/resource/UPM_(company)+fullcontact_778">1996-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/health-care-reit/</id>
+        <name provenance="fullcontact_787">Ventas, Inc.</name>
+        <country provenance="http://www.forbes.com/companies/health-care-reit/">United States</country>
+        <city provenance="fullcontact_787">Chicago</city>
+        <industry>Health Care REITs</industry>
+        <assets provenance="manual">19730000000</assets>
+        <revenue provenance="manual">2810000000</revenue>
+        <founded provenance="manual" v2_removed="v2a-absent" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/mondi/</id>
+        <name provenance="http://www.forbes.com/companies/mondi/">Mondi</name>
+        <country provenance="http://www.forbes.com/companies/mondi/">United Kingdom</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Containers &amp; Packaging</industry>
+        <assets provenance="manual">8620000000</assets>
+        <revenue provenance="manual">8940000000</revenue>
+        <founded provenance="fullcontact_517">1967-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/telefonica/</id>
+        <name provenance="http://www.forbes.com/companies/telefonica/+http://dbpedia.org/resource/Telef%C3%B3nica">Telefónica</name>
+        <country provenance="http://www.forbes.com/companies/telefonica/+http://dbpedia.org/resource/Telef%C3%B3nica">Spain</country>
+        <city provenance="manual">Madrid</city>
+        <industry>Diversified Telecommunication Services</industry>
+        <assets provenance="manual">164150000000</assets>
+        <revenue provenance="manual">75830000000</revenue>
+        <founded provenance="http://dbpedia.org/resource/Telef%C3%B3nica">1924-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/sampo/</id>
+        <name provenance="http://www.forbes.com/companies/sampo/">Sampo</name>
+        <country provenance="http://www.forbes.com/companies/sampo/">Finland</country>
+        <city provenance="manual" v2_removed="v2a-absent" />
+        <industry>Insurance</industry>
+        <assets provenance="manual">44990000000</assets>
+        <revenue provenance="manual">8370000000</revenue>
+        <founded provenance="manual" v2_removed="v2a-absent" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/banco-santander/</id>
+        <name provenance="http://www.forbes.com/companies/banco-santander/">Banco Santander</name>
+        <country provenance="http://www.forbes.com/companies/banco-santander/+http://dbpedia.org/resource/Santander_Group+fullcontact_646">Spain</country>
+        <city provenance="manual">Santander</city>
+        <industry>Banks</industry>
+        <assets provenance="manual">1540000000000</assets>
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="http://dbpedia.org/resource/Santander_Group">1857-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/alpha-bank/</id>
+        <name provenance="http://www.forbes.com/companies/alpha-bank/+http://dbpedia.org/resource/Alpha_Bank+fullcontact_80">Alpha Bank</name>
+        <country provenance="http://www.forbes.com/companies/alpha-bank/+http://dbpedia.org/resource/Alpha_Bank+fullcontact_80">Greece</country>
+        <city provenance="http://dbpedia.org/resource/Alpha_Bank+fullcontact_80">Athens</city>
+        <industry>Banks</industry>
+        <assets provenance="manual">100227920000</assets>
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="manual" v2_removed="v2b-unwinnable" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://dbpedia.org/resource/Brookfield_Asset_Management</id>
+        <name provenance="http://dbpedia.org/resource/Brookfield_Asset_Management+fullcontact_172">Brookfield Asset Management</name>
+        <country provenance="http://dbpedia.org/resource/Brookfield_Asset_Management+fullcontact_172">Canada</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Capital Markets</industry>
+        <assets provenance="manual" v2_removed="v2b-unwinnable" />
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="http://dbpedia.org/resource/Brookfield_Asset_Management+fullcontact_172">1899-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2b-unwinnable" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/unicredit-group/</id>
+        <name provenance="http://www.forbes.com/companies/unicredit-group/">UniCredit Group</name>
+        <country provenance="http://www.forbes.com/companies/unicredit-group/">Italy</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Banks</industry>
+        <assets provenance="manual">1140000000000</assets>
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="manual" v2_removed="v2b-unwinnable" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/hikvision/</id>
+        <name provenance="http://www.forbes.com/companies/hikvision/">Hikvision</name>
+        <country provenance="http://www.forbes.com/companies/hikvision/">China</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Electronic Equipment Instruments &amp; Components</industry>
+        <assets provenance="manual" v2_removed="v2b-unwinnable" />
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="">2001-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/nordstrom/</id>
+        <name provenance="http://www.forbes.com/companies/nordstrom/+fullcontact_1446">Nordstrom</name>
+        <country provenance="http://www.forbes.com/companies/nordstrom/">United States</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Broadline Retail</industry>
+        <assets provenance="manual">8590000000</assets>
+        <revenue provenance="manual">12540000000</revenue>
+        <founded provenance="fullcontact_1446">1901-01-01</founded>
+        <keypeople provenance="fullcontact_1446">
+            <name>John W. Nordstrom</name>
+        </keypeople>
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/b-e-aerospace/</id>
+        <name provenance="http://www.forbes.com/companies/b-e-aerospace/+fullcontact_144">B/E Aerospace</name>
+        <country provenance="http://www.forbes.com/companies/b-e-aerospace/">United States</country>
+        <city provenance="">Wellington, Florida</city>
+        <industry>Aerospace &amp; Defense</industry>
+        <assets provenance="manual">5700000000</assets>
+        <revenue provenance="manual">3500000000</revenue>
+        <founded provenance="">1987-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/a2a/</id>
+        <name provenance="http://www.forbes.com/companies/a2a/+http://dbpedia.org/resource/A2A">A2A</name>
+        <country provenance="http://www.forbes.com/companies/a2a/+http://dbpedia.org/resource/A2A">Italy</country>
+        <city provenance="http://dbpedia.org/resource/A2A">Brescia</city>
+        <industry>Multi-Utilities</industry>
+        <assets provenance="manual" v2_removed="v2b-unwinnable" />
+        <revenue provenance="manual">7160000000</revenue>
+        <founded provenance="http://dbpedia.org/resource/A2A">2008-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://dbpedia.org/resource/NOMOS-BANK</id>
+        <name provenance="">Nomos Bank</name>
+        <country provenance="">Russia</country>
+        <city provenance="http://dbpedia.org/resource/NOMOS-BANK">Moscow</city>
+        <industry>Banks</industry>
+        <assets provenance="manual" v2_removed="v2b-unwinnable" />
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="manual" v2_removed="v2b-unwinnable" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/eads/</id>
+        <name provenance="http://www.forbes.com/companies/eads/">EADS</name>
+        <country provenance="manual">Netherlands</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Aerospace &amp; Defense</industry>
+        <assets provenance="manual">124670000000</assets>
+        <revenue provenance="manual">77750000000</revenue>
+        <founded provenance="manual" v2_removed="v2a-absent" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/swiss-life-holding/</id>
+        <name provenance="http://www.forbes.com/companies/swiss-life-holding/">Swiss Life Holding</name>
+        <country provenance="http://www.forbes.com/companies/swiss-life-holding/">Switzerland</country>
+        <city provenance="">Zürich</city>
+        <industry>Insurance</industry>
+        <assets provenance="manual">192210000000</assets>
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="">1857-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/oneok/</id>
+        <name provenance="http://www.forbes.com/companies/oneok/+http://dbpedia.org/resource/ONEOK">Oneok</name>
+        <country provenance="http://www.forbes.com/companies/oneok/">United States</country>
+        <city provenance="http://dbpedia.org/resource/ONEOK">Tulsa, Oklahoma</city>
+        <industry>Oil Gas &amp; Consumable Fuels</industry>
+        <assets provenance="manual">17740000000</assets>
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="http://dbpedia.org/resource/ONEOK">1906-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/sears-holdings/</id>
+        <name provenance="http://www.forbes.com/companies/sears-holdings/">Sears Holdings</name>
+        <country provenance="http://www.forbes.com/companies/sears-holdings/">United States</country>
+        <city provenance="manual">Hoffman Estates, Illinois</city>
+        <industry>Broadline Retail</industry>
+        <assets provenance="manual">18261000000</assets>
+        <revenue provenance="manual">36188000000</revenue>
+        <founded provenance="manual" v2_removed="v2b-unwinnable" />
+        <keypeople provenance="http://dbpedia.org/resource/Sears">
+            <name>Richard Warren Sears</name>
+            <name>Alvah Curtis Roebuck</name>
+        </keypeople>
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/tokyo-electron/</id>
+        <name provenance="http://www.forbes.com/companies/tokyo-electron/+http://dbpedia.org/resource/Tokyo_Electron">Tokyo Electron</name>
+        <country provenance="http://www.forbes.com/companies/tokyo-electron/+http://dbpedia.org/resource/Tokyo_Electron+fullcontact_724">Japan</country>
+        <city provenance="fullcontact_724">Tokyo</city>
+        <industry>Semiconductors &amp; Semiconductor Equipment</industry>
+        <assets provenance="manual">7640000000</assets>
+        <revenue provenance="manual">5370000000</revenue>
+        <founded provenance="http://dbpedia.org/resource/Tokyo_Electron">1963-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/clorox/</id>
+        <name provenance="http://www.forbes.com/companies/clorox/+http://dbpedia.org/resource/Clorox">Clorox</name>
+        <country provenance="http://www.forbes.com/companies/clorox/">United States</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Household Products</industry>
+        <assets provenance="manual">4390000000</assets>
+        <revenue provenance="manual">5610000000</revenue>
+        <founded provenance="http://dbpedia.org/resource/Clorox">1913-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/mcdonalds/</id>
+        <name provenance="http://www.forbes.com/companies/mcdonalds/">McDonald's</name>
+        <country provenance="http://www.forbes.com/companies/mcdonalds/">United States</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Hotels Restaurants &amp; Leisure</industry>
+        <assets provenance="manual">36630000000</assets>
+        <revenue provenance="manual">28110000000</revenue>
+        <founded provenance="manual" v2_removed="v2b-unwinnable" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/vestas-wind-systems/</id>
+        <name provenance="http://www.forbes.com/companies/vestas-wind-systems/">Vestas Wind Systems</name>
+        <country provenance="http://www.forbes.com/companies/vestas-wind-systems/+http://dbpedia.org/resource/Vestas+fullcontact_793">Denmark</country>
+        <city provenance="http://dbpedia.org/resource/Vestas+fullcontact_793">Aarhus</city>
+        <industry>Electrical Equipment</industry>
+        <assets provenance="manual">7790000000</assets>
+        <revenue provenance="manual">8160000000</revenue>
+        <founded provenance="http://dbpedia.org/resource/Vestas">1945-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/meadwestvaco/</id>
+        <name provenance="http://www.forbes.com/companies/meadwestvaco/">MeadWestvaco</name>
+        <country provenance="http://www.forbes.com/companies/meadwestvaco/">United States</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Containers &amp; Packaging</industry>
+        <assets provenance="manual">10285000000</assets>
+        <revenue provenance="manual">5400000000</revenue>
+        <founded provenance="manual" v2_removed="v2a-absent" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/power-finance/</id>
+        <name provenance="http://www.forbes.com/companies/power-finance/">Power Finance</name>
+        <country provenance="http://www.forbes.com/companies/power-finance/+http://dbpedia.org/resource/Power_Finance_Corporation">India</country>
+        <city provenance="http://dbpedia.org/resource/Power_Finance_Corporation">New Delhi</city>
+        <industry>Financial Services</industry>
+        <assets provenance="manual">30060635459</assets>
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="http://dbpedia.org/resource/Power_Finance_Corporation">1986-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/siemens/</id>
+        <name provenance="http://www.forbes.com/companies/siemens/+fullcontact_670">Siemens</name>
+        <country provenance="fullcontact_670">Germany</country>
+        <city provenance="fullcontact_670">Munich</city>
+        <industry>Industrial Conglomerates</industry>
+        <assets provenance="manual">140410000000</assets>
+        <revenue provenance="manual">97580000000</revenue>
+        <founded provenance="fullcontact_670">1847-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/bbmg/</id>
+        <name provenance="http://www.forbes.com/companies/bbmg/+http://dbpedia.org/resource/BBMG+fullcontact_1">BBMG</name>
+        <country provenance="http://www.forbes.com/companies/bbmg/+http://dbpedia.org/resource/BBMG">China</country>
+        <city provenance="http://dbpedia.org/resource/BBMG">Beijing</city>
+        <industry>Construction Materials</industry>
+        <assets provenance="manual">16326591123</assets>
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="http://dbpedia.org/resource/BBMG">1996-01-01</founded>
+        <keypeople provenance="fullcontact_1">
+            <name>Raphael Bemporad</name>
+        </keypeople>
+    </company>
+    <company>
+        <id>http://dbpedia.org/resource/Unibail-Rodamco</id>
+        <name provenance="http://dbpedia.org/resource/Unibail-Rodamco+fullcontact_769">Unibail-Rodamco</name>
+        <country provenance="http://dbpedia.org/resource/Unibail-Rodamco+fullcontact_769">France</country>
+        <city provenance="http://dbpedia.org/resource/Unibail-Rodamco+fullcontact_769">Paris</city>
+        <industry>Retail REITs</industry>
+        <assets provenance="manual">44670000000</assets>
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="http://dbpedia.org/resource/Unibail-Rodamco">2007-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/bouygues/</id>
+        <name provenance="http://www.forbes.com/companies/bouygues/+http://dbpedia.org/resource/Bouygues">Bouygues</name>
+        <country provenance="http://www.forbes.com/companies/bouygues/+http://dbpedia.org/resource/Bouygues+fullcontact_165">France</country>
+        <city provenance="manual">Paris</city>
+        <industry>Construction &amp; Engineering</industry>
+        <assets provenance="manual">47250000000</assets>
+        <revenue provenance="manual">44420000000</revenue>
+        <founded provenance="http://dbpedia.org/resource/Bouygues+fullcontact_165">1952-01-01</founded>
+        <keypeople provenance="http://dbpedia.org/resource/Bouygues">
+            <name>Francis Bouygues</name>
+        </keypeople>
+    </company>
+    <company>
+        <id>http://dbpedia.org/resource/%C3%89lectricit%C3%A9_de_France</id>
+        <name provenance="http://dbpedia.org/resource/%C3%89lectricit%C3%A9_de_France">Électricité de France</name>
+        <country provenance="http://dbpedia.org/resource/%C3%89lectricit%C3%A9_de_France+fullcontact_281">France</country>
+        <city provenance="http://dbpedia.org/resource/%C3%89lectricit%C3%A9_de_France+fullcontact_281">Paris</city>
+        <industry>Electric Utilities</industry>
+        <assets provenance="manual">354640000000</assets>
+        <revenue provenance="manual">104400000000</revenue>
+        <founded provenance="http://dbpedia.org/resource/%C3%89lectricit%C3%A9_de_France">1946-01-01</founded>
+        <keypeople provenance="http://dbpedia.org/resource/%C3%89lectricit%C3%A9_de_France">
+            <name>Marcel Paul</name>
+        </keypeople>
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/g4s/</id>
+        <name provenance="http://www.forbes.com/companies/g4s/">G4S</name>
+        <country provenance="http://www.forbes.com/companies/g4s/">United Kingdom</country>
+        <city provenance="">London</city>
+        <industry>Commercial Services &amp; Supplies</industry>
+        <assets provenance="manual">8862912000</assets>
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="manual" v2_removed="v2b-unwinnable" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/atlantia/</id>
+        <name provenance="http://www.forbes.com/companies/atlantia/">Atlantia</name>
+        <country provenance="http://www.forbes.com/companies/atlantia/+http://dbpedia.org/resource/Atlantia_(company)">Italy</country>
+        <city provenance="http://dbpedia.org/resource/Atlantia_(company)">Rome</city>
+        <industry>Transportation Infrastructure</industry>
+        <assets provenance="manual" v2_removed="v2b-unwinnable" />
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="manual" v2_removed="v2b-unwinnable" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/petronas-chemicals/</id>
+        <name provenance="http://www.forbes.com/companies/petronas-chemicals/">Petronas Chemicals</name>
+        <country provenance="http://www.forbes.com/companies/petronas-chemicals/+http://dbpedia.org/resource/Petronas">Malaysia</country>
+        <city provenance="http://dbpedia.org/resource/Petronas">Kuala Lumpur</city>
+        <industry>Chemicals</industry>
+        <assets provenance="manual">8470000000</assets>
+        <revenue provenance="manual">4810000000</revenue>
+        <founded provenance="manual" v2_removed="v2b-unwinnable" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/anheuser-busch-inbev/</id>
+        <name provenance="http://www.forbes.com/companies/anheuser-busch-inbev/">Anheuser-Busch InBev</name>
+        <country provenance="http://www.forbes.com/companies/anheuser-busch-inbev/">Belgium</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Beverages</industry>
+        <assets provenance="manual">141670000000</assets>
+        <revenue provenance="manual">43200000000</revenue>
+        <founded provenance="manual" v2_removed="v2b-unwinnable" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/teva-pharmaceutical/</id>
+        <name provenance="http://www.forbes.com/companies/teva-pharmaceutical/">Teva Pharmaceutical Inds</name>
+        <country provenance="http://www.forbes.com/companies/teva-pharmaceutical/+fullcontact_1495">Israel</country>
+        <city provenance="fullcontact_1495">Petah Tikva</city>
+        <industry>Pharmaceuticals</industry>
+        <assets provenance="manual">47510000000</assets>
+        <revenue provenance="manual">20310000000</revenue>
+        <founded provenance="">1901-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/carnival/</id>
+        <name provenance="http://www.forbes.com/companies/carnival/">Carnival</name>
+        <country provenance="http://www.forbes.com/companies/carnival/">United States</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Hotels Restaurants &amp; Leisure</industry>
+        <assets provenance="manual">40100000000</assets>
+        <revenue provenance="manual">15460000000</revenue>
+        <founded provenance="fullcontact_195">1972-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/integrys-energy/</id>
+        <name provenance="http://www.forbes.com/companies/integrys-energy/+http://dbpedia.org/resource/Integrys_Energy_Group">Integrys Energy Group</name>
+        <country provenance="http://www.forbes.com/companies/integrys-energy/">United States</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Multi-Utilities</industry>
+        <assets provenance="manual">11243500000</assets>
+        <revenue provenance="manual">5600000000</revenue>
+        <founded provenance="http://dbpedia.org/resource/Integrys_Energy_Group">2007-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/acer/</id>
+        <name provenance="http://www.forbes.com/companies/acer/+fullcontact_52">Acer</name>
+        <country provenance="http://dbpedia.org/resource/Acer_Inc.+fullcontact_52">Taiwan</country>
+        <city provenance="manual">Xizhi District, New Taipei City</city>
+        <industry>Technology Hardware Storage &amp; Peripherals</industry>
+        <assets provenance="manual">6350000000</assets>
+        <revenue provenance="manual">12290000000</revenue>
+        <founded provenance="http://dbpedia.org/resource/Acer_Inc.">1976-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/anglo-american/</id>
+        <name provenance="http://www.forbes.com/companies/anglo-american/+fullcontact_97">Anglo American</name>
+        <country provenance="http://www.forbes.com/companies/anglo-american/">United Kingdom</country>
+        <city provenance="http://dbpedia.org/resource/Anglo_American_plc+fullcontact_97">London</city>
+        <industry>Metals &amp; Mining</industry>
+        <assets provenance="manual">71170000000</assets>
+        <revenue provenance="manual">29340000000</revenue>
+        <founded provenance="http://dbpedia.org/resource/Anglo_American_plc">1999-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/mitsubishi-materials/</id>
+        <name provenance="http://www.forbes.com/companies/mitsubishi-materials/">Mitsubishi Materials</name>
+        <country provenance="http://www.forbes.com/companies/mitsubishi-materials/">Japan</country>
+        <city provenance="">Tokyo</city>
+        <industry>Metals &amp; Mining</industry>
+        <assets provenance="manual">17250000000</assets>
+        <revenue provenance="manual">13920000000</revenue>
+        <founded provenance="">1950-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/turkcell/</id>
+        <name provenance="http://www.forbes.com/companies/turkcell/+http://dbpedia.org/resource/Turkcell">Turkcell</name>
+        <country provenance="http://www.forbes.com/companies/turkcell/+http://dbpedia.org/resource/Turkcell+fullcontact_759">Turkey</country>
+        <city provenance="http://dbpedia.org/resource/Turkcell+fullcontact_759">Istanbul</city>
+        <industry>Wireless Telecommunication Services</industry>
+        <assets provenance="manual">10040000000</assets>
+        <revenue provenance="manual">6180000000</revenue>
+        <founded provenance="http://dbpedia.org/resource/Turkcell">1994-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/jyske-bank/</id>
+        <name provenance="http://www.forbes.com/companies/jyske-bank/+fullcontact_22">Jyske Bank</name>
+        <country provenance="http://www.forbes.com/companies/jyske-bank/">Denmark</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Banks</industry>
+        <assets provenance="manual">48510000000</assets>
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="manual" v2_removed="v2a-absent" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/ternium/</id>
+        <name provenance="http://www.forbes.com/companies/ternium/">Ternium</name>
+        <country provenance="http://www.forbes.com/companies/ternium/">Luxembourg</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Metals &amp; Mining</industry>
+        <assets provenance="manual">10370000000</assets>
+        <revenue provenance="manual">8530000000</revenue>
+        <founded provenance="fullcontact_736">2005-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/kasikornbank/</id>
+        <name provenance="http://www.forbes.com/companies/kasikornbank/+http://dbpedia.org/resource/Kasikornbank">Kasikornbank</name>
+        <country provenance="http://www.forbes.com/companies/kasikornbank/+http://dbpedia.org/resource/Kasikornbank+fullcontact_449">Thailand</country>
+        <city provenance="http://dbpedia.org/resource/Kasikornbank+fullcontact_449">Bangkok</city>
+        <industry>Banks</industry>
+        <assets provenance="manual">69790000000</assets>
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="http://dbpedia.org/resource/Kasikornbank">1945-01-01</founded>
+        <keypeople provenance="http://dbpedia.org/resource/Kasikornbank">
+            <name>Choti Lamsam</name>
+        </keypeople>
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/woolworths/</id>
+        <name provenance="http://www.forbes.com/companies/woolworths/">Woolworths</name>
+        <country provenance="http://www.forbes.com/companies/woolworths/+http://dbpedia.org/resource/Woolworths_Limited">Australia</country>
+        <city provenance="http://dbpedia.org/resource/Woolworths_Limited">Bella Vista, New South Wales</city>
+        <industry>Consumer Staples Distribution &amp; Retail</industry>
+        <assets provenance="manual" v2_removed="v2b-unwinnable" />
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="http://dbpedia.org/resource/Woolworths_Limited">1924-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/hyundai-steel/</id>
+        <name provenance="http://www.forbes.com/companies/hyundai-steel/+http://dbpedia.org/resource/Hyundai_Steel+fullcontact_405">Hyundai Steel</name>
+        <country provenance="http://dbpedia.org/resource/Hyundai_Steel">South Korea</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Metals &amp; Mining</industry>
+        <assets provenance="manual" v2_removed="v2b-unwinnable" />
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="http://dbpedia.org/resource/Hyundai_Steel">1953-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/mitsubishi-motors/</id>
+        <name provenance="http://www.forbes.com/companies/mitsubishi-motors/">Mitsubishi Motors</name>
+        <country provenance="http://www.forbes.com/companies/mitsubishi-motors/">Japan</country>
+        <city provenance="manual" v2_removed="v2a-absent" />
+        <industry>Automobiles</industry>
+        <assets provenance="manual">14340000000</assets>
+        <revenue provenance="manual">20670000000</revenue>
+        <founded provenance="manual" v2_removed="v2a-absent" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://dbpedia.org/resource/Weir_Group</id>
+        <name provenance="http://dbpedia.org/resource/Weir_Group">Weir Group</name>
+        <country provenance="">United Kingdom</country>
+        <city provenance="http://dbpedia.org/resource/Weir_Group">Glasgow</city>
+        <industry>Machinery</industry>
+        <assets provenance="manual">5220000000</assets>
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="http://dbpedia.org/resource/Weir_Group">1871-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/telus/</id>
+        <name provenance="http://www.forbes.com/companies/telus/+fullcontact_731">TELUS</name>
+        <country provenance="http://www.forbes.com/companies/telus/+http://dbpedia.org/resource/Telus_TV+fullcontact_731">Canada</country>
+        <city provenance="fullcontact_731">Vancouver</city>
+        <industry>Diversified Telecommunication Services</industry>
+        <assets provenance="manual">20260000000</assets>
+        <revenue provenance="manual">10890000000</revenue>
+        <founded provenance="manual" v2_removed="v2b-unwinnable" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/vakifbank/</id>
+        <name provenance="http://www.forbes.com/companies/vakifbank/">VakifBank</name>
+        <country provenance="http://www.forbes.com/companies/vakifbank/+fullcontact_782">Turkey</country>
+        <city provenance="fullcontact_782">İstanbul</city>
+        <industry>Banks</industry>
+        <assets provenance="manual">65920000000</assets>
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="fullcontact_782">1954-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/masco/</id>
+        <name provenance="http://www.forbes.com/companies/masco/">Masco</name>
+        <country provenance="http://www.forbes.com/companies/masco/">United States</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Building Products</industry>
+        <assets provenance="manual">6960000000</assets>
+        <revenue provenance="manual">8170000000</revenue>
+        <founded provenance="">1929-01-01</founded>
+        <keypeople provenance="">
+            <name>Alex Manoogian</name>
+        </keypeople>
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/lg-uplus/</id>
+        <name provenance="http://www.forbes.com/companies/lg-uplus/">LG Uplus</name>
+        <country provenance="">South Korea</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Wireless Telecommunication Services</industry>
+        <assets provenance="manual">11170000000</assets>
+        <revenue provenance="manual">10570000000</revenue>
+        <founded provenance="">1996-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/sk-holdings/</id>
+        <name provenance="http://www.forbes.com/companies/sk-holdings/">SK Holdings</name>
+        <country provenance="manual">South Korea</country>
+        <city provenance="manual" v2_removed="v2a-absent" />
+        <industry>Industrial Conglomerates</industry>
+        <assets provenance="manual" v2_removed="v2b-unwinnable" />
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="manual" v2_removed="v2a-absent" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/pge/</id>
+        <name provenance="http://www.forbes.com/companies/pge/">PG&amp;E</name>
+        <country provenance="http://www.forbes.com/companies/pge/">United States</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Multi-Utilities</industry>
+        <assets provenance="manual">55610000000</assets>
+        <revenue provenance="manual">15600000000</revenue>
+        <founded provenance="">1905-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/mitsubishi-corp/</id>
+        <name provenance="http://www.forbes.com/companies/mitsubishi-corp/">Mitsubishi Corp</name>
+        <country provenance="http://www.forbes.com/companies/mitsubishi-corp/+http://dbpedia.org/resource/Mitsubishi_Corporation">Japan</country>
+        <city provenance="">Tokyo</city>
+        <industry>Trading Companies &amp; Distributors</industry>
+        <assets provenance="manual">146700000000</assets>
+        <revenue provenance="manual">73560000000</revenue>
+        <founded provenance="manual" v2_removed="v2b-unwinnable" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/eaton/</id>
+        <name provenance="http://www.forbes.com/companies/eaton/">Eaton</name>
+        <country provenance="http://www.forbes.com/companies/eaton/">Ireland</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Electrical Equipment</industry>
+        <assets provenance="manual">35490000000</assets>
+        <revenue provenance="manual">22050000000</revenue>
+        <founded provenance="fullcontact_277">1911-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/eletrobras/</id>
+        <name provenance="http://www.forbes.com/companies/eletrobras/">Eletrobrás</name>
+        <country provenance="http://www.forbes.com/companies/eletrobras/+http://dbpedia.org/resource/Eletrobras+fullcontact_285">Brazil</country>
+        <city provenance="fullcontact_285">Rio De Janeiro</city>
+        <industry>Electric Utilities</industry>
+        <assets provenance="manual" v2_removed="v2b-unwinnable" />
+        <revenue provenance="manual" v2_removed="v2b-unwinnable" />
+        <founded provenance="http://dbpedia.org/resource/Eletrobras+fullcontact_285">1962-01-01</founded>
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>fullcontact_746</id>
+        <name provenance="">Tokyu</name>
+        <country provenance="">Japan</country>
+        <city provenance="manual" v2_removed="v2a-absent" />
+        <industry>Ground Transportation</industry>
+        <assets provenance="manual">19080000000</assets>
+        <revenue provenance="manual">11050000000</revenue>
+        <founded provenance="manual" v2_removed="v2a-absent" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+    <company>
+        <id>http://www.forbes.com/companies/towers-watson/</id>
+        <name provenance="http://www.forbes.com/companies/towers-watson/">Towers Watson &amp; Co.</name>
+        <country provenance="http://www.forbes.com/companies/towers-watson/">United States</country>
+        <city provenance="manual" v2_removed="v2b-unwinnable" />
+        <industry>Professional Services</industry>
+        <assets provenance="manual" v2_removed="v2b-unwinnable" />
+        <revenue provenance="manual">3660000000</revenue>
+        <founded provenance="manual" v2_removed="v2b-unwinnable" />
+        <keypeople provenance="manual" v2_removed="v2a-absent" />
+    </company>
+</companies>

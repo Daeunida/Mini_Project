@@ -1,0 +1,2 @@
+level,paraphrase_attempts,paraphrase_committed,mean_edit_distance,mean_token_jaccard_drop,strict_cache_miss_count,llm_unchanged_count,llm_near_identity_count
+medium,2999,676,0.204139,0.225891,0,329,14

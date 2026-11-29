@@ -1,0 +1,198 @@
+entity_id,source,attribute,original_value,reason,knob,level
+products_1_67904610,products_1,bus_standard,SATA 6 Gb/s,closeness_floor_exhausted_retries,6,medium
+products_1_31257390,products_1,bus_standard,PCIe 3.0 (x4),closeness_floor_exhausted_retries,6,medium
+products_1_25436518,products_1,capacity_gb,"500,0",cell_collision_with_prior_knob,6,medium
+products_1_34143288,products_1,capacity_gb,"256,0",cell_collision_with_prior_knob,6,medium
+products_1_50232345,products_1,capacity_gb,"2.000,0",cell_collision_with_prior_knob,6,medium
+products_1_63493764,products_1,capacity_gb,"6.000,0",cell_collision_with_prior_knob,6,medium
+products_1_35800770,products_1,capacity_gb,"1.000,0",cell_collision_with_prior_knob,6,medium
+products_1_1367517,products_1,capacity_gb,"1.000,0",cell_collision_with_prior_knob,6,medium
+products_1_74156633,products_1,capacity_gb,"500,0",cell_collision_with_prior_knob,6,medium
+products_1_31257390,products_1,capacity_gb,"1.000,0",cell_collision_with_prior_knob,6,medium
+products_1_8072830,products_1,capacity_gb,"16,0",cell_collision_with_prior_knob,6,medium
+products_1_96835518,products_1,capacity_gb,"4.000,0",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00108__products_1,products_1,capacity_gb,"64,0",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00141__products_1,products_1,capacity_gb,"16,0",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00153__products_1,products_1,capacity_gb,"64,0",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00248__products_1,products_1,capacity_gb,"64,0",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00256__products_1,products_1,capacity_gb,"8,0",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00311__products_1,products_1,capacity_gb,"128,0",cell_collision_with_prior_knob,6,medium
+products_1_47203114,products_1,form_factor,3.5 inches,closeness_floor_exhausted_retries,6,medium
+products_1_36580730,products_1,form_factor,"2.5""",closeness_floor_exhausted_retries,6,medium
+products_1_7179251,products_1,gpu_chipset,GeForce 1660 GTX,cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00326__products_1,products_1,gpu_chipset,X12 OrchidBridge,cell_collision_with_prior_knob,6,medium
+products_1_16849538,products_1,interface,USB-A,closeness_floor_exhausted_retries,6,medium
+products_1_6206655,products_1,length_millimeters,9.0,numeric_jitter_exhausted_retries,6,medium
+products_1_4891594,products_1,list_price,"240,98",cell_collision_with_prior_knob,6,medium
+products_1_4586576,products_1,list_price,"1.742,7",cell_collision_with_prior_knob,6,medium
+products_1_16588524,products_1,list_price,"29,37",cell_collision_with_prior_knob,6,medium
+products_1_71663409,products_1,list_price,"279,00",cell_collision_with_prior_knob,6,medium
+products_1_53672855,products_1,list_price,123,numeric_jitter_exhausted_retries,6,medium
+products_1_36016429,products_1,list_price,369,numeric_jitter_exhausted_retries,6,medium
+products_1_3578071,products_1,list_price,"293,99",cell_collision_with_prior_knob,6,medium
+products_1_27969946,products_1,list_price,"999,99",cell_collision_with_prior_knob,6,medium
+products_1_24614355,products_1,list_price,"1.069,95",cell_collision_with_prior_knob,6,medium
+products_1_5311205,products_1,list_price,"668,00",cell_collision_with_prior_knob,6,medium
+products_1_25469647,products_1,list_price,"1.321,6000000000001",cell_collision_with_prior_knob,6,medium
+products_1_22872122,products_1,list_price,"173,49",cell_collision_with_prior_knob,6,medium
+products_1_41098467,products_1,list_price,"251,99",cell_collision_with_prior_knob,6,medium
+products_1_35966001,products_1,list_price,"400,99",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00000__products_1,products_1,list_price,"159,99",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00029__products_1,products_1,list_price,"329,00",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00049__products_1,products_1,list_price,"289,99",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00078__products_1,products_1,list_price,"79,90",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00100__products_1,products_1,list_price,"129,00",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00126__products_1,products_1,list_price,"219,00",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00175__products_1,products_1,list_price,"899,00",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00181__products_1,products_1,list_price,"329,00",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00213__products_1,products_1,list_price,"179,00",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00215__products_1,products_1,list_price,"329,00",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00245__products_1,products_1,list_price,"129,00",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00270__products_1,products_1,list_price,"329,90",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00302__products_1,products_1,list_price,"74,50",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00316__products_1,products_1,list_price,"179,99",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00318__products_1,products_1,list_price,"329,99",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00325__products_1,products_1,list_price,"129,40",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00351__products_1,products_1,list_price,"329,00",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00356__products_1,products_1,list_price,"249,00",cell_collision_with_prior_knob,6,medium
+products_1_22682562,products_1,model_name,860,cell_collision_with_prior_knob,6,medium
+products_1_28212814,products_1,model_name,GeForce RTX 2070 8GB XLR8 Gaming OC Triple Fan,cell_collision_with_prior_knob,6,medium
+products_1_98803698,products_1,product_description,"2GB GeForce GT 710, Passive, Single Slot, PCIe 2.0 (x1), 192 Cores, 954MHz GPU, 5012MHz GDDR5, 4x HDMI",cell_collision_with_prior_knob,6,medium
+products_1_6951663,products_1,product_description,DT80/256GB Black/Silver 256GB USB 3.2 Type-C Flash Drive r200MBs w60MB/s Kingston DataTraveler 80 MBF Rectangular Retail,cell_collision_with_prior_knob,6,medium
+products_1_31663634,products_1,sequential_read_mb_s,"1,500.0",cell_collision_with_prior_knob,6,medium
+products_1_23766798,products_1,sequential_read_mb_s,300.0,numeric_jitter_exhausted_retries,6,medium
+products_1_31257390,products_1,sequential_write_mb_s,2800.0,numeric_jitter_exhausted_retries,6,medium
+products_1_36829921,products_1,video_memory_gb,"6,0",cell_collision_with_prior_knob,6,medium
+products_1_58505382,products_1,video_memory_gb,"6,0",cell_collision_with_prior_knob,6,medium
+products_1_17291157,products_1,video_memory_gb,"6,0",cell_collision_with_prior_knob,6,medium
+products_1_48259418,products_1,video_memory_gb,"8,0",cell_collision_with_prior_knob,6,medium
+products_1_68277426,products_1,video_memory_gb,"6,0",cell_collision_with_prior_knob,6,medium
+products_1_41744188,products_1,video_memory_gb,"8,0",cell_collision_with_prior_knob,6,medium
+products_1_24025819,products_1,video_memory_gb,"4,0",cell_collision_with_prior_knob,6,medium
+products_1_27166335,products_1,video_memory_gb,"11,0",cell_collision_with_prior_knob,6,medium
+products_1_61786604,products_1,weight_grams,11.0,numeric_jitter_exhausted_retries,6,medium
+products_1_15871125,products_1,width_millimeters,22.0,closeness_floor_exhausted_retries,6,medium
+products_2_8399803,products_2,busType,SATA,closeness_floor_exhausted_retries,6,medium
+products_2_44040429,products_2,busType,SATA,closeness_floor_exhausted_retries,6,medium
+products_2_4004646,products_2,capacityGb,2000.0,numeric_jitter_exhausted_retries,6,medium
+products_2_51318537,products_2,capacityGb,128.0,numeric_jitter_exhausted_retries,6,medium
+products_2_91194891,products_2,capacityGb,2000.0,numeric_jitter_exhausted_retries,6,medium
+k02_noncorner_products_00109__products_2,products_2,capacityGb,64.0,numeric_jitter_exhausted_retries,6,medium
+k02_noncorner_products_00208__products_2,products_2,chipset,200 LumaCore,cell_collision_with_prior_knob,6,medium
+products_2_40544191,products_2,connectionType,USB-C,closeness_floor_exhausted_retries,6,medium
+products_2_58710753,products_2,descriptionText,"Specifications: Brand- HP HP Option Part Number(s)- 759208-B21 HP Part Number(s)- 759546-001 HP Assembly Number(s)- 748385-001 Capacity- 300GB Form Factor- 2.5\"" SFF Interface Type- SAS Data Transfer Rate- 12 Gbps Spindle Speed- 15,000 RPM Condition- This item is certified to be in Grade A condition, cosmetically perfect, and tested by our experts to be ready for use!Disclaimer: Pictures may not be an exact representation of the part.Return Policy:Not completely satisfied with your purchase? Give call a us within 30 days to take advantage of our complimentary 30-Day Guarantee!**Please note: some exclusions apply, see our full return policy here.Compatibility: Give us a call to find out more about compatiblity for this item!",cell_collision_with_prior_knob,6,medium
+products_2_78404862,products_2,descriptionText,LaCie fills the need for high-performance portable spin. with the Rugged SSD Pro. Join us as we take it for a storage,cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00003__products_2,products_2,descriptionText,"Compact hardware token for secure USB-C transfer and portable credential storage, featuring file connectivity, onboard encryption, and a durable anodized shell for everyday carry.",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00301__products_2,products_2,descriptionText,"Compact fictional countertop beverage cooler featuring dual-zone thermoelectric cooling, adjustable shelving, soft-touch controls, and a low-noise circulation fan. Designed for use in a home office or studio, not for data storage.",cell_collision_with_prior_knob,6,medium
+products_2_9857576,products_2,heightMm,42.0,closeness_floor_exhausted_retries,6,medium
+products_2_49177214,products_2,heightMm,1.9,numeric_jitter_exhausted_retries,6,medium
+products_2_55156660,products_2,interfaceType,SATA,closeness_floor_exhausted_retries,6,medium
+k02_noncorner_products_00016__products_2,products_2,modelName,27XQ AeroGrid,cell_collision_with_prior_knob,6,medium
+products_2_3967869,products_2,priceAmount,230.35,cell_collision_with_prior_knob,6,medium
+products_2_18885161,products_2,priceAmount,4486.73,numeric_jitter_exhausted_retries,6,medium
+products_2_76440714,products_2,priceAmount,28,numeric_jitter_exhausted_retries,6,medium
+products_2_29162459,products_2,priceAmount,219.99,numeric_jitter_exhausted_retries,6,medium
+products_2_24225119,products_2,priceAmount,440.01,cell_collision_with_prior_knob,6,medium
+products_2_9437121,products_2,priceAmount,11.99,numeric_jitter_exhausted_retries,6,medium
+k02_noncorner_products_00052__products_2,products_2,priceAmount,239.99,numeric_jitter_exhausted_retries,6,medium
+products_2_10434912,products_2,readSpeedMbps,2300.0,numeric_jitter_exhausted_retries,6,medium
+products_2_82312103,products_2,vramGb,"2,0",cell_collision_with_prior_knob,6,medium
+products_2_23008303,products_2,vramGb,"8,0",cell_collision_with_prior_knob,6,medium
+products_2_54337235,products_2,vramGb,"2,0",cell_collision_with_prior_knob,6,medium
+products_2_61120002,products_2,vramGb,"4,0",cell_collision_with_prior_knob,6,medium
+products_2_12476892,products_2,weightG,0.28,numeric_jitter_exhausted_retries,6,medium
+products_2_62604633,products_2,writeSpeedMbps,"1,900.0",cell_collision_with_prior_knob,6,medium
+products_2_68724654,products_2,writeSpeedMbps,6.0,closeness_floor_exhausted_retries,6,medium
+products_3_10085301,products_3,Bus,SATA-600,closeness_floor_exhausted_retries,6,medium
+products_3_60257394,products_3,Bus,PCI-Express 4.0 x4,closeness_floor_exhausted_retries,6,medium
+products_3_60926906,products_3,CapacityGB,"1.000,0",cell_collision_with_prior_knob,6,medium
+products_3_27307306,products_3,CapacityGB,"2.000,0",cell_collision_with_prior_knob,6,medium
+products_3_1842835,products_3,CapacityGB,"2.000,0",cell_collision_with_prior_knob,6,medium
+products_3_60655529,products_3,CapacityGB,"64,0",cell_collision_with_prior_knob,6,medium
+products_3_1051974,products_3,CapacityGB,"8,0",cell_collision_with_prior_knob,6,medium
+products_3_40157515,products_3,CapacityGB,"500,0",cell_collision_with_prior_knob,6,medium
+products_3_41283631,products_3,CapacityGB,"3.000,0",cell_collision_with_prior_knob,6,medium
+products_3_76107122,products_3,CapacityGB,"500,0",cell_collision_with_prior_knob,6,medium
+products_3_18576054,products_3,CapacityGB,"512,0",cell_collision_with_prior_knob,6,medium
+products_3_84240107,products_3,CapacityGB,"525,0",cell_collision_with_prior_knob,6,medium
+products_3_25774360,products_3,CapacityGB,"32,0",cell_collision_with_prior_knob,6,medium
+products_3_1175526,products_3,CapacityGB,"32,0",cell_collision_with_prior_knob,6,medium
+products_3_64643472,products_3,CapacityGB,"2.000,0",cell_collision_with_prior_knob,6,medium
+products_3_92310352,products_3,CapacityGB,"256,0",cell_collision_with_prior_knob,6,medium
+products_3_60257394,products_3,CapacityGB,"2,0",cell_collision_with_prior_knob,6,medium
+products_3_53431738,products_3,CapacityGB,"128,0",cell_collision_with_prior_knob,6,medium
+products_3_76066552,products_3,CapacityGB,"500,0",cell_collision_with_prior_knob,6,medium
+products_3_36875298,products_3,CapacityGB,"1,0",cell_collision_with_prior_knob,6,medium
+products_3_64571081,products_3,CapacityGB,"4.000,0",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00011__products_3,products_3,CapacityGB,"32,0",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00028__products_3,products_3,CapacityGB,"24.000,0",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00043__products_3,products_3,CapacityGB,"64,0",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00051__products_3,products_3,CapacityGB,"64,0",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00163__products_3,products_3,CapacityGB,"256,0",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00192__products_3,products_3,CapacityGB,"7,0",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00238__products_3,products_3,CapacityGB,"128,0",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00297__products_3,products_3,CapacityGB,"96,0",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00320__products_3,products_3,CapacityGB,"24,0",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00323__products_3,products_3,CapacityGB,"64,0",cell_collision_with_prior_knob,6,medium
+products_3_42128318,products_3,FormFactor,3.5,closeness_floor_exhausted_retries,6,medium
+products_3_86740691,products_3,FormFactor,"3.5""",closeness_floor_exhausted_retries,6,medium
+products_3_80509522,products_3,FormFactor,"3.5""",closeness_floor_exhausted_retries,6,medium
+products_3_14787728,products_3,FormFactor,"3.5""",closeness_floor_exhausted_retries,6,medium
+products_3_73253056,products_3,Interface,Type C & Type A Compatible,closeness_floor_exhausted_retries,6,medium
+products_3_39434551,products_3,Interface,USB Type-A / USB Type-C,closeness_floor_exhausted_retries,6,medium
+products_3_96130409,products_3,Interface,USB 3.1 Type C,closeness_floor_exhausted_retries,6,medium
+products_3_17471458,products_3,Model,DataTraveler,cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00123__products_3,products_3,Model,34Q4 LumenArc,cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00133__products_3,products_3,Model,Quill,cell_collision_with_prior_knob,6,medium
+products_3_2996010,products_3,Price,"564,30",cell_collision_with_prior_knob,6,medium
+products_3_89923273,products_3,Price,"644,15",cell_collision_with_prior_knob,6,medium
+products_3_57807258,products_3,Price,"2.810,43",cell_collision_with_prior_knob,6,medium
+products_3_86850217,products_3,Price,"2.316,00",cell_collision_with_prior_knob,6,medium
+products_3_30114774,products_3,Price,"207,91",cell_collision_with_prior_knob,6,medium
+products_3_37351978,products_3,Price,"223,23",cell_collision_with_prior_knob,6,medium
+products_3_69586730,products_3,Price,"23.000,00",cell_collision_with_prior_knob,6,medium
+products_3_15572167,products_3,Price,"1.678,00",cell_collision_with_prior_knob,6,medium
+products_3_14365536,products_3,Price,"190,90",cell_collision_with_prior_knob,6,medium
+products_3_51061090,products_3,Price,"1.567,50",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00012__products_3,products_3,Price,"92,40",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00015__products_3,products_3,Price,"429,00",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00024__products_3,products_3,Price,"189,00",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00040__products_3,products_3,Price,"64,90",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00048__products_3,products_3,Price,"799,00",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00049__products_3,products_3,Price,"289,99",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00123__products_3,products_3,Price,"799,00",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00218__products_3,products_3,Price,"18,90",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00221__products_3,products_3,Price,"279,00",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00266__products_3,products_3,Price,"289,90",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00269__products_3,products_3,Price,"329,99",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00340__products_3,products_3,Price,"629,99",cell_collision_with_prior_knob,6,medium
+k02_noncorner_products_00346__products_3,products_3,Price,"219,00",cell_collision_with_prior_knob,6,medium
+products_3_93189923,products_3,ReadMBs,70.0,closeness_floor_exhausted_retries,6,medium
+products_3_16721340,products_3,WeightG,1.5,numeric_jitter_exhausted_retries,6,medium
+products_3_23321687,products_3,WriteMBs,530.0,numeric_jitter_exhausted_retries,6,medium
+products_3_70795889,products_3,WriteMBs,"2,800.0",cell_collision_with_prior_knob,6,medium
+products_4_65320459,products_4,amt,363.97,numeric_jitter_exhausted_retries,6,medium
+products_4_7178022,products_4,amt,"2,026.29",cell_collision_with_prior_knob,6,medium
+products_4_51713711,products_4,amt,"1,198.81",cell_collision_with_prior_knob,6,medium
+products_4_16429465,products_4,amt,119.95,numeric_jitter_exhausted_retries,6,medium
+products_4_26193625,products_4,amt,"9,099.00",cell_collision_with_prior_knob,6,medium
+products_4_35159024,products_4,amt,292,numeric_jitter_exhausted_retries,6,medium
+k02_noncorner_products_00156__products_4,products_4,amt,18.40,numeric_jitter_exhausted_retries,6,medium
+products_4_85938356,products_4,bus,USB 3.2 Gen1,closeness_floor_exhausted_retries,6,medium
+products_4_97057808,products_4,cap_gb,"1,000.0",cell_collision_with_prior_knob,6,medium
+products_4_31966474,products_4,cap_gb,300.0,numeric_jitter_exhausted_retries,6,medium
+products_4_97389879,products_4,cap_gb,"10,000.0",cell_collision_with_prior_knob,6,medium
+products_4_15243561,products_4,conn,2.5in,closeness_floor_exhausted_retries,6,medium
+products_4_50127391,products_4,desc,"Seagate 2.5\"" 2TB SAS 12Gb/s 7.2K Hard Drive",cell_collision_with_prior_knob,6,medium
+products_4_49228214,products_4,desc,Patriot Burst 120GB internal SSD drive,cell_collision_with_prior_knob,6,medium
+products_4_8387407,products_4,desc,A-DATA S102 Pro 32GB USB 3.0 flash drive in gray (AS102P-32G-RGY) — memory size: 32GB; type: USB 3.0,cell_collision_with_prior_knob,6,medium
+products_4_26310252,products_4,ff,2.5'',closeness_floor_exhausted_retries,6,medium
+products_4_5531813,products_4,ff,"2,5",closeness_floor_exhausted_retries,6,medium
+products_4_79398825,products_4,h_mm,2.23,numeric_jitter_exhausted_retries,6,medium
+products_4_64958976,products_4,iface,USB Tip C,closeness_floor_exhausted_retries,6,medium
+products_4_51881114,products_4,rd_mbs,136.0,closeness_floor_exhausted_retries,6,medium
+products_4_28074779,products_4,w_mm,"128,0",cell_collision_with_prior_knob,6,medium
+products_4_98508641,products_4,w_mm,"101,85",cell_collision_with_prior_knob,6,medium
+products_4_22207502,products_4,wr_mbs,"4,250.0",cell_collision_with_prior_knob,6,medium
+products_4_25536211,products_4,wr_mbs,"1,200.0",cell_collision_with_prior_knob,6,medium
+products_4_72856559,products_4,wr_mbs,"2,300.0",cell_collision_with_prior_knob,6,medium

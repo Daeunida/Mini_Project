@@ -1,0 +1,201 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "Dataset",
+  "name": "WDC Products Hardware Listings Downsampled Source-Schema Variant 4 (abbreviated short-form)",
+  "description": "Hardware product listings from the WDC Products benchmark, with structured attributes taken from the original LLM extraction before downstream normalization. No downstream brand mapping, unit conversion, numeric parsing, rounding or text cleanup is applied. Some conversions already performed by the extraction model remain. Column names retain the source schema, but unit suffixes are not guarantees of the raw units; use the original title and description for unit context. The redundant combined title-description column has been removed and rows are independently shuffled",
+  "url": "https://webdatacommons.org/largescaleproductcorpus/wdc-products/",
+  "keywords": [
+    "WDC Products",
+    "Web Data Commons",
+    "product matching",
+    "e-commerce",
+    "computer hardware",
+    "GPU",
+    "SSD",
+    "HDD",
+    "USB stick",
+    "value extraction",
+    "schema matching",
+    "identity resolution",
+    "data fusion"
+  ],
+  "license": "https://webdatacommons.org/largescaleproductcorpus/wdc-products/",
+  "identifier": "wdc-products-hardware-downsampled-source-schema-variant-4",
+  "version": "1.1-extracted-before-normalization",
+  "datePublished": "2026-05-29",
+  "numberOfItems": 626,
+  "isPartOf": {
+    "@type": "Dataset",
+    "name": "WDC Products Benchmark",
+    "url": "https://webdatacommons.org/largescaleproductcorpus/wdc-products/"
+  },
+  "creator": {
+    "@type": "Organization",
+    "name": "Web Data Commons",
+    "url": "https://webdatacommons.org/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Web Data Commons",
+    "url": "https://webdatacommons.org/"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/json",
+      "contentUrl": "dataset_4.json"
+    }
+  ],
+  "variableMeasured": [
+    {
+      "@type": "PropertyValue",
+      "name": "id",
+      "description": "Source record identifier",
+      "unitText": "identifier"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "mfr",
+      "description": "Manufacturer or brand name",
+      "unitText": "string"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "name",
+      "description": "Product name or listing title",
+      "unitText": "string"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "desc",
+      "description": "Free-text product description",
+      "unitText": "string"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "amt",
+      "description": "Original listed price text before numeric parsing or rounding.",
+      "unitText": "raw string or null"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "cur",
+      "description": "ISO currency code of the listed price",
+      "unitText": "string"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "link",
+      "description": "Source URL of the product listing",
+      "unitText": "URL"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "mdl",
+      "description": "Model name",
+      "unitText": "string"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "pn",
+      "description": "Manufacturer part number",
+      "unitText": "string"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "cat",
+      "description": "Product category (GPU, SSD, HDD or USB_STICK)",
+      "unitText": "string"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "chip",
+      "description": "GPU chipset name",
+      "unitText": "string"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "vram",
+      "description": "Video memory size in gigabytes Raw extracted value; the original unit may differ from the column-name suffix. Consult title and description.",
+      "unitText": "source unit (not normalized)"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "cap_gb",
+      "description": "Storage capacity in gigabytes Raw extracted value; the original unit may differ from the column-name suffix. Consult title and description.",
+      "unitText": "source unit (not normalized)"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "rd_mbs",
+      "description": "Sequential read speed in megabytes per second Raw extracted value; the original unit may differ from the column-name suffix. Consult title and description.",
+      "unitText": "source unit (not normalized)"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "wr_mbs",
+      "description": "Sequential write speed in megabytes per second Raw extracted value; the original unit may differ from the column-name suffix. Consult title and description.",
+      "unitText": "source unit (not normalized)"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "bus",
+      "description": "Bus standard",
+      "unitText": "string"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "iface",
+      "description": "Interface type",
+      "unitText": "string"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "w_mm",
+      "description": "Width in millimeters Raw extracted value; the original unit may differ from the column-name suffix. Consult title and description.",
+      "unitText": "source unit (not normalized)"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "l_mm",
+      "description": "Length or depth in millimeters Raw extracted value; the original unit may differ from the column-name suffix. Consult title and description.",
+      "unitText": "source unit (not normalized)"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "h_mm",
+      "description": "Height in millimeters Raw extracted value; the original unit may differ from the column-name suffix. Consult title and description.",
+      "unitText": "source unit (not normalized)"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "wt_g",
+      "description": "Weight in grams Raw extracted value; the original unit may differ from the column-name suffix. Consult title and description.",
+      "unitText": "source unit (not normalized)"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "conn",
+      "description": "Connector or connection type",
+      "unitText": "string"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "mem",
+      "description": "Memory technology, such as GDDR6X",
+      "unitText": "string"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "clr",
+      "description": "Product colour",
+      "unitText": "string"
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "ff",
+      "description": "Physical form factor",
+      "unitText": "string"
+    }
+  ]
+}

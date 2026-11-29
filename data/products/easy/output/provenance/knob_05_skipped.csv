@@ -1,0 +1,84 @@
+entity_id,source,attribute,original_value,attempted_format,reason,knob,level
+k02_noncorner_products_00138__products_1,products_1,capacity_gb,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00161__products_1,products_1,capacity_gb,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00220__products_1,products_1,capacity_gb,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00279__products_1,products_1,capacity_gb,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00282__products_1,products_1,capacity_gb,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00289__products_1,products_1,capacity_gb,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00309__products_1,products_1,capacity_gb,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00347__products_1,products_1,capacity_gb,N/A,locale:en_US,unparseable_value,5,easy
+products_1_21446102,products_1,list_price,SAR 219,locale:plain,unparseable_value,5,easy
+products_1_9830450,products_1,list_price,"6,25",locale:plain,unparseable_value,5,easy
+products_1_47198697,products_1,list_price,"N35,999.00",locale:plain,unparseable_value,5,easy
+products_1_13127008,products_1,list_price,"€385,00",locale:plain,unparseable_value,5,easy
+products_1_1829549,products_1,list_price,"71,74 €",locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00138__products_1,products_1,video_memory_gb,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00161__products_1,products_1,video_memory_gb,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00220__products_1,products_1,video_memory_gb,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00279__products_1,products_1,video_memory_gb,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00282__products_1,products_1,video_memory_gb,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00289__products_1,products_1,video_memory_gb,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00309__products_1,products_1,video_memory_gb,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00347__products_1,products_1,video_memory_gb,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00138__products_2,products_2,capacityGb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00161__products_2,products_2,capacityGb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00220__products_2,products_2,capacityGb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00279__products_2,products_2,capacityGb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00282__products_2,products_2,capacityGb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00289__products_2,products_2,capacityGb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00309__products_2,products_2,capacityGb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00347__products_2,products_2,capacityGb,N/A,locale:plain,unparseable_value,5,easy
+products_2_55156660,products_2,priceAmount,"R 921,73 excl tax",locale:en_US,unparseable_value,5,easy
+products_2_23109514,products_2,priceAmount,"€ 399,99",locale:en_US,unparseable_value,5,easy
+products_2_4391771,products_2,priceAmount,"R1 309,99 incl tax",locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00138__products_2,products_2,vramGb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00161__products_2,products_2,vramGb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00220__products_2,products_2,vramGb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00279__products_2,products_2,vramGb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00282__products_2,products_2,vramGb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00289__products_2,products_2,vramGb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00309__products_2,products_2,vramGb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00347__products_2,products_2,vramGb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00138__products_3,products_3,CapacityGB,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00161__products_3,products_3,CapacityGB,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00220__products_3,products_3,CapacityGB,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00279__products_3,products_3,CapacityGB,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00282__products_3,products_3,CapacityGB,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00289__products_3,products_3,CapacityGB,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00309__products_3,products_3,CapacityGB,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00347__products_3,products_3,CapacityGB,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00138__products_3,products_3,MemorySizeGB,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00161__products_3,products_3,MemorySizeGB,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00220__products_3,products_3,MemorySizeGB,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00279__products_3,products_3,MemorySizeGB,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00282__products_3,products_3,MemorySizeGB,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00289__products_3,products_3,MemorySizeGB,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00309__products_3,products_3,MemorySizeGB,N/A,locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00347__products_3,products_3,MemorySizeGB,N/A,locale:en_US,unparseable_value,5,easy
+products_3_97971282,products_3,Price,"R2 365,2 excl tax",locale:en_US,unparseable_value,5,easy
+products_3_88954239,products_3,Price,1.450RON,locale:en_US,unparseable_value,5,easy
+products_3_84153542,products_3,Price,"690,00 kn",locale:en_US,unparseable_value,5,easy
+products_3_17230587,products_3,Price,"2 150,00 kn",locale:en_US,unparseable_value,5,easy
+products_3_66798457,products_3,Price,"€155,00",locale:en_US,unparseable_value,5,easy
+products_3_88240059,products_3,Price,390RON,locale:en_US,unparseable_value,5,easy
+products_3_41200367,products_3,Price,"R1 339,98 incl tax",locale:en_US,unparseable_value,5,easy
+products_4_37591266,products_4,amt,"R5 589,99 incl tax",locale:en_US,unparseable_value,5,easy
+products_4_56844385,products_4,amt,"387,01 €",locale:en_US,unparseable_value,5,easy
+products_4_140610,products_4,amt,"R3 860,86 excl tax",locale:en_US,unparseable_value,5,easy
+products_4_66417148,products_4,amt,"R10 819,98 incl tax",locale:en_US,unparseable_value,5,easy
+k02_noncorner_products_00138__products_4,products_4,cap_gb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00161__products_4,products_4,cap_gb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00220__products_4,products_4,cap_gb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00279__products_4,products_4,cap_gb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00282__products_4,products_4,cap_gb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00289__products_4,products_4,cap_gb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00309__products_4,products_4,cap_gb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00347__products_4,products_4,cap_gb,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00138__products_4,products_4,vram,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00161__products_4,products_4,vram,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00220__products_4,products_4,vram,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00279__products_4,products_4,vram,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00282__products_4,products_4,vram,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00289__products_4,products_4,vram,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00309__products_4,products_4,vram,N/A,locale:plain,unparseable_value,5,easy
+k02_noncorner_products_00347__products_4,products_4,vram,N/A,locale:plain,unparseable_value,5,easy

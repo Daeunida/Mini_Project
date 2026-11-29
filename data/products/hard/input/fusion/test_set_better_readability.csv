@@ -1,0 +1,101 @@
+source_ids,brand,model,model_number,product_type,chipset_name,vram_gb,storage_gb,read_speed_mb_s,write_speed_mb_s,bus_type,interface_type,width_mm,length_mm,height_mm,weight_g,storage_connection_type,memory_type,color,form_factor
+"products_1_2912414,products_2_54323125,products_3_55014203",ADATA,S102 Pro,AS102P-32G-RBL,USB_STICK,,,32.0,100.0,,USB 3.0,,,,,,,,Titanium Blue,
+"products_1_4360231,products_2_31064439",Samsung,BAR Plus Titan,MUF-128BE4/EU,USB_STICK,,,128.0,300.0,,USB 3.0,,,,,,,,,
+"products_1_10827123,products_2_11752341,products_3_60655529,products_4_89681182",Kingston,DataTraveler 100 G3,,USB_STICK,,,64.0,100.0,,USB 3.0,,,,,,,,Black,
+"products_1_33376118,products_2_73989902,products_4_55414812",ADATA,UV128 Dashdrive Retractable,AUV128-16G-RBE,USB_STICK,,,16.0,,,USB 3.0,,20.0,60.0,9.0,10.0,,,Blue/Black,
+"products_2_51318537,products_3_81145706",Corsair,Flash Voyager V2,CMFVY3A-128GB,USB_STICK,,,128.0,,,USB 3.0,,,,,,,,,
+"products_1_87430670,products_2_9437121,products_3_19242534",Kingston,Data Traveler 100 G3,DT100G3/ 16GBCR,USB_STICK,,,16.0,40.0,10.0,USB 3.0,,,,,,,,Black-On-Black,
+"products_2_30120490,products_3_82180666,products_4_97889719",Sandisk,CRUZER GLIDE,SDCZ60-032G-B35,USB_STICK,,,32.0,,,USB 2.0,,21.84,59.44,,,,,,
+"products_1_78827999,products_2_93767928,products_3_8832468,products_4_30847749",Kingston,DataTraveler 100 G3,DT100G3/256GB,USB_STICK,,,256.0,,,USB 3.0,USB Type-A,,,,,USB Type-A,,,
+"products_1_36622630,products_2_32766302,products_3_54935090",Kingston,Data Traveler 100 G3,DT100G3/128GB,USB_STICK,,,128.0,130.0,10.0,USB 3.0,,21.2,60.0,10.0,,,,Black-On-Black,
+"products_1_1080849,products_2_59082251,products_4_95938519",Kingston,Data Traveler 50,DT50/32GB,USB_STICK,,,32.0,110.0,15.0,USB 3.0,,20.0,,9.2,,,,,
+"products_1_6951663,products_2_29524279,products_3_48296709,products_4_87116717",Kingston,DataTraveler 80,DT80/256GB,USB_STICK,,,256.0,200.0,60.0,USB 3.0,USB Type-C,15.0,42.2,6.7,3.134,USB Type-C,,Black/Silver,
+"products_1_17229793,products_2_64387878",Samsung,BAR Plus,MUF-32BE4/EU,USB_STICK,,,32.0,200.0,,,,,,,,,,,
+"products_1_27373947,products_3_93189923,products_4_19499147",Kingston,DataTraveler MicroDuo OTG,DTDUO3/16GB,USB_STICK,,,16.0,70.0,10.0,USB 3.0,,,,,,,,,
+"products_2_9615620,products_3_22158552,products_4_79322922",Kingston,Mini Flash Drive DTMC3/32GB,DTMC3/32GB,USB_STICK,,,32.0,,,USB 3.2 Gen 2,,,,,,USB,,,
+"products_2_40544191,products_3_54351759,products_4_70525377",Kingston,DataTraveler 80,DT80/128GB,USB_STICK,,,128.0,200.0,60.0,USB 3.0,USB Type-C,15.0,42.2,6.7,,USB Type-C,,Black/Silver,
+"products_1_20598122,products_3_66466941",Sandisk,Cruzer Blade,SDCZ50-008G,USB_STICK,,,8.0,,,USB 2.0,,,,,,,,,
+"products_1_10678822,products_3_56489331",Sandisk,Cruzer Ultra,SDCZ48-032G-U46,USB_STICK,,,32.0,100.0,,USB 3.0,,,,,,,,,
+"products_1_98108384,products_2_14472962,products_3_43128365,products_4_76849133",Sandisk,Ultra Flair CZ73,SDCZ73-016G-G46,USB_STICK,,,16.0,130.0,,USB 3.0,,,,,,,,Black,
+"products_1_23622857,products_3_42834782,products_4_62044328",Kingston,,DT50/64GB,USB_STICK,,,64.0,,15.0,USB 3.0,,,,,,,,Blue,
+"products_1_86482658,products_3_64998693",Sandisk,Cruzer Blade,,USB_STICK,,,8.0,,,USB 2.0,USB Type-A,,,,,,,,
+"products_2_65401204,products_3_82431267",Toshiba,Blanco U202,,USB_STICK,,,16.0,18.0,5.0,USB 2.0,,21.4,51.4,,,,,,
+products_2_68724654,Sandisk,Cruzer Force,SDCZ71-032G-B35,USB_STICK,,,32.0,,,USB 2.0,,,,,,,,,
+"products_1_34032163,products_2_46100236,products_3_95284377,products_4_21755591",Kingston,DataTraveler microDuo 3C,,USB_STICK,,,128.0,100.0,15.0,USB 3.0,USB Type-A and USB Type-C,,,,,,,Silver,
+"products_1_10861890,products_2_56905331",Kingston,,,USB_STICK,,,64.0,,,USB 3.0,,,,,,,,,
+"products_1_4944318,products_3_70065789,products_4_71010886",Kingston,DataTraveler 50,DT50/16GB,USB_STICK,,,16.0,30.0,5.0,USB 3.0,,,,,,,,,
+products_1_51025959,Lacie,Rugged Triple Mobile Storage,,HDD,,,1000.0,100.0,,,,,,,,,,,
+"products_1_67844012,products_2_75126756,products_3_10474555,products_4_33164035",,Exos X16,ST14000NM001G,HDD,,,14000.0,261.0,,SATA,,,,,670.0,3.5-inch SATA,,,3.5-inch
+"products_2_2855231,products_3_83797388,products_4_98695487",Seagate,Basic,STJL1000400,HDD,,,1000.0,,,,USB 3.0,,,,,2.5-inch External,,Black,2.5-inch
+"products_1_325545,products_2_18162965,products_4_50037592",Seagate,Backup Plus Hub,STEL8000100,HDD,,,8000.0,,,,USB 3.0,,,,,,,,
+"products_2_29162459,products_3_86740691",Seagate,Game Drive Hub for Xbox,STGG8000400,HDD,,,8000.0,,,USB,USB 3.0,,,,,,,White,3.5-inch
+"products_1_77251182,products_2_87579134,products_3_69955627",Seagate,Enterprise Capacity 3.5 HDD,ST8000NM0075,HDD,,,8000.0,,,SAS,SAS 12G,,,,,,,,3.5-inch
+"products_2_55156660,products_3_25273904",Seagate,Barracuda Desktop HDD,,HDD,,,500.0,151.0,151.0,SATA,SATA III,,,,,3.5-inch SATA,,,3.5-inch
+"products_1_14715948,products_3_28393371,products_4_17033312",Western Digital,WD Red,WD60EFRX,HDD,,,6000.0,175.0,,SATA,,,,,,3.5-inch SATA,,Red,3.5-inch
+"products_1_15104574,products_2_75180166,products_4_61167194",Seagate,,ST600MM0006,HDD,,,600.0,,,SAS,,70.1,,10.2,221.0,2.5-inch SAS,,,2.5-inch
+products_2_96091216,,,,HDD,,,600.0,,,,,,,,,,,,
+"products_1_36807074,products_2_53310090",Seagate,Expansion,STEB6000403,HDD,,,6000.0,,,,,120.6,176.0,36.6,,,,Black,3.5-inch
+"products_1_36863105,products_2_84543151,products_3_30606247",Western Digital,WD Red Pro,WD101KFBX,HDD,,,10000.0,,,SATA,,101.6,147.0,26.1,650.0,3.5-inch SATA,,,3.5-inch
+"products_1_20847143,products_2_43156490",Western Digital,My Passport,,HDD,,,2000.0,,,,,,,,,,,Black,
+"products_1_35800770,products_2_69085113,products_3_92849384",ADATA,,AHV620S-1TU31-CBK,HDD,,,1000.0,,,,,,,11.5,,,,Black,2.5-inch
+"products_1_63493764,products_3_29238178,products_4_84931549",Seagate,Enterprise Capacity V.5,ST6000NM0095,HDD,,,6000.0,,,SAS,SAS 12G,,,,,3.5-inch SAS,,,3.5-inch
+"products_2_34895312,products_3_33111765,products_4_24257322",Toshiba,P300,HDWD130UZSVA,HDD,,,3000.0,,,SATA,SATA III,,,,,3.5-inch SATA,,,3.5-inch
+"products_1_81080257,products_2_11343029,products_3_98500616",Western Digital,Black Caviar,WD6003FZBX,HDD,,,6000.0,,,SATA,SAS 6G,,,,,3.5-inch SATA,,,3.5-inch
+"products_1_87510268,products_2_3967869,products_3_70102329",Western Digital,Red Pro,WD6003FFBX,HDD,,,6000.0,238.0,,SATA,SAS 6G,101.6,147.0,26.1,720.0,3.5-inch SATA,,,3.5-inch
+"products_1_65406066,products_2_10397588,products_3_59032057",Seagate,Cheetah NS,ST3400755SS,HDD,,,400.0,,,SAS,,,,,,3.5-inch SAS,,,3.5-inch
+"products_1_3600312,products_3_50493882,products_4_75629761",Western Digital,WD PURPLE Surveillance,WD60PURX,HDD,,,6000.0,600.0,,SATA,,,,,,3.5-inch SATA,,,3.5-inch
+"products_2_9885683,products_3_27307306,products_4_29939200",Seagate,,STGD2000200,HDD,,,2000.0,,,,,,,,,,,Black,2.5-inch
+"products_1_936587,products_3_60406114,products_4_75216146",Seagate,IronWolf Pro,ST12000NE0008,HDD,,,12000.0,,,SATA,SATA III,,,,,3.5-inch SATA,,,3.5-inch
+"products_1_20960713,products_2_60381598,products_4_50127391",Seagate,Enterprise Capacity,ST2000NX0433,HDD,,,2000.0,,,SAS,,,,,,2.5-inch SAS,,,2.5-inch
+"products_1_3308613,products_2_25115691,products_3_1842835,products_4_24345927",Seagate,,ST2000NX0273,HDD,,,2000.0,,,SAS,,,,,,2.5-inch SAS,,,2.5-inch
+"products_1_32132801,products_2_27072786,products_3_62015262",Hewlett Packard Enterprise,SPS-HDD EVA,665750-001,HDD,,,300.0,,,SAS,,,,,,,,,
+"products_1_27333099,products_2_94022712",Samsung,960 PRO,MZ-V6P512BW,SSD,,,512.0,3500.0,2100.0,,,22.15,80.15,2.38,,M.2,,,M.2 2280
+"products_1_41160430,products_2_12064785,products_3_28681672",Kingston,A400,,SSD,,,120.0,,,,,,,,,M.2,,,M.2 2280
+"products_1_67375798,products_3_78451157,products_4_85694947",Western Digital,Red SA500 NAS,WDS100T1R0A,SSD,,,1000.0,560.0,530.0,SATA,SATA III,,,,,2.5-inch SATA,,Red,2.5-inch
+"products_1_4050965,products_3_90000482,products_4_97057808",ADATA,XPG GAMMIX S5,AGAMMIXS5-1TT-C,SSD,,,1000.0,2100.0,1500.0,,,22.0,80.0,3.7,11.2,M.2,,Black,M.2 2280
+"products_1_8924039,products_3_78460452,products_4_56775878",Samsung,970 PRO,MZ-V7P512BW,SSD,,,512.0,3500.0,2300.0,,,22.15,80.15,2.38,,M.2,,,M.2 2280
+"products_1_78427880,products_2_62294539,products_3_62958901",Gigabyte,Aorus RGB M.2 NVMe SSD,GP-ASM2NE2512GTTDR,SSD,,,512.0,3480.0,2000.0,,,,,,,M.2,,,M.2 2280
+"products_1_9908573,products_3_40192165,products_4_95316560",Samsung,T7 Portable SSD,MU-PC1T0H/WW,SSD,,,1000.0,,,,,,,,,,,Indigo Blue,
+"products_1_16121684,products_2_66310001,products_4_30450098",Western Digital,WD Blue,WDS200T2B0A,SSD,,,2000.0,560.0,530.0,SATA,SATA III,,,,,2.5-inch SATA,,,2.5-inch
+"products_1_1022732,products_2_40217101,products_4_5531813",Samsung,860 EVO,MZ-76E4T0B/EU,SSD,,,4000.0,550.0,520.0,SATA,SATA III,,,6.8,,2.5-inch SATA,,,2.5-inch
+"products_2_52535728,products_3_43259269,products_4_58494350",Samsung,SSD 860 QVO,MZ-76Q2T0BW,SSD,,,2000.0,550.0,520.0,SATA,SATA III,,,,,2.5-inch SATA,,,2.5-inch
+"products_1_69962412,products_3_80753496",Samsung,Portable SSD T5,MU-PA2T0B/AM,SSD,,,2000.0,540.0,540.0,,,,,,,,,Black,
+"products_1_10524439,products_2_41580587,products_4_70763343",ADATA,Ultimate SU800,ASU800NS38-256GT-C,SSD,,,256.0,560.0,520.0,,,22.0,80.0,3.5,8.0,M.2,,,M.2 2280
+"products_1_23766798,products_2_96436782,products_3_60926906",Lenovo,ThinkPad 1TB SAMSUNG PCIe NVME TLC OPAL M.2 SSD,4XB0N10301,SSD,,,1000.0,300.0,1700.0,,,,,,,,,,
+"products_2_51594744,products_3_35859576,products_4_73644160",Silicon Power,,SP512GBP34A80M28,SSD,,,512.0,3400.0,,,,,,,,M.2,,,
+"products_1_48525870,products_2_569608,products_4_61015432",Silicon Power,Ace A80,SP001TBP34A80M28,SSD,,,1000.0,3400.0,3000.0,,,22.0,80.0,3.5,8.0,M.2,,,M.2 2280
+"products_2_47033436,products_3_52615739",Intel,,SSDPE21D480GAX1,SSD,,,480.0,2600.0,2200.0,,,,,,,U.2,,,2.5-inch
+"products_2_44526661,products_3_44887933,products_4_48671221",Samsung,860 Pro Series,MZ-76P256B/EU,SSD,,,256.0,560.0,530.0,SATA,SATA III,,,,,2.5-inch SATA,,,2.5-inch
+"products_1_7610550,products_3_23321687,products_4_81530115",,,WDS200T2B0B,SSD,,,2000.0,560.0,530.0,SATA,SATA III,,,,,M.2,,Blue,M.2 2280
+"products_2_10434912,products_3_53361087,products_4_40478216",Crucial,P2 2280,CT500P2SSD8,SSD,,,500.0,2300.0,940.0,,,,,,,M.2,,,M.2 2280
+"products_1_95247966,products_3_41200367,products_4_60260553",Seagate,BarraCuda 120,ZA250CM1A003,SSD,,,250.0,560.0,540.0,SATA,SATA III,,,,,2.5-inch SATA,,,2.5-inch
+"products_1_8333161,products_2_14505369,products_3_44201512",ADATA,XPG 256G SX8200 Pro,ASX8200PNP-256GT-CE,SSD,,,256.0,3500.0,1200.0,,,22.0,80.0,3.5,8.0,M.2,,,M.2 2280
+"products_1_50222671,products_2_52572370",Crucial,MX300,CT525MX300SSD1,SSD,,,525.0,530.0,510.0,SATA,SATA III,,,,,2.5-inch SATA,,,2.5-inch
+"products_1_74156633,products_2_80771543,products_3_87415090",Samsung,T7 Portable SSD,MU-PC500T/WW,SSD,,,500.0,,,,,,,,,,,Grey,
+"products_1_35966001,products_3_15742380,products_4_39096117",Western Digital,,WDS500G1R0A,SSD,,,500.0,560.0,530.0,SATA,SATA III,69.85,100.08,7.11,,2.5-inch SATA,,Red,2.5-inch
+"products_1_3589339,products_2_44178154,products_3_75907519",ADATA,XPG SX6000 Pro,,SSD,,,512.0,2100.0,1500.0,,,,,3.5,8.0,M.2,,,M.2 2280
+"products_2_77233349,products_3_20661417,products_4_33276068",Asus,,DUAL-RTX3070-8G,GPU,NVIDIA GeForce RTX 3070,8.0,,,,,,,,,,,GDDR6,,
+"products_1_44961253,products_2_61743995,products_4_266853",XFX,Radeon RX 580 8GB GTS XXX Edition,RX-580P8DFD6,GPU,Radeon RX 580,8.0,,,,,,,,,,,GDDR5,,
+"products_1_3146170,products_2_85561334,products_4_25995476",Zotac,,ZT-T16500F-10L,GPU,NVIDIA GeForce GTX 1650,4.0,,,,,,,,,,,GDDR5,,
+"products_1_58685745,products_2_65522425,products_3_68665486,products_4_21961368",Asus,,TUF-RTX3080-O10G-GAMING,GPU,GeForce RTX 3080,10.0,,,,,,,,,,,GDDR6X,,
+"products_1_27830267,products_2_72908237,products_3_21748908",Gigabyte,Geforce GTX 1660Ti Mini ITX OC,GV-N166TIXOV-6GD,GPU,GeForce GTX 1660 Ti,6.0,,,,PCI Express x16,,,,,,,GDDR6,,
+"products_1_96580141,products_3_81443209",Sapphire,,,GPU,Radeon RX 550,4.0,,,,,,,,,,,GDDR5,,
+"products_1_27166335,products_3_81293471,products_4_71540353",EVGA,GeForce RTX 2080 Ti KiNGPiN GAMING,11G-P4-2589-KR,GPU,GeForce RTX 2080 Ti,11.0,,,,,,,291.0,,,,GDDR6,,
+"products_1_71962852,products_2_95268181,products_3_34888275",Gigabyte,,,GPU,AMD Radeon RX 5700,8.0,,,,,,,,,,,GDDR6,,
+"products_1_3323341,products_3_45883906,products_4_68085447",Asus,GeForce RTX 2070 SUPER 8GB ROG STRIX OC GAMING,ROG -STRIX-RTX2070S-O8G-GAMING,GPU,GeForce RTX 2070 Super,8.0,,,,,,,,,,,GDDR6,,
+"products_1_64204030,products_2_3690175,products_3_41306498",Gigabyte,GeForce GTX 1650 Windforce OC 4G,Gv-N1650WF2OC-4GD,GPU,GeForce GTX 1650,4.0,,,,,,,229.0,,,,GDDR5,,
+"products_1_17432451,products_2_26597061,products_3_33754739,products_4_37637412",EVGA,GeForce GT 1030 SC,02G-P4-6333-KR,GPU,GeForce GT 1030,2.0,,,,,,,,,,,GDDR5,,
+"products_1_58208007,products_3_90715071,products_4_94834764",MSI,Radeon RX 5700 XT MECH OC,,GPU,AMD Radeon RX 5700XT,8.0,,,,,,46.0,232.0,126.0,,,GDDR6,,
+"products_1_60591019,products_2_74177614,products_4_66619247",Gigabyte,,,GPU,NVIDIA GeForce GTX 1660,6.0,,,,PCI Express x16,,,,,,,GDDR5,,
+"products_1_54859186,products_2_74168060,products_3_54051972,products_4_3550840",Gigabyte,GeForce RTX 2080 SUPER 8GB Turbo,GV-N208STURBO-8GC,GPU,GeForce RTX 2080 Super,8.0,,,,,,,,,,,GDDR6,,
+"products_2_19692190,products_3_2996010",Nvidia,,VCQP400DVI-PB,GPU,NVIDIA Quadro P400,2.0,,,,,,,,,,,GDDR5,Black,
+"products_1_43653282,products_3_66941718,products_4_96650867",Zotac,,ZT-T20610B-10P,GPU,GeForce RTX 2060 Super,8.0,,,,,,,,,,,GDDR6,,
+"products_1_59897811,products_3_57836531,products_4_81517755",Asus,GeForce GTX 1660 Phoenix Boost,90YV0CU1-M0NA00,GPU,GeForce GTX 1660,6.0,,,,,,,,,,,GDDR5,,
+"products_1_28224541,products_2_6988926,products_4_7634013",Asus,,,GPU,NVIDIA GeForce RTX 2060 SUPER,6.0,,,,,,,,,,,GDDR6,,
+"products_1_41214107,products_2_97029437,products_4_17571549",Gigabyte,,GV-N105TOC-4GL,GPU,NVIDIA GeForce GTX 1050 Ti,4.0,,,,,,,167.0,,,,GDDR5,Black,
+"products_1_98803698,products_2_35686933,products_3_68605583",Asus,,GT710-4H-SL-2GD5,GPU,NVIDIA GeForce GT 710,2.0,,,,,,,167.0,,,,GDDR5,,
+"products_1_15814761,products_2_8988689",Zotac,GeForce GT 1030,ZT-P10300A-10L,GPU,GeForce GT 1030,2.0,,,,,,,,,,,GDDR5,,
+"products_2_87689104,products_3_57965652",Palit,,NE6166SS18J9-161F,GPU,NVIDIA GeForce GTX 1660,6.0,,,,,,,,,,,GDDR6,,
+"products_1_48259418,products_3_57807258",Gigabyte,,GV-N207SAORUS-8GC,GPU,NVIDIA GeForce RTX 2070 SUPER,8.0,,,,,,,,,,,GDDR6,,
+"products_1_32651602,products_3_77924764",Asus,,,GPU,NVIDIA GeForce RTX 2060 SUPER,8.0,,,,,,,,,,,GDDR6,,
+products_2_674989,Asus,,TUF-GTX1660S-6G-GAMING,GPU,NVIDIA GeForce GTX 1660 SUPER,6.0,,,,,,46.0,206.0,124.0,1020.0,,GDDR6,,

@@ -1,0 +1,13 @@
+label,coverage,fraction
+baseline,1,0.0
+baseline,2,0.07191011235955057
+baseline,3,0.18876404494382024
+baseline,4,0.7393258426966293
+target_easy,1,0.0
+target_easy,2,0.05
+target_easy,3,0.2
+target_easy,4,0.75
+realised_easy,1,0.0
+realised_easy,2,0.04943820224719101
+realised_easy,3,0.2
+realised_easy,4,0.750561797752809

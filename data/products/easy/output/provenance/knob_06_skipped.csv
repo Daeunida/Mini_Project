@@ -1,0 +1,35 @@
+entity_id,source,attribute,original_value,reason,knob,level
+products_1_67904610,products_1,bus_standard,SATA 6 Gb/s,closeness_floor_exhausted_retries,6,easy
+products_1_15347603,products_1,capacity_gb,"12,000.0",cell_collision_with_prior_knob,6,easy
+products_1_47203114,products_1,form_factor,3.5 inches,closeness_floor_exhausted_retries,6,easy
+products_1_27969946,products_1,list_price,999.99,cell_collision_with_prior_knob,6,easy
+products_1_35966001,products_1,list_price,400.99,operator_case_corrupt_no_effect,6,easy
+k02_noncorner_products_00029__products_1,products_1,list_price,22.40,numeric_jitter_exhausted_retries,6,easy
+k02_noncorner_products_00215__products_1,products_1,list_price,79.90,numeric_jitter_exhausted_retries,6,easy
+products_1_27166335,products_1,video_memory_gb,11.0,operator_case_corrupt_no_effect,6,easy
+products_1_61786604,products_1,weight_grams,11.0,numeric_jitter_exhausted_retries,6,easy
+products_2_8399803,products_2,busType,SATA,closeness_floor_exhausted_retries,6,easy
+products_2_40544191,products_2,connectionType,USB-C,closeness_floor_exhausted_retries,6,easy
+products_2_55156660,products_2,interfaceType,SATA,closeness_floor_exhausted_retries,6,easy
+products_2_24225119,products_2,priceAmount,440.01,cell_collision_with_prior_knob,6,easy
+k02_noncorner_products_00026__products_2,products_2,priceAmount,289.00,numeric_jitter_exhausted_retries,6,easy
+products_2_54337235,products_2,vramGb,2.0,operator_case_corrupt_no_effect,6,easy
+products_2_26080171,products_2,writeSpeedMbps,"3,200.0",cell_collision_with_prior_knob,6,easy
+products_3_10085301,products_3,Bus,SATA-600,closeness_floor_exhausted_retries,6,easy
+products_3_27307306,products_3,CapacityGB,"2,000.0",cell_collision_with_prior_knob,6,easy
+products_3_1842835,products_3,CapacityGB,"2,000.0",cell_collision_with_prior_knob,6,easy
+products_3_41283631,products_3,CapacityGB,"3,000.0",cell_collision_with_prior_knob,6,easy
+k02_noncorner_products_00099__products_3,products_3,CapacityGB,"2,000.0",cell_collision_with_prior_knob,6,easy
+k02_noncorner_products_00111__products_3,products_3,CapacityGB,0,operator_whitespace_corrupt_no_effect,6,easy
+products_3_39434551,products_3,Interface,USB Type-A / USB Type-C,closeness_floor_exhausted_retries,6,easy
+products_3_71126679,products_3,Price,"3,816,850",cell_collision_with_prior_knob,6,easy
+products_3_2860056,products_3,Price,88.76,numeric_jitter_exhausted_retries,6,easy
+products_3_23603048,products_3,Price,"8,340.27",cell_collision_with_prior_knob,6,easy
+k02_noncorner_products_00012__products_3,products_3,Price,129.50,numeric_jitter_exhausted_retries,6,easy
+k02_noncorner_products_00123__products_3,products_3,Price,429.00,numeric_jitter_exhausted_retries,6,easy
+products_4_94834764,products_4,amt,614.95,operator_case_corrupt_no_effect,6,easy
+products_4_65320459,products_4,amt,363.97,numeric_jitter_exhausted_retries,6,easy
+products_4_75638511,products_4,amt,267.2269,numeric_jitter_exhausted_retries,6,easy
+products_4_31966474,products_4,cap_gb,300.0,operator_case_corrupt_no_effect,6,easy
+products_4_5531813,products_4,ff,"2,5",closeness_floor_exhausted_retries,6,easy
+products_4_40505365,products_4,rd_mbs,560.0,numeric_jitter_exhausted_retries,6,easy
