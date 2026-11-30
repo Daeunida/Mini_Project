@@ -27,7 +27,7 @@ python -m uvicorn backend.main:app --reload
 | 동작 | OpenAI 호출 |
 | --- | --- |
 | 업로드, 파일 미리보기, 데이터 프로파일 | 없음 |
-| STEP 03 **매핑 시작** | Target column 정의, 컬럼 프로파일, 컬럼당 값 예시 최대 5개, 관련 Source file metadata 일부, Taxonomy와 맞지 않는 값(최대 300개) |
+| STEP 03 **매핑 시작** | Target column 정의, 컬럼 프로파일, 컬럼당 값 예시 최대 5개, 관련 Source file metadata 일부, Taxonomy 파일에서 바로 찾지 못한 값 전부(100개씩)와 Taxonomy 계층(표준값·상위·하위 분류) |
 | STEP 03 AI Assistant 대화 | 선택한 규칙에 대한 대화 |
 
 ## 테스트와 평가
@@ -50,7 +50,7 @@ python -m evaluation.evaluate            # 로컬 실험군 (--ai를 붙이면 L
 | --- | --- |
 | `backend/config.py`, `llm.py`, `profiling.py` | 공통 (원본 CSV 최대 7개) |
 | `backend/knowledge.py`, `rules.py`, `engine.py`, `validation.py`, `mapping.py` | 예진 |
-| `backend/semantic.py`, `ai_mapping.py`, `agent.py`, `themes.py`, `vectors.py` | 예진 (RAG 포함) |
+| `backend/semantic.py`, `ai_mapping.py`, `agent.py` | 예진 (AI Assistant 검색 포함) |
 | `backend/workflow.py` | 다은(업로드·프로파일, 매핑 시작) + 예진(답변·수정·원본 유지·실행 조건·결과 파일) |
 | `backend/main.py` | 다은 + 예진 API(원본 유지, 표준값 목록, 승인 후 실행) |
 | `frontend/index.html` | 다은 화면 + 예진 STEP 03 표·AI Assistant 패널·STEP 04 결과 표 |

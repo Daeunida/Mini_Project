@@ -11,7 +11,6 @@ import json
 import math
 import re
 from collections import Counter
-from difflib import SequenceMatcher
 from pathlib import PurePath
 
 from pydantic import BaseModel
@@ -192,6 +191,9 @@ class Taxonomy:
                     break
                 inferred.extend((code, label))
         lookup_columns = list(dict.fromkeys([*(alias_columns or []), *inferred]))
+        # 결과 컬럼보다 앞의 '... Name' 컬럼은 상위 분류 (예: GICS Sector Name > Industry Group Name)
+        parent_columns = [h for h in headers[:index] if h.endswith(" Name") and h not in lookup_columns]
+        self.parents: dict[str, list[str]] = {}
         self.values: list[str] = []
         self.lookup: dict[str, str] = {}
         alias_targets: dict[str, set[str]] = {}
@@ -202,6 +204,8 @@ class Taxonomy:
                 continue
             if canonical not in self.values:
                 self.values.append(canonical)
+                self.parents[canonical] = list(dict.fromkeys(
+                    p for p in ((row.get(c) or "").strip() for c in parent_columns) if p and p != canonical))
             self.lookup.setdefault(norm_key(canonical), canonical)
             for name_ in lookup_columns:
                 alias = (row.get(name_) or "").strip()
@@ -217,31 +221,27 @@ class Taxonomy:
             if canonical in self.values and norm_key(alias):
                 self.lookup[norm_key(alias)] = canonical
         self.ambiguous_keys = {key for key, targets in alias_targets.items() if len(targets) > 1 and key not in self.lookup}
-        self.related_names = {key: (label, self.lookup[key]) for key, label in labels.items()
-                              if key in self.lookup}
+        # 표준값마다 '포함 항목': 하위 분류·별칭 이름 (예: Metals & Mining ← Gold, Steel). LLM 참고 자료로 쓴다.
+        self.includes: dict[str, list[str]] = {value: [] for value in self.values}
+        for key, label in labels.items():
+            canonical = self.lookup.get(key)
+            if canonical and key != norm_key(canonical) and label not in self.includes[canonical]:
+                self.includes[canonical].append(label)
+
+    def reference(self) -> list[dict]:
+        """LLM에 보내는 표준값 참고 자료: 표준값 + 상위 분류 + 포함 항목."""
+        items = []
+        for value in self.values:
+            item = {"value": value}
+            if self.parents.get(value):
+                item["group"] = " > ".join(self.parents[value])
+            if self.includes.get(value):
+                item["includes"] = self.includes[value]
+            items.append(item)
+        return items
 
     def resolve(self, value: str) -> str | None:
         return self.lookup.get(norm_key(value))
-
-    def similar_name(self, value: str) -> tuple[str, str] | None:
-        """비슷한 분류명과 연결된 표준값. 상위 후보가 경합하면 제안하지 않는다."""
-        key = norm_key(value)
-        if len(key) < 4 or not any(character.isalpha() for character in key) or key in self.ambiguous_keys:
-            return None
-        scores: dict[str, tuple[float, str]] = {}
-        names = {**self.related_names, **{norm_key(name): (name, name) for name in self.values}}
-        for candidate, (label, canonical) in names.items():
-            score = SequenceMatcher(None, key, candidate).ratio()
-            if score >= 0.72 and (canonical not in scores or score > scores[canonical][0]):
-                scores[canonical] = (score, label)
-        ranked = sorted(scores, key=lambda canonical: scores[canonical][0], reverse=True)
-        if not ranked:
-            return None
-        best = ranked[0]
-        score, label = scores[best]
-        if score < 0.8 or (len(ranked) > 1 and score - scores[ranked[1]][0] < 0.08):
-            return None
-        return label, best
 
 
 def taxonomy_spec(definition: dict) -> dict | None:

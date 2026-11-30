@@ -25,7 +25,7 @@ small,.muted{color:var(--muted);font-size:13px}
 .layout{display:grid;grid-template-columns:200px minmax(0,1fr) 340px;gap:18px;padding:20px 24px;max-width:1600px;margin:auto}
 /* AI Assistant는 매핑·규칙 단계에서만 보인다. 다른 단계에서는 가운데를 넓게 쓴다. */
 .layout.no-ai{grid-template-columns:200px minmax(0,1fr)}.layout.no-ai .assistant-panel{display:none}
-.layout:not(.no-ai){grid-template-columns:150px minmax(0,1.45fr) minmax(280px,1fr)}
+.layout:not(.no-ai){grid-template-columns:200px minmax(0,1.45fr) minmax(280px,1fr)}
 .layout:not(.no-ai) main{min-width:0}
 .steps{position:sticky;top:80px;align-self:start;display:flex;flex-direction:column;gap:6px}
 .steps button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;color:var(--muted);font-weight:600}
@@ -120,6 +120,13 @@ button.danger{background:white;color:var(--bad);border:1px solid #efc6c6}
 input[type=text],textarea,select{font:inherit;border:1px solid var(--line);border-radius:9px;padding:7px 10px;width:100%;background:white;color:var(--ink)}
 textarea{font:13px/1.45 ui-monospace,Menlo,monospace;min-height:90px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row.end{justify-content:flex-end}.grow{flex:1}
+.picker.need{border-color:#d92d20!important;background:#fff5f5!important}.picker.need .hint{color:#b42318;font-weight:600}
+.row.nowrap{flex-wrap:nowrap;gap:6px}.row.nowrap button{white-space:nowrap}
+/* Taxonomy 연결 현황 블록: 연결은 초록, 미연결(원본 유지)은 빨강 */
+.tchips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}.tchip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--gray-bg);color:var(--ink);white-space:nowrap}
+.tchip.ok{background:#e6f4ea;color:#1e6b34}.tchip.bad{background:#fde8e8;color:#b42318}
+select.keep{color:var(--muted)}small.unlinked{color:#b42318;font-weight:600}
+.edit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}.edit-grid label,.param-fields label{display:flex;flex-direction:column;gap:4px}
 
 /* ── 업로드 ── */
 .files{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
@@ -331,6 +338,19 @@ nav.top .logo-link{all:unset;cursor:pointer;display:flex;align-items:center;gap:
 [data-step="rules"] .rule-table{min-width:650px}
 #rule-body .column-name{display:block;white-space:nowrap;overflow-wrap:normal}
 #rule-body .target-column{min-width:128px}
+#rule-body .why-btn{all:unset;margin-top:4px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;color:var(--blue);font-weight:600;font-size:13px}
+#rule-body .why-btn::after{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(-45deg)}
+#rule-body .why-btn:hover,#rule-body .why-btn[aria-expanded=true]{text-decoration:underline}
+#rule-body .why-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+/* 설명·근거 말풍선 */
+#why-pop{position:fixed;z-index:60;width:min(420px,calc(100vw - 32px));max-height:min(70vh,560px);overflow:auto;background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px #1b255026;padding:12px 14px 14px;font-size:13px;line-height:1.6;color:var(--ink)}
+#why-pop::before{content:"";position:absolute;left:-7px;top:calc(var(--arrow,22px) - 6px);width:12px;height:12px;background:white;border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+#why-pop.left::before{left:auto;right:-7px;transform:rotate(-135deg)}
+#why-pop .why-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:13.5px}
+#why-pop .why-close{all:unset;cursor:pointer;color:var(--muted);padding:2px 6px;border-radius:6px}#why-pop .why-close:hover{background:var(--gray-bg)}
+#why-pop .why-list{margin:0;padding-left:18px;display:grid;gap:8px}#why-pop .why-list>li::marker{color:var(--blue)}
+#why-pop .lbl{display:block;font-weight:600;font-size:12px;color:var(--muted)}#why-pop .strength{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#why-pop ul ul{padding-left:16px;margin:4px 0 0}#why-pop small{display:block;color:var(--muted)}
 #rule-body .rule-details{margin-top:4px}
 #rule-body .rule-details[open]{min-width:24ch}
 #rule-body .rule-details>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;
@@ -421,7 +441,7 @@ Acer,Taiwan,…</pre></div>
   <main>
     <section data-step="upload" class="card">
       <div class="sec-head"><span class="sec-step">STEP 01</span><h2>Upload Files</h2><p>변환할 Source Data와 기준이 되는 Target Schema를 올려 주세요.</p></div>
-      <form id="upload">
+      <form id="upload" novalidate>
         <div class="files">
           <label class="picker"><span class="filetype t-csv">CSV</span><strong>Source Data <small class="limit">(최대 7개, 파일당 10MB)</small></strong>
             <div class="chips" data-for="sources"><span class="hint">UTF-8 CSV 1~7개</span></div>
@@ -609,7 +629,7 @@ function showRule(fileName, ruleId) {
   fileTab = Math.max(0, session.files.findIndex(f => f.name === fileName)); step = 'rules'; render()
   focusRuleRow(ruleId)
 }
-function go(name) { if (name === 'home' || available(name)) { step = name; render(); window.scrollTo({top: 0}) } }
+function go(name) { if (name === 'home' || available(name)) { step = name; render() } }
 $('#home-link').onclick = () => go('home')
 $('#home-start').onclick = $('#header-start').onclick = () => go('upload')
 $('#to-rules').onclick = () => go('rules')   // STEP 02 → STEP 03
@@ -634,6 +654,7 @@ function fileSize(bytes) {
 function renderChips(input) {
   const box = document.querySelector(`.chips[data-for="${input.id}"]`)
   const files = [...input.files]
+  picked[input.id] = files
   renderPreviews()
   if (!files.length) return box.replaceChildren(h('span', {class: 'hint'}, HINTS[input.id]))
   box.replaceChildren(...files.map((file, index) => h('span', {class: 'chip', title: file.name},
@@ -649,7 +670,21 @@ function renderChips(input) {
       renderChips(input)
     }}, '✕'))))
 }
-$('#upload').onchange = event => { if (event.target.type === 'file') renderChips(event.target) }
+// 여러 파일을 받는 칸은 새로 고른 파일을 기존 목록에 더한다. (같은 이름이면 새 파일로 바꿈)
+const picked = {}
+$('#upload').onchange = event => {
+  const input = event.target
+  if (input.type !== 'file') return
+  input.closest('.picker')?.classList.remove('need')
+  if (input.multiple) {
+    const added = [...input.files], names = new Set(added.map(f => f.name))
+    const merged = new DataTransfer()
+    ;[...(picked[input.id] || []).filter(f => !names.has(f.name)), ...added].forEach(f => merged.items.add(f))
+    input.files = merged.files
+  }
+  renderChips(input)
+}
+$('#upload').addEventListener('reset', () => Object.keys(picked).forEach(k => delete picked[k]))
 
 /* ── Target Schema 형식 예시 창 ── */
 const SCHEMA_EXAMPLE = {
@@ -828,12 +863,20 @@ $('#upload').onsubmit = async event => {
   event.preventDefault()
   const button = event.submitter || $('#upload button')
   const read = async list => Promise.all([...list].map(async f => ({name: f.name, text: await f.text()})))
+  // 필수 파일이 빠졌으면 해당 칸을 빨갛게 표시하고 한글 경고 팝업을 띄운다
+  const missing = [['sources', 'Source Data CSV 파일을 하나 이상 선택하세요.'], ['schema', 'Target Schema JSON 파일을 선택하세요.']]
+    .filter(([id]) => !$('#' + id).files.length)
+  document.querySelectorAll('.picker.need').forEach(el => el.classList.remove('need'))
+  if (missing.length) {
+    missing.forEach(([id]) => $('#' + id).closest('.picker').classList.add('need'))
+    $('#' + missing[0][0]).closest('.picker').scrollIntoView({behavior: 'smooth', block: 'center'})
+    return status(missing.map(([, text]) => text).join(' '), true)
+  }
   button.disabled = true
   status('파일을 읽고 데이터 프로파일을 계산하고 있어요.', false, true)
   try {
     const sources = $('#sources').files
     if (sources.length > 7) throw new Error(`Source CSV는 최대 7개까지 선택할 수 있습니다. (지금 ${sources.length}개)`)
-    if (!$('#schema').files[0]) throw new Error('Target Schema 파일을 선택하세요.')
     const payload = {files: await read(sources), references: [...await read($('#refs').files), ...await read($('#metadata').files)]}
     try { payload.target_schema = JSON.parse(await $('#schema').files[0].text()) } catch { throw new Error('Target Schema의 JSON 형식을 확인하세요.') }
     session = await api('/api/sessions', payload)
@@ -999,7 +1042,7 @@ function mappingStartCard() {
           h('li', {}, 'Target 정의: Target Schema 컬럼의 설명·타입·범위·예시'),
           h('li', {}, '컬럼 프로파일: Source column별 타입·빈칸 비율·고유값 수·최솟값/최댓값'),
           h('li', {}, '값 예시: 컬럼당 최대 5개 (값 하나는 160자까지)'),
-          h('li', {}, 'Taxonomy 컬럼: 표준값과 바로 일치하지 않는 Source 값 (빈도순 최대 300개)'),
+          h('li', {}, 'Taxonomy 컬럼: Taxonomy 파일에서 바로 찾지 못한 Source 값 전부 (100개씩) + Taxonomy 표준값·상위 분류·하위 분류 이름'),
           h('li', {}, '관련 Source file metadata 일부 (업로드한 경우)'))
           : h('p', {}, 'OpenAI API 키가 설정되지 않아 매핑을 시작할 수 없습니다. 서버의 .env에 OPENAI_API_KEY를 넣은 뒤 새로고침하세요.')),
       usesAI ? h('div', {class: 'not-sent'}, h('b', {}, '보내지 않는 것'), h('ul', {}, h('li', {}, '파일 전체'), h('li', {}, '행 단위 데이터'))) : null),
@@ -1015,18 +1058,52 @@ function ruleDetails(rule, definition) {
   const docs = rule.evidence.filter(item => item.kind === 'document')   // 근거 = LLM이 인용한 Source file metadata
   const [label, tone] = CONFIDENCE[rule.confidence] || ['없음', 'UNMAPPED']
   const section = (title, ...body) => h('li', {}, h('span', {class: 'lbl'}, title), ...body)
-  // 그 자리에서 펼치기만 한다. (화면 스크롤·포커스 이동 없음)
-  return h('details', {class: 'rule-details'}, h('summary', {}, '설명·근거'),
-    h('div', {class: 'why'}, h('ul', {class: 'why-list'},
+  const content = () => [h('div', {class: 'why-head'}, h('b', {}, `${rule.target} · 설명·근거`),
+      h('button', {type: 'button', class: 'why-close', 'aria-label': '닫기', onclick: closeWhy}, '✕')),
+    h('ul', {class: 'why-list'},
       definition.description ? section('Target column description', definition.description) : null,
       rule.reason ? section('매칭 이유', rule.reason) : null,
       rule.sources.length || rule.candidates.length ? section('AI 확신도', h('div', {class: 'strength'},
         h('span', {class: 'pill ' + tone}, label), rule.confidence_reason ? h('small', {}, rule.confidence_reason) : null)) : null,
       section('근거', docs.length ? h('ul', {}, docs.map(item => h('li', {}, item.text, h('small', {}, item.ref))))
         : h('small', {class: 'muted'}, ' AI가 인용한 Source file metadata 없음')),
-      rule.history.length ? h('li', {}, h('details', {}, h('summary', {}, `변경 이력 ${rule.history.length}건`),
-        h('ul', {}, rule.history.map(item => h('li', {}, item.note))))) : null)))
+      rule.history.length ? section(`변경 이력 ${rule.history.length}건`, h('ul', {}, rule.history.map(item => h('li', {}, item.note)))) : null)]
+  // 표 안에서 펼치지 않고 버튼 오른쪽에 말풍선으로 띄운다. (컬럼 너비가 바뀌지 않게)
+  return h('button', {type: 'button', class: 'why-btn', 'aria-haspopup': 'dialog',
+    onclick: e => { e.stopPropagation(); openWhy(e.currentTarget, content()) }}, '설명·근거')
 }
+
+// 설명·근거 말풍선: 화면에 하나만 띄운다. 바깥 클릭·Esc·다시 그리기 때 닫힌다.
+let whyAnchor = null
+function openWhy(anchor, nodes) {
+  let pop = $('#why-pop')
+  if (whyAnchor === anchor && pop) return closeWhy()
+  if (!pop) { pop = h('div', {id: 'why-pop', role: 'dialog'}); pop.onclick = e => e.stopPropagation(); document.body.append(pop) }
+  document.querySelectorAll('.why-btn[aria-expanded=true]').forEach(b => b.setAttribute('aria-expanded', 'false'))
+  anchor.setAttribute('aria-expanded', 'true')
+  pop.replaceChildren(...nodes)
+  pop.hidden = false
+  whyAnchor = anchor
+  placeWhy()
+}
+function placeWhy() {
+  const pop = $('#why-pop')
+  if (!pop || pop.hidden || !whyAnchor) return
+  if (!whyAnchor.isConnected) return closeWhy()
+  const r = whyAnchor.getBoundingClientRect(), w = pop.offsetWidth, hgt = pop.offsetHeight
+  const right = r.right + 12 + w <= innerWidth - 8
+  pop.classList.toggle('left', !right)
+  pop.style.left = (right ? r.right + 12 : Math.max(8, r.left - 12 - w)) + 'px'
+  pop.style.top = Math.max(8, Math.min(r.top + r.height / 2 - 22, innerHeight - hgt - 8)) + 'px'
+  pop.style.setProperty('--arrow', (r.top + r.height / 2 - parseFloat(pop.style.top)) + 'px')
+}
+function closeWhy() {
+  const pop = $('#why-pop'); if (pop) pop.hidden = true
+  whyAnchor?.setAttribute('aria-expanded', 'false'); whyAnchor = null
+}
+document.addEventListener('click', () => whyAnchor && closeWhy())
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && whyAnchor) closeWhy() })
+addEventListener('scroll', placeWhy, true); addEventListener('resize', placeWhy)
 
 function transformDescription(rule) {
   if (!rule.sources.length) return '—'
@@ -1049,6 +1126,7 @@ function renderRules() {
   const mapped = !!session.mapping   // daeun: 매핑 시작 전에는 안내 카드만 보여 준다
   $('#rule-tabs').hidden = !mapped
   $('#rule-table').hidden = !mapped
+  closeWhy()
   if (!mapped) { $('#rule-head').replaceChildren(mappingStartCard()); $('#rule-body').replaceChildren(); return }
   tabs($('#rule-tabs'), fileTab, i => { fileTab = i; render() })
   const file = session.files[fileTab]
@@ -1127,10 +1205,14 @@ function renderRules() {
           [h('small', {}, `Source 후보 ${rule.candidates.length}개`), rule.candidates.map(name => h('small', {class: 'column-name'}, name))]),
         h('td', {class: 'target-column'}, h('b', {class: 'column-name'}, rule.target), ruleDetails(rule, definition)),
         h('td', {}, transformDescription(rule),
-          rule.table_size ? h('div', {}, h('small', {}, `표준값 사전 ${rule.table_size}개 · 미연결 ${rule.table_unmapped}개 `),
+          rule.table_size ? h('div', {}, h('div', {class: 'tchips'},
+              h('span', {class: 'tchip', title: 'Taxonomy 파일에서 바로 찾지 못해 AI가 검토한 Source 값'}, `AI 검토 ${rule.table_size.toLocaleString()}개`),
+              h('span', {class: 'tchip ok'}, `연결 ${(rule.table_size - rule.table_unmapped).toLocaleString()}개`),
+              rule.table_unmapped ? h('span', {class: 'tchip bad', title: '맞는 표준값이 없어 Source 값을 그대로 유지합니다'},
+                `미연결 ${rule.table_unmapped.toLocaleString()}개 · 원본 유지`) : null),
             panelToggle(rule.id, 'table', '표준값 연결 보기', '표준값 연결 닫기')) : null),
         h('td', {}, h('span', {class: 'pill ' + rule.status}, LABELS[rule.status])),
-        h('td', {}, h('div', {class: 'row'},
+        h('td', {}, h('div', {class: 'row nowrap'},
           rule.sources.length ? panelToggle(rule.id, 'preview', '미리보기', '미리보기 닫기') : null,
           panelToggle(rule.id, 'edit', '수정', '수정 닫기')))))
       if (open[rule.id]) {
@@ -1246,17 +1328,23 @@ async function loadSub(rule, draftSource = null, draftRowId = null) {
     } else if (kind === 'table') {
       const data = await api(`${base()}/rules/${rule.id}/table`)
       const inputs = []
-      const originLabels = {ai: 'AI 제안', fuzzy: '유사 표기', user: '직접 입력'}
-      const listId = 'standards-' + rule.id
+      const originLabels = {ai: 'AI 제안', fuzzy: '유사 표기', user: '직접 입력', taxonomy: 'Taxonomy 확인 필요'}
       const rows = [...data.rows].sort((a, b) =>
         Number(a[1] != null || a[2] === 'user') - Number(b[1] != null || b[2] === 'user'))
-      const list = h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Source 값'), h('th', {}, '바꿀 표준값'), h('th', {}, '입력 출처'))),
-        h('tbody', {}, rows.slice(0, 400).map(([k, v, origin]) => {
-          const input = h('input', {type: 'text', value: v ?? '', list: data.standards?.length ? listId : null,
-            'aria-label': `${k}에 연결할 표준값`}); input.dataset.key = k; input.dataset.orig = v ?? ''
+      const list = h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Source 값'), h('th', {}, '바꿀 표준값'), h('th', {}, '입력 출처 · AI 이유'))),
+        h('tbody', {}, rows.slice(0, 400).map(([k, v, origin, note]) => {
+          // 기본은 '원본 유지'. 필요하면 목록에서 표준값을 고른다. 확신도가 낮았던 AI 추정은 목록 맨 위에 표시
+          const guess = v == null && note?.startsWith('AI 추정') ? note.split(':')[1]?.split(' · ')[0]?.split(' (')[0]?.trim() : ''
+          const choices = [...new Set([guess, v, ...(data.standards || [])].filter(Boolean))]
+          const input = h('select', {class: v == null ? 'keep' : '', 'aria-label': `${k}에 연결할 표준값`,
+            onchange: e => e.target.classList.toggle('keep', !e.target.value)},
+            h('option', {value: ''}, '원본 유지 (Source 값 그대로)'),
+            choices.map(c => h('option', {value: c, selected: c === v}, c === guess ? `${c} · AI 추정` : c)))
+          input.dataset.key = k; input.dataset.orig = v ?? ''
           inputs.push(input)
           return h('tr', {}, h('td', {}, k), h('td', {}, input),
-            h('td', {}, h('small', {}, v == null ? '미연결' : originLabels[origin] || origin || '—')))
+            h('td', {}, h('small', {class: v == null ? 'unlinked' : ''}, v == null ? '미연결 · 원본 유지' : originLabels[origin] || origin || '—'),
+              note ? h('div', {}, h('small', {style: 'color:var(--muted)'}, note)) : null))
         })))
       cell()?.replaceChildren(heading(`표준값 연결 · ${rule.target}`,
         h('button', {class: 'small', onclick: e => {
@@ -1265,28 +1353,33 @@ async function loadSub(rule, draftSource = null, draftRowId = null) {
           if (!Object.keys(table).length) return status('바뀐 값이 없습니다.')
           act(e.target, () => api(`${base()}/rules/${rule.id}/edit`, {patch: {params: {table}}, note: `표준값 사전 ${Object.keys(table).length}개 수정`}), '사전을 수정했습니다')
         }}, '변경 저장')),
-        h('p', {}, '왼쪽의 Source 값이 오른쪽에 입력한 표준값으로 바뀝니다. 분류표에서 바로 찾은 값은 이 목록에서 생략합니다.'),
-        h('small', {}, rule.question?.kind === 'standard_values' ? '분류표의 표준값을 선택해 저장하세요. 확인이 필요한 값은 위에 표시됩니다.'
-          : rule.params.on_missing === 'null' ? '표준값을 비워 두면 결과도 빈칸으로 남습니다.' : '표준값을 비워 두면 Source 값을 유지합니다.'),
-        data.standards?.length ? h('datalist', {id: listId}, data.standards.map(value => h('option', {value}))) : h('span'),
+        h('p', {}, '왼쪽 Source 값이 오른쪽에서 고른 표준값으로 바뀝니다. Taxonomy 파일에서 바로 찾은 값은 이 목록에서 생략합니다.'),
+        h('small', {}, rule.params.on_missing === 'null' ? "'원본 유지'를 고른 값은 결과에서 빈칸이 됩니다."
+          : "맞는 표준값이 없는 값은 기본으로 '원본 유지'입니다. 바꾸고 싶은 값만 목록에서 골라 저장하세요."),
         h('div', {class: 'scroll', style: 'max-height:360px'}, list))
     } else if (kind === 'edit') {
       const file = session.files.find(f => f.name === rule.file)
-      const boxes = file.columns.map(c => h('label', {class: 'row', style: 'gap:4px'}, h('input', {type: 'checkbox', value: c, checked: draftSource ? c === draftSource : rule.sources.includes(c)}), c))
+      const current = draftSource || rule.sources[0] || ''
+      const source = h('select', {'aria-label': 'Source column'}, h('option', {value: ''}, '선택하세요'),
+        file.columns.map(c => h('option', {value: c, selected: c === current}, c)))
       const initialTransform = draftSource && rule.transform === 'none' ? 'passthrough' : rule.transform
-      const transform = h('select', {}, Object.entries(TRANSFORMS).map(([k, v]) => h('option', {value: k, selected: initialTransform === k}, `${k} · ${v}`)))
-      const params = {...rule.params}; delete params.table; delete params.table_origin
-      Object.keys(params).forEach(k => params[k] == null && delete params[k])
-      const text = h('textarea', {}, JSON.stringify(params, null, 1))
+      const kinds = Object.entries(TRANSFORMS).filter(([k]) => k !== 'concatenate' || rule.transform === 'concatenate')
+      const transform = h('select', {}, kinds.map(([k, v]) => h('option', {value: k, selected: initialTransform === k}, v)))
+      const fields = h('div', {class: 'param-fields'})
+      let readParams = () => ({})
+      const drawFields = () => { const f = paramFields(transform.value, rule.params); fields.replaceChildren(...f.nodes); readParams = f.read }
+      transform.onchange = drawFields; drawFields()
       const note = h('input', {type: 'text', placeholder: '수정 이유 (근거로 기록됩니다)'})
       cell()?.replaceChildren(heading(`규칙 직접 수정 · ${rule.target}`), h('small', {}, ' 수정하면 다시 승인해야 합니다.'),
-        h('div', {class: 'row', style: 'margin:8px 0'}, h('small', {}, 'Source:'), boxes),
-        h('div', {class: 'row'}, h('div', {style: 'width:220px'}, transform), h('div', {class: 'grow'}, note)),
-        h('div', {style: 'margin-top:8px'}, h('small', {}, 'params (JSON) · factor, cast_to, input_formats, separator, remove_suffixes, remove_parenthetical, on_missing'), text),
+        h('div', {class: 'edit-grid'},
+          h('label', {}, h('small', {}, 'Source column'), source),
+          h('label', {}, h('small', {}, '변환 방식'), transform)),
+        fields,
+        h('label', {style: 'display:block;margin-top:8px'}, h('small', {}, '수정 이유'), note),
         h('div', {class: 'row end', style: 'margin-top:8px'}, h('button', {class: 'small', onclick: e => {
-          let parsed; try { parsed = JSON.parse(text.value || '{}') } catch { return status('params JSON 형식을 확인하세요.', true) }
-          const sources = boxes.map(b => b.querySelector('input')).filter(i => i.checked).map(i => i.value)
-          act(e.target, () => api(`${base()}/rules/${rule.id}/edit`, {patch: {sources, transform: transform.value, params: parsed},
+          let params; try { params = readParams() } catch (err) { return status(err.message, true) }
+          const sources = transform.value === 'none' || !source.value ? [] : [source.value]
+          act(e.target, () => api(`${base()}/rules/${rule.id}/edit`, {patch: {sources, transform: transform.value, params},
             note: note.value.trim() || '사용자 직접 수정'}), '규칙을 수정했습니다 · 미리보기 후 다시 승인하세요').then(result => {
               if (!result) return
               if (draftSource) draftMapping = null
@@ -1296,6 +1389,42 @@ async function loadSub(rule, draftSource = null, draftRowId = null) {
         }}, '저장')))
     }
   } catch (error) { cell()?.replaceChildren(heading('내용을 불러올 수 없습니다'), h('span', {class: 'pill bad'}, error.message)) }
+}
+
+// 변환 방식에 필요한 값만 입력칸으로 보여 준다. read()는 서버에 보낼 params를 만든다.
+function paramFields(kind, p) {
+  const field = (label, el, hint) => h('label', {}, h('small', {}, label), el, hint ? h('small', {class: 'hint'}, hint) : null)
+  const select = (options, value) => h('select', {}, options.map(([v, t]) => h('option', {value: v, selected: v === (value ?? '')}, t)))
+  const text = (value, placeholder) => h('input', {type: 'text', value: value ?? '', placeholder})
+  const list = el => el.value.split(',').map(x => x.trim()).filter(Boolean)
+  const castTo = select([['integer', '정수'], ['number', '숫자(소수)'], ['string', '문자']], p.cast_to || 'number')
+  if (kind === 'cast') return {nodes: [h('div', {class: 'edit-grid'}, field('바꿀 타입', castTo))], read: () => ({cast_to: castTo.value})}
+  if (kind === 'scale') {
+    const factor = h('input', {type: 'number', step: 'any', value: p.factor ?? '', placeholder: '예: 1000000000'})
+    return {nodes: [h('div', {class: 'edit-grid'}, field('곱할 값', factor, 'Source × 이 값 = Target'), field('결과 타입', castTo))],
+      read: () => { if (!factor.value) throw new Error('곱할 값을 입력하세요.'); return {factor: Number(factor.value), cast_to: castTo.value} }}
+  }
+  if (kind === 'date_format') {
+    const formats = text((p.input_formats || []).join(', '), '예: %Y-%m-%d, %d/%m/%Y')
+    return {nodes: [field('Source 날짜 형식 (쉼표로 여러 개)', formats, '결과는 YYYY-MM-DD로 통일됩니다')],
+      read: () => ({input_formats: list(formats) .length ? list(formats) : null})}
+  }
+  if (kind === 'lookup') {
+    const missing = select([['keep', '원본 유지'], ['null', '빈칸']], p.on_missing || 'keep')
+    return {nodes: [h('div', {class: 'edit-grid'}, field('표준값이 없는 값', missing))], read: () => ({on_missing: missing.value})}
+  }
+  if (kind === 'clean_text') {
+    const suffixes = text((p.remove_suffixes || []).join(', '), '예: Inc, Ltd, Corp')
+    const paren = h('input', {type: 'checkbox', checked: !!p.remove_parenthetical})
+    return {nodes: [field('끝에서 지울 단어 (쉼표로 여러 개)', suffixes),
+      h('label', {class: 'row', style: 'gap:6px;margin-top:6px'}, paren, h('small', {}, '끝의 (괄호 설명) 지우기'))],
+      read: () => ({remove_suffixes: list(suffixes).length ? list(suffixes) : null, remove_parenthetical: paren.checked || null})}
+  }
+  if (kind === 'split' || kind === 'concatenate') {
+    const sep = text(p.separator ?? '', kind === 'split' ? '예: , 또는 ; (비우면 자동)' : '예: 공백, -')
+    return {nodes: [field('구분자', sep)], read: () => ({separator: sep.value || (kind === 'split' ? 'auto' : ' ')})}
+  }
+  return {nodes: [], read: () => ({})}
 }
 
 /* ───────────── 4. 변환·검증 ───────────── */
@@ -1451,8 +1580,11 @@ $('#chat').onsubmit = async event => {
 }
 
 /* ───────────── 전체 그리기 ───────────── */
+let renderedStep = null
 function render() {
   const home = step === 'home'
+  // 단계(세션)가 바뀌면 화면 맨 위부터 보여 준다. (특정 규칙으로 이동할 때는 그 뒤에 그 줄로 스크롤됨)
+  if (step !== renderedStep) { renderedStep = step; window.scrollTo({top: 0}) }
   $('#home').hidden = home ? false : true
   $('.layout').hidden = home
   $('#header-start').hidden = !home

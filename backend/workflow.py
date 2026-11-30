@@ -263,6 +263,13 @@ def start_mapping(session: Session) -> dict:
             for rule in rules:
                 session.put(rule)
             session.log("analyze", f"{info['name']}: {len(rules)}개 Target 규칙 초안 · {method}")
+        # AI 확신도가 높고 확인할 것이 없는 규칙은 자동 승인한다. (규칙 표에서 언제든 승인 취소 가능)
+        for rule in session.rules():
+            if rule.status == "READY" and rule.sources and rule.strength == "strong":
+                rule.status = "APPROVED"
+                rule.history.append({"version": rule.version, "at": now(), "by": "system",
+                                     "note": "자동 승인 · AI 확신도 높음", "before": summarize(rule), "after": summarize(rule)})
+                session.put(rule)
         warnings = []
         for info in session.data["files"]:
             missing = missing_metadata(session.kb, session.source_dataset(info["name"]), info["profile"])

@@ -151,7 +151,7 @@ sequenceDiagram
         end
         Note over A,P: mapping.py 로컬 매핑은 평가기 Baseline A에서만 사용
         loop 규칙(Target column)마다
-            A->>A: build_value_table() — Taxonomy 매칭표 (바로 일치 → 철자 유사 → AI, 상위 300개)
+            A->>A: build_value_table() — Taxonomy 파일 대응표 → 남은 값 전부 LLM (계층 참고, 확신도 low·null은 질문)
             A->>R: assess() — 후보 충돌 · 단위(metadata 단위 참고) · 날짜 순서 질문
             A->>A: review_standard_values() — 매칭 못 한 값이 있으면 Taxonomy 확인 질문
             A->>S: review() — 값 검사(80%) · 근거 강도 = LLM 확신도

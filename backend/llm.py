@@ -76,27 +76,6 @@ def _post(payload: dict, timeout: int) -> dict:
         raise LLMError("AI 응답 형식 오류") from exc
 
 
-EMBEDDING_URL = "https://api.openai.com/v1/embeddings"
-
-
-def embed(texts: list[str], model: str, timeout: int = 60) -> list[list[float]]:
-    """OpenAI 임베딩. 실패하면 LLMError (호출하는 쪽에서 로컬 벡터로 대체한다)."""
-    key = openai_settings()[0]
-    if not key:
-        raise LLMError("서버에 OPENAI_API_KEY가 설정되지 않았습니다")
-    request = Request(EMBEDDING_URL, data=json.dumps({"model": model, "input": texts}).encode(),
-                      headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
-    try:
-        with urlopen(request, timeout=timeout) as response:
-            data = json.load(response)["data"]
-        return [item["embedding"] for item in sorted(data, key=lambda x: x["index"])]
-    except HTTPError as exc:
-        raise LLMError(_http_cause(exc)) from exc
-    except (URLError, OSError, HTTPException) as exc:
-        raise LLMError("OpenAI 연결 실패") from exc
-    except (ValueError, KeyError, IndexError, TypeError) as exc:
-        raise LLMError("임베딩 응답 형식 오류") from exc
-
 
 def structured(system: str, user: dict | str, schema: type[BaseModel], timeout: int = 90) -> BaseModel:
     """형식이 고정된 JSON 응답을 받아 Pydantic 객체로 검증해 돌려준다."""

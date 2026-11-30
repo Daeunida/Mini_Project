@@ -113,9 +113,10 @@ def rule_table(sid: str, rid: str):
     def run():
         session = workflow.load(sid)
         rule = session.rule(rid)
-        origin = rule.params.table_origin or {}
+        origin, note = rule.params.table_origin or {}, rule.params.table_note or {}
         taxonomy = session.taxonomies.get(rule.target)
-        return {"rows": [[k, v, origin.get(k)] for k, v in (rule.params.table or {}).items()],
+        return {"rows": [[k, v, origin.get(k), note.get(k) if origin.get(k) != "user" else None]
+                         for k, v in (rule.params.table or {}).items()],
                 "standards": taxonomy.values if taxonomy else []}   # 화면에서 표준값을 고를 수 있게 목록도 보낸다
     return guard(run)
 

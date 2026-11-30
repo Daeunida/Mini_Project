@@ -40,9 +40,11 @@ def fake_openai(payload, timeout):
             proposal("id", ["forbes_url"]), proposal("name", ["company"], "clean_text", remove_suffixes=["Ltd", "Inc", "Corp"]),
             proposal("country", ["region"]), proposal("assets", ["asset_value"], "cast", cast_to="integer")]})}
     if name == "aivaluetable":
-        values = json.loads(payload["messages"][1]["content"])["values"]
-        return {"content": json.dumps({"pairs": [{"source": v, "target": "United States" if "America" in v else None}
-                                                 for v in values]})}
+        body = json.loads(payload["messages"][1]["content"])
+        assert {"value": "United States", "includes": ["US"]} in body["standards"]   # 별칭·하위 분류를 참고 자료로 보낸다
+        return {"content": json.dumps({"pairs": [
+            {"source": v, "matched": "US" if "America" in v else None, "confidence": "high", "reason": "같은 나라"}
+            for v in body["values"]]})}
     raise AssertionError("예상하지 못한 요청")
 
 
@@ -100,6 +102,8 @@ class CombinedFlowTest(unittest.TestCase):
         s = self.create([{"name": "countries.csv", "text": COUNTRIES}], ai=True)
         rules = {r.target: r for r in s.rules()}
         self.assertEqual(rules["country"].transform, "lookup")
+        self.assertEqual(rules["id"].status, "APPROVED")                    # AI 확신도 높음 + 확인할 것 없음 → 자동 승인
+        self.assertEqual(rules["id"].history[-1]["note"], "자동 승인 · AI 확신도 높음")
         # 정의서가 없으므로 자산 단위는 사용자에게 묻는다.
         self.assertEqual(rules["assets"].status, "NEEDS_CONFIRMATION")
         workflow.answer(s, rules["assets"].id, 0, None)  # 이미 US$ (×1)

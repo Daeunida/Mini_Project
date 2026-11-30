@@ -46,7 +46,8 @@ class Params(BaseModel):
     strip_footnotes: bool | None = None               # lookup: [a] 같은 각주 표시 제거
     taxonomy: str | None = None                       # lookup: 표준 분류표 파일명
     table: dict[str, str | None] | None = None        # lookup: Source 값 → 표준 값 (None은 매핑 불가)
-    table_origin: dict[str, str] | None = None        # lookup: 각 항목을 누가 정했는지 (ai/fuzzy/user)
+    table_origin: dict[str, str] | None = None        # lookup: 각 항목을 누가 정했는지 (ai/user/taxonomy)
+    table_note: dict[str, str] | None = None          # lookup: 각 항목의 AI 확신도·이유 (화면 표시용)
     on_missing: Literal["keep", "null"] | None = None # lookup: 표에 없는 값 처리
 
 

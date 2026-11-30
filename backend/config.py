@@ -14,8 +14,7 @@ ENV_FILE = ROOT / ".env"
 # 세션별 원본·규칙·결과와 테마 지식을 저장하는 로컬 폴더 (SCHEMABRIDGE_WORKSPACE로 바꿀 수 있다)
 WORKSPACE = Path(os.getenv("SCHEMABRIDGE_WORKSPACE") or ROOT / "workspace")
 DEFAULT_MODEL = "gpt-4o-mini"
-DEFAULT_EMBEDDING_MODEL = "text-embedding-3-small"
-DATA_DIR = ROOT / "data"                # 테마(Target Schema·분류표)를 읽는 폴더
+DATA_DIR = ROOT / "data"                # 테스트용 예시 데이터 폴더
 
 MAX_FILES = 7                           # Source CSV 최대 7개
 MAX_FILE_BYTES = 10 * 1024 * 1024       # 파일당 10MB 권장
@@ -28,8 +27,3 @@ def openai_settings() -> tuple[str, str]:
     model = (config.get("OPENAI_MODEL") or os.getenv("OPENAI_MODEL") or DEFAULT_MODEL).strip()
     return key, model
 
-
-def embedding_model() -> str:
-    config = dotenv_values(ENV_FILE, interpolate=False)
-    return (config.get("OPENAI_EMBEDDING_MODEL") or os.getenv("OPENAI_EMBEDDING_MODEL")
-            or DEFAULT_EMBEDDING_MODEL).strip()

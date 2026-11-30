@@ -5,9 +5,12 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from backend import themes, workflow
+from backend import workflow
+from backend.config import DATA_DIR
 import pathlib
 from tests.test_ai_mapping import proposal
+
+GAMES_BASE = DATA_DIR / "games" / "base" / "input" / "schemamatching"
 
 SCHEMA = {"required": ["id"], "properties": {
     "id": {"type": "string", "description": "Identifier of the record."},
@@ -21,8 +24,6 @@ class SemanticTest(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.enterContext(patch("backend.llm.openai_settings", return_value=("", "none")))
-        self.enterContext(patch("backend.themes.WORKSPACE", self.tmp))   # Games base metadata 벡터 DB를 임시 폴더에
-        themes._stores.clear()
 
     def create(self, csv_text, refs=(), schema=SCHEMA, name="a.csv", ai=False):
         session = workflow.create([{"name": name, "text": csv_text}], schema, list(refs), use_ai=ai,
@@ -143,7 +144,7 @@ class SemanticTest(unittest.TestCase):
         self.assertFalse(summary["fully_verified"])
 
     def test_uploaded_metadata_is_sent_to_llm_and_cited(self):
-        base = pathlib.Path(themes.schema_dir("games/base"))
+        base = GAMES_BASE
         schema = json.loads((base / "target_schema.json").read_text())
         meta = {"name": "metacritic_metadata.json", "text": (base.parent / "data" / "metacritic_metadata.json").read_text()}
         csv_text = "mc_id,game_title,press_rating,player_rating\n1,Halo,90,8.5\n2,Zelda,96,9.2\n"
@@ -158,19 +159,18 @@ class SemanticTest(unittest.TestCase):
 
         with (patch("backend.llm.available", return_value=True), patch("backend.llm.structured", side_effect=suggest_rules)):
             session = self.create(csv_text, [meta], schema=schema, name="metacritic.csv", ai=True)
-        self.assertFalse((self.tmp / "themes").exists())                        # 벡터 DB를 만들지 않는다
         rule = next(rule for rule in session.rules() if rule.target == "criticScore")
         self.assertEqual(rule.sources, ["press_rating"])
         self.assertEqual([e.ref for e in rule.evidence], [reference])           # LLM이 인용한 조각만 근거
 
     def test_games_schema_is_treated_like_any_other_upload(self):
-        schema = json.loads((themes.schema_dir("games/base") / "target_schema.json").read_text())
+        schema = json.loads((GAMES_BASE / "target_schema.json").read_text())
         session = self.create("rec_id,hw\n1,Wii\n", schema=schema, name="sales.csv")
         self.assertEqual(session.data["chunks"], [])           # metadata를 올리지 않으면 검색할 것도 없다
         self.assertEqual(session.taxonomies, {})                 # Taxonomy도 자동으로 붙지 않는다
 
     def test_sales_metadata_distinguishes_scores_and_maps_abbreviated_headers(self):
-        base = themes.schema_dir("games/base")
+        base = GAMES_BASE
         schema = json.loads((base / "target_schema.json").read_text())
         source = (base.parent / "data" / "sales.csv").read_text()
         meta = {"name": "sales_metadata.json", "text": (base.parent / "data" / "sales_metadata.json").read_text()}

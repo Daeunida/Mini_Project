@@ -46,7 +46,7 @@ def review_shared_numeric_sources(rules: list[Rule], properties: dict) -> None:
 
 def value_check(rule: Rule, definition: dict, rows: list[dict], taxonomy: Taxonomy | None) -> dict:
     """규칙을 미리 적용해 Target 제약을 지키는 비율을 잰다. Source가 빈 값인 행은 세지 않는다."""
-    checked = passed = 0
+    checked = passed = kept = 0
     problems: dict[str, list[str]] = {}
     for row in rows[:CHECK_ROWS]:
         if not any(row.get(s, "").strip() for s in rule.sources):
@@ -56,6 +56,9 @@ def value_check(rule: Rule, definition: dict, rows: list[dict], taxonomy: Taxono
             value, note = apply_cell(rule, row, taxonomy)
         except CellError:
             value, note = "", "failed"
+        if note == "unmatched" and rule.transform == "lookup" and rule.params.on_missing == "keep":
+            kept += 1          # 맞는 표준값이 없어 일부러 원본을 유지한 값: 의미 확인 질문의 근거로 세지 않는다
+            continue
         problem = "변환 실패" if note == "failed" else ("빈 값이 됨" if not value else
                                                        check_value(value, definition, taxonomy))
         if problem:
@@ -63,7 +66,7 @@ def value_check(rule: Rule, definition: dict, rows: list[dict], taxonomy: Taxono
         else:
             passed += 1
     top = sorted(problems.items(), key=lambda x: -len(x[1]))[:3]
-    return {"checked": checked, "passed": passed, "pass_rate": passed / checked if checked else None,
+    return {"checked": checked, "passed": passed, "kept": kept, "pass_rate": passed / checked if checked else None,
             "problems": [{"reason": r, "count": len(v), "examples": list(dict.fromkeys(v))[:3]} for r, v in top]}
 
 
