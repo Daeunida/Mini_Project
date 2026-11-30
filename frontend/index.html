@@ -433,8 +433,8 @@ Acer,Taiwan,…</pre></div>
             <div class="chips" data-for="refs"></div>
             <input id="refs" type="file" accept=".csv" multiple></label>
           <label class="picker"><span class="filetype t-json">META</span><strong>Source File Metadata <small class="limit">(선택)</small></strong>
-            <div class="chips" data-for="meta"><span class="hint">Source 컬럼 설명 JSON·TXT</span></div>
-            <input id="meta" type="file" accept=".json,.txt,.md" multiple></label>
+            <div class="chips" data-for="metadata"><span class="hint">Source 컬럼 설명 JSON·TXT</span></div>
+            <input id="metadata" type="file" accept=".json,.txt,.md" multiple></label>
         </div>
         <div id="preview" aria-label="선택한 파일 미리보기"></div>
         <div class="row end"><button>분석 시작</button></div>
@@ -752,7 +752,7 @@ let previewTimer
 function renderPreviews() { clearTimeout(previewTimer); previewTimer = setTimeout(drawPreviews, 50) }
 async function drawPreviews() {
   const box = $('#preview'), srcBoxes = [], schemaBoxes = [], refBoxes = [], metaBoxes = []
-  const sources = [...$('#sources').files], schemaFile = $('#schema').files[0], refs = [...$('#refs').files], metas = [...$('#meta').files]
+  const sources = [...$('#sources').files], schemaFile = $('#schema').files[0], refs = [...$('#refs').files], metas = [...$('#metadata').files]
   let schema = null, needed = {}
   if (schemaFile) {
     const data = await readParsed(schemaFile)
@@ -834,7 +834,7 @@ $('#upload').onsubmit = async event => {
     const sources = $('#sources').files
     if (sources.length > 7) throw new Error(`Source CSV는 최대 7개까지 선택할 수 있습니다. (지금 ${sources.length}개)`)
     if (!$('#schema').files[0]) throw new Error('Target Schema 파일을 선택하세요.')
-    const payload = {files: await read(sources), references: [...await read($('#refs').files), ...await read($('#meta').files)]}
+    const payload = {files: await read(sources), references: [...await read($('#refs').files), ...await read($('#metadata').files)]}
     try { payload.target_schema = JSON.parse(await $('#schema').files[0].text()) } catch { throw new Error('Target Schema의 JSON 형식을 확인하세요.') }
     session = await api('/api/sessions', payload)
     focusRule = null
