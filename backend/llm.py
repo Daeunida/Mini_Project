@@ -77,14 +77,27 @@ def _post(payload: dict, timeout: int) -> dict:
 
 
 
-def structured(system: str, user: dict | str, schema: type[BaseModel], timeout: int = 90) -> BaseModel:
-    """형식이 고정된 JSON 응답을 받아 Pydantic 객체로 검증해 돌려준다."""
+def structured(system: str, user: dict | str, schema: type[BaseModel], timeout: int = 90,
+               fast: bool = False) -> BaseModel:
+    """형식이 고정된 JSON 응답을 받아 Pydantic 객체로 검증해 돌려준다.
+
+    fast=True: 추론 모델이면 추론을 끄고(reasoning_effort=none) 빠르게 답하게 한다. 이 설정을 모르는 모델이면 빼고 다시 보낸다.
+    """
     content = user if isinstance(user, str) else json.dumps(user, ensure_ascii=False)
-    message = _post({
+    payload = {
         "messages": [{"role": "system", "content": system}, {"role": "user", "content": content}],
         "response_format": {"type": "json_schema", "json_schema": {
             "name": schema.__name__.lower(), "strict": True, "schema": strict_schema(schema)}},
-    }, timeout)
+    }
+    if fast:
+        try:
+            message = _post({**payload, "reasoning_effort": "low"}, timeout)
+        except LLMError as exc:
+            if "reasoning" not in str(exc):
+                raise
+            message = _post(payload, timeout)
+    else:
+        message = _post(payload, timeout)
     try:
         return schema.model_validate_json(message.get("content") or "")
     except (ValidationError, ValueError) as exc:
@@ -96,4 +109,10 @@ def chat(messages: list[dict], tools: list[dict] | None = None, timeout: int = 9
     payload = {"messages": messages}
     if tools:
         payload["tools"] = tools
-    return _post(payload, timeout)
+    try:
+        return _post(payload, timeout)
+    except LLMError as exc:
+        # 일부 추론 모델(예: gpt-6-luna)은 기본 추론 설정으로는 도구 호출을 거부한다 → 추론을 끄고 한 번 더 시도
+        if tools and "reasoning_effort" in str(exc):
+            return _post({**payload, "reasoning_effort": "none"}, timeout)
+        raise

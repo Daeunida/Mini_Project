@@ -19,7 +19,7 @@ def proposal(target, sources, transform="passthrough", **extra):
               "remove_suffixes": None, "remove_parenthetical": None, "lookup_pairs": None}
     params.update(extra.pop("params", {}))
     item = {"target": target, "sources": sources, "transform": transform, "params": params, "source_unit": None,
-            "target_unit": None, "reason": "정의가 국가 코드를 지정합니다.", "evidence_ids": [], "confidence": "high", "confidence_reason": "이름·값·metadata가 일치합니다.",
+            "target_unit": None, "reason": "정의가 국가 코드를 지정합니다.", "evidence_ids": [], "confidence": "high", "confidence_reason": "이름·값·metadata가 일치합니다.", "missing_strategy": "keep", "missing_reason": "개체별 사실 값입니다.",
             "needs_confirmation": False, "question": None, "answer_options": []}
     item.update(extra)
     return item

@@ -19,12 +19,13 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path, PurePath
 
 from . import llm
-from .ai_mapping import build_value_table, missing_metadata, propose, review_standard_values
+from .ai_mapping import build_value_table, label_column, missing_metadata, propose, review_standard_values
+from .semantic import detect_outliers
 from .config import MAX_FILE_BYTES, MAX_FILES, WORKSPACE
 from .engine import preview, run_rule
 from .knowledge import Chunk, KnowledgeBase, check_reference, chunk_document, load_taxonomies, taxonomy_spec
 from .profiling import profile_rows, read_csv
-from .rules import Evidence, Rule, apply_patch, assess, now, summarize
+from .rules import applies, Evidence, Rule, apply_patch, assess, now, summarize
 from .semantic import review
 from .validation import summarize_reports, validate_file
 
@@ -104,11 +105,12 @@ class Session:
         self.data["finalized"] = None
 
     def run_readiness(self, rules: list[Rule]) -> dict:
-        """STEP 04로 넘어갈 수 있는지: 확인·승인이 남은 규칙이 없고, 내보낼 결과가 하나 이상 있어야 한다."""
-        pending = sum(rule.status not in ("APPROVED", "UNMAPPED") for rule in rules)
-        has_output = any(rule.status == "APPROVED" for rule in rules) or any(
+        """STEP 04로 넘어갈 수 있는지: 승인 단계는 없다. 적용할 규칙(또는 유지할 Source column)이 하나라도 있으면 된다.
+        pending은 아직 답하지 않은 확인 질문 수 (안내용, 답하지 않으면 현재 규칙·기본값으로 적용)."""
+        pending = sum(rule.question is not None for rule in rules)
+        has_output = any(applies(rule) for rule in rules) or any(
             item.get("preserved_columns") for item in self.data["files"])
-        return {"ready": not pending and has_output, "pending": pending}
+        return {"ready": has_output, "pending": pending}
 
     # ── 화면에 보낼 상태 ──
     def public(self) -> dict:
@@ -116,7 +118,8 @@ class Session:
         files = []
         for f in self.data["files"]:
             file_rules = [r for r in rules if r.file == f["name"]]
-            files.append({**f, "rules": [rule_view(r) for r in file_rules]})
+            dataset = self.source_dataset(f["name"])
+            files.append({**f, "rules": [rule_view(r, self.kb, dataset) for r in file_rules]})
         counts: dict[str, int] = {}
         for r in rules:
             counts[r.status] = counts.get(r.status, 0) + 1
@@ -129,14 +132,17 @@ class Session:
                 "mapping": self.data.get("mapping") or ({"at": None, "ai": None} if self.data["rules"] else None)}
 
 
-def rule_view(rule: Rule) -> dict:
+def rule_view(rule: Rule, kb: KnowledgeBase | None = None, dataset: str | None = None) -> dict:
     view = rule.model_dump()
+    doc = kb.column_doc(dataset, rule.sources[0]) if kb and dataset and rule.sources else None
+    view["source_meaning"] = doc.text if doc else None   # 비교 카드: Source column의 metadata 설명
     view["formula"] = summarize(rule)
     table = rule.params.table or {}
     view["params"]["table"] = None  # 사전 전체는 크므로 요약만 보낸다
     view["table_size"] = len(table)
     view["table_unmapped"] = sum(1 for v in table.values() if v is None)
     view["table_sample"] = [[k, v, (rule.params.table_origin or {}).get(k)] for k, v in list(table.items())[:12]]
+    view["outlier_count"] = sum(o["count"] for o in rule.outliers)
     return view
 
 
@@ -263,13 +269,6 @@ def start_mapping(session: Session) -> dict:
             for rule in rules:
                 session.put(rule)
             session.log("analyze", f"{info['name']}: {len(rules)}개 Target 규칙 초안 · {method}")
-        # AI 확신도가 높고 확인할 것이 없는 규칙은 자동 승인한다. (규칙 표에서 언제든 승인 취소 가능)
-        for rule in session.rules():
-            if rule.status == "READY" and rule.sources and rule.strength == "strong":
-                rule.status = "APPROVED"
-                rule.history.append({"version": rule.version, "at": now(), "by": "system",
-                                     "note": "자동 승인 · AI 확신도 높음", "before": summarize(rule), "after": summarize(rule)})
-                session.put(rule)
         warnings = []
         for info in session.data["files"]:
             missing = missing_metadata(session.kb, session.source_dataset(info["name"]), info["profile"])
@@ -306,7 +305,11 @@ def reassess(session: Session, rule: Rule) -> Rule:
     rows = session.file_rows(rule.file)
     rule = assess(rule, session.schema["properties"][rule.target], info["profile"], session.kb, dataset, rows)
     review_standard_values(rule, rows, session.taxonomies.get(rule.target))
-    return review(rule, session.schema["properties"], session.kb, dataset, rows, session.taxonomies.get(rule.target))
+    rule = review(rule, session.schema["properties"], session.kb, dataset, rows, session.taxonomies.get(rule.target))
+    siblings = [r for r in session.rules() if r.file == rule.file and r.id != rule.id] + [rule]
+    detect_outliers(rule, session.schema["properties"][rule.target], rows, session.taxonomies.get(rule.target),
+                    label_column(siblings, info["profile"]))
+    return rule
 
 
 def answer(session: Session, rid: str, option_index: int | None, text: str | None, by: str = "user") -> Rule:
@@ -365,7 +368,7 @@ def reopen(session: Session, rid: str) -> Rule:
                        if a["rule"] == rid and a.get("before") and not a.get("reopened")), None)
         if record is None:
             raise ValueError("다시 선택할 수 있는 답변이 없습니다.")
-        if current.question:
+        if current.question and current.question.kind == record.get("kind"):
             raise ValueError("이미 확인 질문이 열려 있습니다.")
         restored = Rule.model_validate(record["before"])
         restored.version = current.version + 1
@@ -391,7 +394,8 @@ def reopenable(session: Session) -> list[dict]:
         if not record.get("before") or record.get("reopened") or rid not in session.data["rules"]:
             continue
         rule = session.rule(rid)
-        if rule.question is None:
+        # 답한 뒤 다른 종류의 질문(예: 단위를 잘못 골라 생긴 이상치 질문)이 열려 있어도 앞 답변은 다시 고를 수 있다
+        if rule.question is None or rule.question.kind != record.get("kind"):
             items.append({"rule": rid, "file": rule.file, "target": rule.target, "kind": record.get("kind"),
                           "answer": record["answer"], "at": record["at"]})
     return items
@@ -512,16 +516,14 @@ def write_csv(path: Path, headers: list[str], rows: list[dict]) -> None:
 
 
 def execute(session: Session, *, require_approval: bool = False) -> dict:
-    """승인된 규칙만 전체 데이터에 적용하고 검증한다. 승인되지 않은 Target은 비워 두고 '보류'로 보고한다."""
+    """매핑된 규칙을 모두 전체 데이터에 적용하고 검증한다. (승인 단계 없음) Source를 정하지 못한 Target은 비워 두고 보고한다."""
     with session.lock:
         if not mapping_done(session):
             raise ValueError("먼저 STEP 03에서 매핑을 시작하세요.")
         if require_approval:
             readiness = session.run_readiness(session.rules())
-            if readiness["pending"]:
-                raise ValueError(f"검토·승인이 필요한 규칙 {readiness['pending']}개를 먼저 처리하세요.")
             if not readiness["ready"]:
-                raise ValueError("규칙을 승인하거나 유지할 Source column을 선택하세요.")
+                raise ValueError("적용할 규칙이 없습니다. Source column을 매핑하거나 유지할 Source column을 선택하세요.")
         properties = list(session.schema["properties"])
         reports, combined = [], []
         combined_extras = {}
@@ -535,17 +537,20 @@ def execute(session: Session, *, require_approval: bool = False) -> dict:
             output = [{column: row[column] for column in preserved_columns} for row in rows]
             file_rules = [r for r in session.rules() if r.file == name]
             for rule in file_rules:
-                if rule.status in ("APPROVED", "FAILED") and rule.sources:
+                if rule.sources and rule.transform != "none" and rule.status not in ("UNMAPPED", "CONFLICT"):
                     try:
                         values, stats = run_rule(rule, rows, session.taxonomies.get(rule.target))
                         failed_rate = stats["failed"] / max(1, stats["converted"] + stats["failed"])
-                        rule.status = "FAILED" if failed_rate >= 0.5 else "APPROVED"
+                        if failed_rate >= 0.5:
+                            rule.status = "FAILED"
+                        elif rule.status == "FAILED":
+                            rule.status = "READY"
                     except Exception as exc:  # 예상하지 못한 오류도 규칙 단위로 격리한다
                         values, stats = [""] * len(rows), {"failed": len(rows), "errors": [str(exc)[:200]]}
                         rule.status = "FAILED"
                     rule.run = {k: v for k, v in stats.items()}
                     session.put(rule)
-                    if rule.status == "APPROVED":
+                    if rule.status != "FAILED":
                         for out, value in zip(output, values):
                             out[rule.target] = value
                     else:
@@ -576,7 +581,7 @@ def run_samples(session: Session) -> dict:
     """결과 화면의 전후 비교 표: 승인된 규칙마다 바뀐 값 몇 개."""
     samples = {}
     for rule in session.rules():
-        if rule.status == "APPROVED" and rule.sources:
+        if applies(rule):
             samples[rule.id] = rule_preview(session, rule.id, rule)[:5]
     return samples
 

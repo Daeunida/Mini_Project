@@ -11,6 +11,7 @@
   APPROVED           승인됨 (이 상태만 실제 변환에 쓰인다)
   FAILED             실행 실패
 """
+import math
 import re
 from datetime import datetime, timezone
 from typing import Literal
@@ -49,6 +50,9 @@ class Params(BaseModel):
     table_origin: dict[str, str] | None = None        # lookup: 각 항목을 누가 정했는지 (ai/user/taxonomy)
     table_note: dict[str, str] | None = None          # lookup: 각 항목의 AI 확신도·이유 (화면 표시용)
     on_missing: Literal["keep", "null"] | None = None # lookup: 표에 없는 값 처리
+    overrides: dict[str, str | None] | None = None    # 이상치 처리: Source 원래 값 → 결과 값 (None은 빈칸)
+    fill_missing: Literal["mean", "median", "mode", "value"] | None = None  # 빈 값 채우기 방식 (None은 빈칸 유지)
+    fill_value: str | None = None                     # 빈 값에 넣을 실제 값 (통계값은 고를 때 계산해 둔다)
 
 
 class Evidence(BaseModel):
@@ -63,7 +67,7 @@ class Option(BaseModel):
 
 
 class Question(BaseModel):
-    kind: Literal["conflict", "unit", "date_order", "meaning", "ai", "standard_values"]
+    kind: Literal["conflict", "unit", "date_order", "meaning", "ai", "standard_values", "outlier"]
     text: str
     options: list[Option] = Field(default_factory=list)
     answer: str | None = None
@@ -92,6 +96,19 @@ class Rule(BaseModel):
     confidence: Literal["high", "medium", "low"] | None = None   # LLM이 직접 매긴 확신도 (로컬 규칙은 None)
     confidence_reason: str = ""                                 # LLM이 쓴 확신도 이유
     answered_kinds: list[str] = Field(default_factory=list)     # 사용자가 이미 답한 질문 종류 (같은 질문을 다시 묻지 않기 위함)
+    data_notes: list[str] = Field(default_factory=list)         # 서버가 데이터로 판단한 내용 (예: 단위 자동 판단 근거)
+    ai_note: str | None = None                                  # AI의 참고 질문 (진행을 막지 않음)
+    outliers: list[dict] = Field(default_factory=list)          # 이상치: [{value, result, label, kind, count}]
+    outlier_total: int = 0                                      # 이상치 검사에 쓴 숫자 값 수 (비율의 분모)
+    missing: dict | None = None                                 # 빈 값 수와 통계값 (mean·median·mode)
+    unlinked: dict | None = None                                # Taxonomy 미연결: {values: 값 종류 수, rows: 행 수, total: 값 있는 행 수}
+    missing_strategy: str | None = None                         # AI가 추천한 빈 값 처리 (keep·mean·median·mode)
+    missing_reason: str = ""                                    # 그 이유
+
+
+def applies(rule: "Rule") -> bool:
+    """실행할 규칙인가: Source가 있고 변환이 있으며, 후보 충돌·실행 실패 상태가 아니면 적용한다. (승인 단계 없음)"""
+    return bool(rule.sources) and rule.transform != "none" and rule.status not in ("UNMAPPED", "CONFLICT", "FAILED")
 
 
 def now() -> str:
@@ -176,6 +193,22 @@ def target_unit_of(definition: dict) -> str | None:
     return match.group(1) if match else None
 
 
+def typical_value(definition: dict) -> float | None:
+    """Target 값의 대표 크기: 숫자 예시의 중앙값. 예시가 없으면 None."""
+    examples = [float(x) for x in definition.get("examples") or [] if isinstance(x, (int, float)) and x > 0]
+    # 예시들의 기하평균 (예시가 적어도 한쪽 값에 끌려가지 않게)
+    return 10 ** (sum(math.log10(x) for x in examples) / len(examples)) if examples else None
+
+
+def set_factor(rule: Rule, factor: float, target_type: str) -> None:
+    if factor == 1:
+        rule.transform, rule.params.factor = "cast", None
+        rule.params.cast_to = target_type
+    else:
+        rule.transform, rule.params.factor = "scale", factor
+        rule.params.cast_to = rule.params.cast_to or ("integer" if target_type == "integer" else "number")
+
+
 def human(number: float) -> str:
     for size, word in ((1e12, "조"), (1e8, "억"), (1e4, "만")):
         if abs(number) >= size:
@@ -210,7 +243,8 @@ def assess(rule: Rule, definition: dict, profile: dict, kb: KnowledgeBase | None
     column = profile["columns"].get(source, {})
     rule.status, rule.question = "READY", None
 
-    # 2) 숫자 목표: 단위·배율 확인
+    # 2) 숫자 목표: 단위·배율은 실제 값 크기와 Target 예시를 비교해 자동으로 정한다. (일부 이상한 값은 이상치 검토에서 묻는다)
+    rule.data_notes = []
     if definition.get("type") in ("integer", "number") and rule.transform in ("cast", "scale", "passthrough") \
             and "unit" not in answered:
         target_unit = rule.target_unit or target_unit_of(definition)
@@ -220,15 +254,26 @@ def assess(rule: Rule, definition: dict, profile: dict, kb: KnowledgeBase | None
         doc_factor = unit_scale(doc_unit)
         median, maximum = column.get("median"), column.get("max")
         limit = definition.get("maximum")
+        typical = typical_value(definition)
         exclude = Option(label="이 컬럼은 매핑하지 않음", patch={"sources": [], "transform": "none"})
         keep = Option(label=f"값이 이미 {target_unit or 'Target 단위'}입니다 (×1)",
-                      patch={"transform": "scale", "params": {"factor": 1}})
+                      patch={"transform": "cast", "params": {"factor": None, "cast_to": definition["type"]}})
         value_range = (f"실제 값은 {human(column['min'])} ~ {human(maximum)} (중앙값 {human(median)})"
                        if median is not None else "숫자 값을 확인하지 못했습니다")
-        if doc_factor and median is not None:
-            scaled_max = maximum * doc_factor
-            if limit is not None and scaled_max > limit:
-                # 정의서의 배율을 적용하면 목표 최댓값을 넘는다 → 정의서와 실제 데이터가 충돌
+        rule.source_unit = doc_unit
+        if median and median > 0 and typical:
+            factors = sorted({1.0, 1e3, 1e6, 1e9} | ({doc_factor} if doc_factor else set()))
+            gap = abs(math.log10(median) - math.log10(typical))
+            # 예시는 대략적인 크기만 알려 주므로, 300배 이상 차이 날 때만 배율을 바꾼다 (그 아래는 원래 규모 차이로 본다)
+            factor = 1.0 if gap < 2.5 else min(factors, key=lambda f: abs(math.log10(median * f) - math.log10(typical)))
+            set_factor(rule, factor, definition["type"])
+            note = (f"단위 자동 판단: Source 중앙값 {human(median)}, Target 예시 {human(typical)} → "
+                    + ("값 그대로 (×1)" if factor == 1 else f"×{factor:g}"))
+            if doc_factor and doc_factor != factor:
+                note += f". metadata에는 '{doc_unit}'(×{doc_factor:g})로 적혀 있지만 실제 값 크기와 맞지 않아 따르지 않았습니다"
+            rule.data_notes.append(note)
+        elif doc_factor and median is not None:
+            if limit is not None and maximum * doc_factor > limit:
                 rule.status, rule.question = "NEEDS_CONFIRMATION", Question(
                     kind="unit",
                     text=(f"{'Source file metadata(' + doc.id + ')' if doc else 'AI'}는 Source column '{source}'의 단위를 "
@@ -236,14 +281,11 @@ def assess(rule: Rule, definition: dict, profile: dict, kb: KnowledgeBase | None
                           f"({human(limit)})을 넘습니다. 어떤 기준을 따를까요?"),
                     options=[keep, Option(label=f"'{doc_unit}' 기준 (×{doc_factor:g})",
                                           patch={"transform": "scale", "params": {"factor": doc_factor}}), exclude])
-                rule.source_unit = doc_unit
                 return rule
-            # 정의서와 데이터가 일치 → 정의서 근거로 자동 제안
-            rule.transform, rule.params.factor, rule.source_unit = "scale", doc_factor, doc_unit
-            return rule
-        vague = (doc_unit or "").strip().casefold() in VAGUE_UNITS
-        factor = rule.params.factor if rule.transform == "scale" else None
-        if target_unit and (vague or (factor not in (None, 1) and not doc_factor)):
+            set_factor(rule, doc_factor, definition["type"])
+            rule.data_notes.append(f"단위: metadata의 '{doc_unit}'에 따라 ×{doc_factor:g}")
+        elif target_unit and median is not None and (doc_unit or "").strip().casefold() in VAGUE_UNITS:
+            # Target 예시도 범위도 없어 크기를 비교할 수 없을 때만 묻는다
             rule.status, rule.question = "NEEDS_CONFIRMATION", Question(
                 kind="unit",
                 text=(f"Target column '{rule.target}'은 {target_unit} 단위입니다. Source column '{source}'의 단위·통화는 "
@@ -254,7 +296,6 @@ def assess(rule: Rule, definition: dict, profile: dict, kb: KnowledgeBase | None
                          Option(label="백만 단위 (×1,000,000)", patch={"transform": "scale", "params": {"factor": 1e6}}),
                          Option(label="10억 단위 (×1,000,000,000)", patch={"transform": "scale", "params": {"factor": 1e9}}),
                          exclude])
-            rule.source_unit = doc_unit
             return rule
 
     # 3) 날짜: 01/02/2000처럼 일·월 순서가 모호하면 묻는다.

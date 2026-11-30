@@ -114,7 +114,10 @@ def apply_cell(rule: Rule, row: dict, taxonomy: Taxonomy | None) -> tuple[str, s
     raw = row.get(rule.sources[0], "")
     value = raw.strip()
     if not value:
-        return "", None
+        # 빈 값: 사용자가 고른 값(통계값·직접 입력)이 있으면 채우고, 없으면 빈칸 유지
+        return (p.fill_value, "filled") if p.fill_value is not None else ("", None)
+    if p.overrides and value in p.overrides:
+        return p.overrides[value] or "", "overridden"   # 이상치를 사용자가 처리한 값
     kind = rule.transform
     if kind == "passthrough":
         return value, None
@@ -154,7 +157,7 @@ def apply_cell(rule: Rule, row: dict, taxonomy: Taxonomy | None) -> tuple[str, s
 def run_rule(rule: Rule, rows: list[dict], taxonomy: Taxonomy | None) -> tuple[list[str], dict]:
     """한 규칙을 전체 행에 적용한다. (값 목록, 통계)"""
     values, stats = [], {"converted": 0, "changed": 0, "empty": 0, "failed": 0, "rounded": 0, "unmatched": 0,
-                         "errors": []}
+                         "filled": 0, "overridden": 0, "errors": []}
     for row in rows:
         source_text = " ".join(row.get(s, "") for s in rule.sources).strip()
         try:

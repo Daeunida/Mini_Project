@@ -8,6 +8,7 @@ import math
 import re
 from datetime import date
 
+from .rules import applies
 from .knowledge import Taxonomy
 
 
@@ -75,8 +76,8 @@ def validate_file(schema: dict, file_name: str, headers: list[str], rows: list[d
     properties = schema.get("properties", {})
     required = set(schema.get("required", []))
     by_target = {r.target: r for r in rules}
-    executed = [r for r in rules if r.status == "APPROVED" and r.sources]
-    held = [r for r in rules if r.status not in ("APPROVED", "UNMAPPED")]
+    executed = [r for r in rules if applies(r)]
+    held = [r for r in rules if r.status in ("CONFLICT", "FAILED")]   # Source를 정하지 못했거나 실행에 실패한 규칙
     columns, violations_total, filled_total = {}, 0, 0
     unexpected_nulls, source_filled = 0, 0
 
@@ -91,7 +92,7 @@ def validate_file(schema: dict, file_name: str, headers: list[str], rows: list[d
                 problems.setdefault(problem, []).append(value)
         violations = sum(len(v) for v in problems.values())
         new_nulls = 0
-        if rule and rule.status == "APPROVED" and rule.sources:
+        if rule and applies(rule):
             for row, value in zip(rows, values):
                 if any(row.get(s, "").strip() for s in rule.sources):
                     source_filled += 1
@@ -118,7 +119,7 @@ def validate_file(schema: dict, file_name: str, headers: list[str], rows: list[d
     preserved = len(output)
     id_preserved = None
     id_rule = by_target.get(id_target) if id_target else None
-    if id_rule and id_rule.status == "APPROVED" and id_rule.sources:
+    if id_rule and applies(id_rule):
         id_preserved = sum(1 for row, out in zip(rows, output)
                            if row.get(id_rule.sources[0], "").strip() and out.get(id_target) == row[id_rule.sources[0]].strip())
         ids = [out.get(id_target) for out in output if out.get(id_target)]

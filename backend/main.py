@@ -73,7 +73,8 @@ def guard(action):
 
 @app.get("/")
 def index():
-    return FileResponse(INDEX)
+    # 화면을 고친 뒤 브라우저가 예전 index.html을 다시 쓰지 않도록 캐시하지 않는다
+    return FileResponse(INDEX, headers={"Cache-Control": "no-store"})
 
 
 @app.post("/api/analyze")
@@ -208,7 +209,7 @@ def start_mapping(sid: str):
 def run_session(sid: str):
     def run():
         session = workflow.load(sid)
-        workflow.execute(session, require_approval=True)   # 확인·승인이 남은 규칙이 있으면 실행하지 않는다
+        workflow.execute(session, require_approval=True)   # 적용할 규칙이 하나도 없을 때만 막는다 (승인 단계 없음)
         return session.public()
     return guard(run)
 

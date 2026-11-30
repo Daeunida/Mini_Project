@@ -121,10 +121,28 @@ input[type=text],textarea,select{font:inherit;border:1px solid var(--line);borde
 textarea{font:13px/1.45 ui-monospace,Menlo,monospace;min-height:90px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row.end{justify-content:flex-end}.grow{flex:1}
 .picker.need{border-color:#d92d20!important;background:#fff5f5!important}.picker.need .hint{color:#b42318;font-weight:600}
+.actions-stack{display:flex;flex-direction:column;align-items:stretch;gap:6px}.actions-stack button{white-space:nowrap}
 .row.nowrap{flex-wrap:nowrap;gap:6px}.row.nowrap button{white-space:nowrap}
 /* Taxonomy 연결 현황 블록: 연결은 초록, 미연결(원본 유지)은 빨강 */
 .tchips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}.tchip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--gray-bg);color:var(--ink);white-space:nowrap}
 .tchip.ok{background:#e6f4ea;color:#1e6b34}.tchip.bad{background:#fde8e8;color:#b42318}
+.tchip-btn{border:0;cursor:pointer;font:inherit;font-size:12px}.tchip-btn:hover{text-decoration:underline}
+.pill-btn{border:0;cursor:pointer;font:inherit}.pill-btn:hover{outline:2px solid var(--line)}
+.rule-card{background:white;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:8px;font-size:13px;line-height:1.55}
+.rule-card .rc-head{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.rule-card .rc-head b{margin-right:auto}
+.rule-card .rc-row{display:grid;grid-template-columns:78px minmax(0,1fr);gap:8px}.rule-card .lbl{color:var(--muted);font-size:12px;font-weight:600}
+.rule-card .rc-row small{display:block;color:var(--muted)}.rule-card .question{margin:4px 0 0}
+.missing-card{border-top:1px dashed var(--line);padding-top:8px;display:grid;gap:6px}.rule-card>.missing-card:first-child{border-top:0;padding-top:0}
+.issues{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.issue-btn{all:unset;cursor:pointer;display:inline-block;margin-top:6px;font-size:12.5px;font-weight:700;color:#b42318;background:#fde8e8;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.issues .issue-btn{margin-top:0}.issue-btn.warn{color:#b45309;background:#fff1e0}.issue-btn.soft{color:var(--muted);background:var(--gray-bg)}.issue-btn:hover{text-decoration:underline}.issue-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.msg.typing{color:var(--muted);font-style:italic}
+.rc-section{display:grid;gap:8px;padding-top:8px;border-top:1px solid var(--line)}.rc-title{font-size:14px;font-weight:800;color:var(--blue)}
+.qsection{display:grid;gap:8px;margin-top:12px;padding:12px;border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:12px;background:white}
+.qsection.value{border-left-color:#d97706}
+.qsection-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.qsection-head h3{margin:0;font-size:16px;font-weight:800;color:var(--ink)}
+.qsection-head small{color:var(--muted);font-size:12px}.qcount{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#fff4e5;color:#9a5b00;white-space:nowrap}.qcount.done{background:#e6f4ea;color:#1e6b34}
+.qempty{color:var(--muted)}.missing-card .radios{display:grid;gap:4px}
 select.keep{color:var(--muted)}small.unlinked{color:#b42318;font-weight:600}
 .edit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}.edit-grid label,.param-fields label{display:flex;flex-direction:column;gap:4px}
 
@@ -198,6 +216,13 @@ td{overflow-wrap:anywhere}
 .definition{display:block;color:var(--muted);font-weight:400;margin-top:3px;font-size:12px;max-width:260px}
 .formula{font:12.5px ui-monospace,Menlo,monospace;color:#1f2f6e}
 tr.sub td{background:#fbfcfe;border-bottom:1px solid var(--line)}
+/* 열린 패널은 위 규칙 줄에서 펼쳐진 것으로 보이게 한 덩어리로 묶는다 */
+[data-step="rules"] .rule-table{border-collapse:separate;border-spacing:0}
+#rule-body tr.has-sub>td{background:var(--pale);border-bottom:0}
+#rule-body tr.has-sub>td:first-child{border-top-left-radius:14px}#rule-body tr.has-sub>td:last-child{border-top-right-radius:14px}
+#rule-body tr.sub.attached>td{background:var(--pale);border-bottom:0;border-radius:0 0 14px 14px;padding:4px 16px 16px;box-shadow:0 10px 0 white}
+#rule-body tr.sub.attached>td>*{max-width:100%}#rule-body tr.sub.attached .rule-card{background:white}
+#rule-body tr.sub.attached .scroll{background:white;border:1px solid var(--line);border-radius:10px}
 .pill{display:inline-block;white-space:nowrap;border-radius:7px;padding:2px 8px;font-size:12px;font-weight:700;background:#eef0f3;color:#3d4a5a}
 .pill.NEEDS_CONFIRMATION,.pill.CONFLICT,.pill.warn{background:var(--warn-bg);color:var(--warn)}
 .pill.UNMAPPED{background:var(--gray-bg);color:#576371}.pill.APPROVED,.pill.ok{background:var(--ok-bg);color:var(--ok)}
@@ -208,7 +233,7 @@ tr.sub td{background:#fbfcfe;border-bottom:1px solid var(--line)}
 /* 확인 질문: 종류 태그 + 짧은 제목, 진행 막대, 선택지별 효과 미리보기 */
 .qkind{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:1px;background:#e8ebf3;color:#3d4a5a}
 .qkind.unit{background:#e6f0ff;color:#1d4f9f}.qkind.conflict{background:#fff1d6;color:#8a5610}.qkind.date_order{background:#e9f7ef;color:#137a4b}
-.qkind.meaning{background:#f3ecff;color:#5b3fb5}.qkind.standard_values{background:#e3f6f3;color:#0b6b5c}.qkind.ai{background:#eef0f3;color:#3d4a5a}
+.qkind.meaning{background:#f3ecff;color:#5b3fb5}.qkind.outlier{background:#fde8e8;color:#b42318}.qkind.standard_values{background:#e3f6f3;color:#0b6b5c}.qkind.ai{background:#eef0f3;color:#3d4a5a}
 .qhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
 .qprogress{height:6px;border-radius:999px;background:#e3e6ef;overflow:hidden;margin:6px 0 10px}
 .qprogress i{display:block;height:100%;background:var(--blue);border-radius:999px}
@@ -473,11 +498,12 @@ Acer,Taiwan,…</pre></div>
     </section>
 
     <section data-step="rules" class="card">
-      <div class="sec-head"><span class="sec-step">STEP 03</span><h2>Mapping &amp; Rule Review</h2><p>확인 질문에 답하고, 미리보기로 전후 값을 확인한 뒤 규칙을 승인하세요. 승인된 규칙만 실행됩니다.</p></div>
+      <div class="sec-head"><span class="sec-step">STEP 03</span><h2>Mapping &amp; Rule Review</h2><p>AI가 만든 매핑 규칙을 확인하세요. 빨간·주황 표시를 누르면 그 자리에서 처리할 수 있고, 매핑된 규칙은 모두 4번에서 적용됩니다.</p></div>
       <div class="tabs" id="rule-tabs"></div>
       <div id="rule-head"></div>
-      <div class="scroll" id="rule-table"><table class="rule-table"><thead><tr><th>Source Column</th><th>Target Column</th><th>Transform</th><th>Status</th><th>Action</th></tr></thead>
+      <div class="scroll" id="rule-table"><table class="rule-table"><thead><tr><th>Source Column</th><th>Target Column</th><th>Transform</th><th>Action</th></tr></thead>
         <tbody id="rule-body"></tbody></table></div>
+      <div id="rule-foot" class="row end" style="margin-top:18px"></div>
     </section>
 
     <section data-step="run" class="card">
@@ -497,10 +523,10 @@ Acer,Taiwan,…</pre></div>
     <div class="card">
       <h3>AI Assistant</h3><small id="ai-state"></small>
       <div id="pending-wrap"></div>
-      <div class="log" id="log" role="log" aria-label="선택한 규칙의 대화"></div>
+      <div class="log" id="log" role="log" aria-label="AI Assistant 대화"></div>
       <div id="focus"></div>
       <form id="chat" class="row" style="margin-top:8px">
-        <input type="text" id="chat-input" class="grow" placeholder="예: sales는 부가세 10% 포함이야" autocomplete="off">
+        <input type="text" id="chat-input" class="grow" placeholder="올린 데이터·컬럼·규칙에 대해 물어보세요" autocomplete="off">
         <button>보내기</button>
       </form>
     </div>
@@ -609,25 +635,28 @@ const base = () => `/api/sessions/${session.id}`
 function available(name) {
   if (name === 'upload') return true
   if (!session) return false
-  if (name === 'run') return !!session.mapping && (session.run_readiness.ready ||
-    (!!session.run && session.run_readiness.pending === (session.counts.FAILED || 0)))
+  if (name === 'run') return !!session.mapping && (session.run_readiness.ready || !!session.run)
   if (name === 'result') return !!session.run
   return true
 }
-function focusMappingElement(element) {
-  element?.focus({preventScroll: true})
-  element?.scrollIntoView({behavior: 'smooth', block: 'start', inline: 'nearest'})
+// 포커스는 옮기되 화면은 움직이지 않는다. force(특정 규칙으로 이동)일 때나 대상이 화면 밖일 때만 스크롤
+function focusMappingElement(element, force = false) {
+  if (!element) return
+  element.focus({preventScroll: true})
+  const r = element.getBoundingClientRect()
+  const visible = r.bottom > 80 && r.top < innerHeight
+  if (force || !visible) element.scrollIntoView({behavior: 'smooth', block: force ? 'start' : 'nearest', inline: 'nearest'})
 }
 
-function focusRuleRow(ruleId) {
-  focusMappingElement(document.getElementById('rule-' + ruleId))
+function focusRuleRow(ruleId, force = false) {
+  focusMappingElement(document.getElementById('rule-' + ruleId), force)
 }
 
 // 특정 규칙으로 이동한다. (확인 질문 목록, 검증 결과의 '규칙으로 돌아가기'에서 사용)
 function showRule(fileName, ruleId) {
   highlightedRule = ruleId
   fileTab = Math.max(0, session.files.findIndex(f => f.name === fileName)); step = 'rules'; render()
-  focusRuleRow(ruleId)
+  focusRuleRow(ruleId, true)
 }
 function go(name) { if (name === 'home' || available(name)) { step = name; render() } }
 $('#home-link').onclick = () => go('home')
@@ -1047,7 +1076,7 @@ function mappingStartCard() {
           : h('p', {}, 'OpenAI API 키가 설정되지 않아 매핑을 시작할 수 없습니다. 서버의 .env에 OPENAI_API_KEY를 넣은 뒤 새로고침하세요.')),
       usesAI ? h('div', {class: 'not-sent'}, h('b', {}, '보내지 않는 것'), h('ul', {}, h('li', {}, '파일 전체'), h('li', {}, '행 단위 데이터'))) : null),
     h('div', {class: 'row end'}, h('button', {disabled: !usesAI, onclick: e => act(e.target, () => api(base() + '/mapping', {}), null,
-      'AI가 매핑 규칙을 만들고 있어요. 파일 수에 따라 1~2분 걸릴 수 있습니다.')
+      'AI가 매핑 규칙을 만들고 있어요. 파일 수와 값 개수에 따라 1분 안팎 걸립니다.')
       .then(() => { const warnings = session.mapping?.warnings || []; if (warnings.length) status('⚠ ' + warnings.join(' '), true) })}, '매핑 시작')))
 }
 let draftMapping = null
@@ -1127,7 +1156,7 @@ function renderRules() {
   $('#rule-tabs').hidden = !mapped
   $('#rule-table').hidden = !mapped
   closeWhy()
-  if (!mapped) { $('#rule-head').replaceChildren(mappingStartCard()); $('#rule-body').replaceChildren(); return }
+  if (!mapped) { $('#rule-head').replaceChildren(mappingStartCard()); $('#rule-body').replaceChildren(); $('#rule-foot').replaceChildren(); return }
   tabs($('#rule-tabs'), fileTab, i => { fileTab = i; render() })
   const file = session.files[fileTab]
   const preservedColumns = new Set(file.preserved_columns || [])
@@ -1135,8 +1164,6 @@ function renderRules() {
   const sourceColumns = rule => rule.sources.length ? rule.sources : rule.question ? rule.candidates : []
   const visibleRules = file.rules.filter(rule => sourceColumns(rule).length)
   const counts = {}; visibleRules.forEach(r => counts[r.status] = (counts[r.status] || 0) + 1)
-  const ready = session.files.flatMap(f => f.rules).filter(r => r.status === 'READY' && r.sources.length && r.strength !== 'weak').length
-  const weak = file.rules.filter(r => r.status === 'READY' && r.sources.length && r.strength === 'weak').length
   const unassignedTargets = file.rules.filter(rule => !sourceColumns(rule).length)
   const rulesByColumn = new Map()
   const representedColumns = new Set(visibleRules.flatMap(sourceColumns))
@@ -1146,18 +1173,10 @@ function renderRules() {
     rulesByColumn.get(firstColumn).push(rule)
   }
   const unusedCount = file.columns.filter(column => !representedColumns.has(column) && !preservedColumns.has(column)).length
-  $('#rule-head').replaceChildren(...[
-    h('div', {class: 'row', style: 'margin:4px 0 10px'},
-      h('small', {class: 'grow'}, `방법: ${file.method}`),
-      ...Object.entries(counts).map(([s, n]) => h('span', {class: 'pill ' + s}, `${LABELS[s]} ${n}`)),
-      unusedCount ? h('span', {class: 'pill UNMAPPED'}, `미연결 Source ${unusedCount}`) : null,
-      ready ? h('button', {class: 'small', onclick: e => approveFromRules(e.target, '/approve-ready',
-        `${ready}개 규칙을 승인했습니다`)}, `AI 확신도 높음·보통 ${ready}개 모두 승인`) : null,
-      readiness.ready ? h('button', {id: 'next-run', class: 'small', onclick: () => go('run')}, '4번 변환·검증으로 이동') : null),
-    readiness.pending ? h('small', {}, `전체 파일에서 승인 또는 확인이 필요한 규칙 ${readiness.pending}개를 처리하면 4번으로 이동할 수 있습니다.`) : null,
-    weak ? h('div', {class: 'banner warn'}, `AI 확신도가 낮은 규칙 ${weak}개는 '모두 승인'에서 빠집니다. 미리보기로 값을 확인하고 하나씩 승인하세요.`) : null,
-    h('small', {}, `읽은 Source column ${file.columns.length}개`),
-    ...session.notes.map(n => h('div', {class: 'banner info'}, n))].filter(Boolean))
+  // 승인 단계 없음: 상태 집계·일괄 승인 버튼 없이 안내 배너만 둔다. 4번 이동 버튼은 표 맨 아래에 있다
+  $('#rule-head').replaceChildren(...session.notes.map(n => h('div', {class: 'banner info'}, n)))
+  $('#rule-foot').replaceChildren(h('button', {type: 'button', id: 'next-run', disabled: !readiness.ready,
+    title: readiness.ready ? '' : '적용할 규칙이 없습니다', onclick: () => go('run')}, '다음 →'))
   const body = $('#rule-body'); body.replaceChildren()
   for (const [columnIndex, column] of file.columns.entries()) {
     const related = rulesByColumn.get(column) || []
@@ -1191,32 +1210,25 @@ function renderRules() {
         canPreserve ? h('option', {value: ':preserve', selected: preserving}, 'Source 그대로 유지') : null,
         !preserving ? unassignedTargets.map(rule => h('option', {value: rule.id, selected: draft?.id === rule.id}, rule.target)) : null) : null)))
       if (draft) {
-        body.append(h('tr', {class: 'sub'}, h('td', {colspan: 5, id: 'sub-' + draft.id, tabindex: '-1'})))
+        body.append(h('tr', {class: 'sub'}, h('td', {colspan: 4, id: 'sub-' + draft.id, tabindex: '-1'})))
         loadSub(draft, column, rowId)
       }
     }
     for (const rule of related) {
       const definition = session.schema.properties[rule.target] || {}
       body.append(h('tr', {id: 'rule-' + rule.id, tabindex: '-1',
-        class: highlightedRule === rule.id ? 'rule-row active-rule' : 'rule-row'},
+        class: 'rule-row' + (highlightedRule === rule.id ? ' active-rule' : '') + (open[rule.id] ? ' has-sub' : '')},
         h('td', {}, rule.sources.length ? [h('b', {class: 'column-name'}, rule.sources.join(' + ')),
             rule.origin === 'ai' && rule.candidates.length && rule.candidates.join() !== rule.sources.join()
               ? h('small', {class: 'muted', style: 'display:block'}, `사용자 변경 · AI 제안: ${rule.candidates.join(', ')}`) : null] :
           [h('small', {}, `Source 후보 ${rule.candidates.length}개`), rule.candidates.map(name => h('small', {class: 'column-name'}, name))]),
-        h('td', {class: 'target-column'}, h('b', {class: 'column-name'}, rule.target), ruleDetails(rule, definition)),
-        h('td', {}, transformDescription(rule),
-          rule.table_size ? h('div', {}, h('div', {class: 'tchips'},
-              h('span', {class: 'tchip', title: 'Taxonomy 파일에서 바로 찾지 못해 AI가 검토한 Source 값'}, `AI 검토 ${rule.table_size.toLocaleString()}개`),
-              h('span', {class: 'tchip ok'}, `연결 ${(rule.table_size - rule.table_unmapped).toLocaleString()}개`),
-              rule.table_unmapped ? h('span', {class: 'tchip bad', title: '맞는 표준값이 없어 Source 값을 그대로 유지합니다'},
-                `미연결 ${rule.table_unmapped.toLocaleString()}개 · 원본 유지`) : null),
-            panelToggle(rule.id, 'table', '표준값 연결 보기', '표준값 연결 닫기')) : null),
-        h('td', {}, h('span', {class: 'pill ' + rule.status}, LABELS[rule.status])),
-        h('td', {}, h('div', {class: 'row nowrap'},
+        h('td', {class: 'target-column'}, h('b', {class: 'column-name'}, rule.target), ruleDetails(rule, definition), columnIssue(rule)),
+        h('td', {}, transformDescription(rule), valueIssues(rule)),
+        h('td', {}, h('div', {class: 'actions-stack'},
           rule.sources.length ? panelToggle(rule.id, 'preview', '미리보기', '미리보기 닫기') : null,
           panelToggle(rule.id, 'edit', '수정', '수정 닫기')))))
       if (open[rule.id]) {
-        body.append(h('tr', {class: 'sub'}, h('td', {colspan: 5, id: 'sub-' + rule.id, tabindex: '-1'}, '불러오는 중…')))
+        body.append(h('tr', {class: 'sub attached'}, h('td', {colspan: 4, id: 'sub-' + rule.id, tabindex: '-1'}, '불러오는 중…')))
         loadSub(rule)
       }
     }
@@ -1225,7 +1237,137 @@ function renderRules() {
 
 // 확인 질문 종류별 태그와 짧은 제목
 const QUESTION_KINDS = {conflict: ['후보', 'Source column 선택'], unit: ['단위', '단위 확인'], date_order: ['날짜', '날짜 순서 확인'],
-  meaning: ['의미', '의미 확인'], standard_values: ['Taxonomy', 'Taxonomy 매칭'], ai: ['AI', 'AI 질문']}
+  meaning: ['의미', '의미 확인'], standard_values: ['Taxonomy', 'Taxonomy 매칭'], ai: ['AI', 'AI 질문'], outlier: ['이상치', '이상치 검토']}
+function share(part, whole) {
+  if (!whole) return '0%'
+  const v = part / whole * 100
+  return (v > 0 && v < 1 ? v.toFixed(1) : Math.round(v)) + '%'
+}
+// Target 칸: Column Mapping 문제가 있으면 빨간 버튼 (누르면 표 안에서 처리)
+function columnIssue(rule) {
+  const q = rule.question && sectionOf(rule.question.kind) === 'Column Mapping'
+  if (!q) return null
+  return h('button', {type: 'button', class: 'issue-btn', 'aria-expanded': String(open[rule.id] === 'column'),
+    onclick: () => toggle(rule.id, 'column')}, (rule.sources.length ? '매핑 확인 필요' : '미매핑') + ' ›')
+}
+
+// Transform 칸: Value Mapping 문제(미연결·이상치·단위·날짜)는 빨간 버튼, 빈 값은 회색 버튼 (누르면 표 안에서 처리)
+function valueIssues(rule) {
+  const q = rule.question && sectionOf(rule.question.kind) === 'Value Mapping' ? rule.question : null
+  const u = rule.unlinked, m = rule.missing
+  const rows = session.files.find(f => f.name === rule.file)?.rows || 0   // 모든 비율의 분모 = 파일 전체 행
+  const btn = (text, bad, title, kind = 'value') => h('button', {type: 'button', class: 'issue-btn' + (bad ? '' : ' soft'), title: title || '',
+    onclick: () => toggle(rule.id, kind)}, text)
+  const fill = {mean: '평균', median: '중앙값', mode: '최빈값', value: '직접 입력'}[rule.params.fill_missing]
+  const items = [
+    q && ['unit', 'date_order'].includes(q.kind) ? btn(q.kind === 'unit' ? '단위 확인 필요 ›' : '날짜 순서 확인 필요 ›', true) : null,
+    q?.kind === 'standard_values' ? btn('Taxonomy 확인 필요 ›', true) : null,
+    u?.rows ? h('button', {type: 'button', class: 'issue-btn warn', onclick: () => toggle(rule.id, 'table'),
+      title: `표준값에 연결되지 못해 원본을 유지하는 값 ${u.values.toLocaleString()}종 · ${u.rows.toLocaleString()}행 (전체 ${rows.toLocaleString()}행 중)`},
+      `미연결 ${u.values.toLocaleString()}개 (전체 중 ${share(u.rows, rows)}) ›`) : null,
+    rule.outlier_count ? btn(`이상치 ${rule.outlier_count.toLocaleString()}개 (전체 중 ${share(rule.outlier_count, rows)}) ›`, q?.kind === 'outlier', '',
+      q?.kind === 'outlier' ? 'outlier' : 'outliers') : null,
+    m ? btn(`빈 값 ${m.count.toLocaleString()}개 (전체 중 ${share(m.count, rows)})${fill ? ' · ' + fill + '으로 채움' : ''} ›`, false, '', 'missing') : null].filter(Boolean)
+  return items.length ? h('div', {class: 'issues'}, items) : null
+}
+
+// AI Assistant 질문 구역: 컬럼 매핑(어느 Source를 쓰나) / 값 매핑(값을 어떻게 바꾸나)
+// 질문 목록은 Column Mapping 블록, 그 아래 Value Mapping 블록 순서로 항상 둘 다 보여 준다
+const SECTIONS = [['Column Mapping', '어느 Source column을 쓸지', ['conflict', 'meaning', 'ai']],
+  ['Value Mapping', '값을 어떻게 바꿀지', ['unit', 'date_order', 'standard_values', 'outlier']]]
+const sectionOf = kind => (SECTIONS.find(([, , kinds]) => kinds.includes(kind)) || SECTIONS[0])[0]
+
+// 표 안 패널 공통: 이 규칙에 답한 질문이 있으면 '답 다시 선택'
+function reopenButton(rule) {
+  const item = (session.reopenable || []).find(i => i.rule === rule.id)
+  return item ? h('div', {class: 'row', style: 'margin-top:4px'}, h('small', {class: 'grow muted'}, `이전 답: ${item.answer}`),
+    h('button', {class: 'small ghost', onclick: e => act(e.currentTarget, () => api(`${base()}/rules/${rule.id}/reopen`, {}), '질문을 다시 열었습니다')}, '답 다시 선택')) : null
+}
+const kv = (title, ...body) => h('div', {class: 'rc-row'}, h('span', {class: 'lbl'}, title), h('div', {}, ...body))
+
+// Column Mapping 패널: Source 의미 vs Target 설명 vs AI 판단 + 질문 또는 승인
+function columnContent(rule) {
+  const definition = session.schema.properties[rule.target] || {}
+  const [label, tone] = CONFIDENCE[rule.confidence] || ['없음', 'UNMAPPED']
+  const file = session.files.find(f => f.name === rule.file)
+  const samples = rule.sources.length ? (file?.profile.columns[rule.sources[0]]?.samples || []).slice(0, 3) : []
+  const q = rule.question && sectionOf(rule.question.kind) === 'Column Mapping'
+  return [h('div', {class: 'rule-card'},
+    h('div', {class: 'rc-head'}, h('b', {}, `${rule.sources.join(' + ') || '—'} → ${rule.target}`), h('span', {class: 'pill ' + tone}, `AI 확신도 ${label}`)),
+    rule.sources.length ? kv('Source 의미', rule.source_meaning || h('small', {class: 'muted'}, 'metadata 설명 없음'),
+      samples.length ? h('small', {}, `값 예: ${samples.map(v => short(v, 24)).join(', ')}`) : null) : null,
+    kv('Target 설명', definition.description || '—'),
+    rule.reason ? kv('AI 판단', rule.reason) : null,
+    rule.ai_note && !q ? kv('AI 참고', rule.ai_note, h('small', {}, '진행을 막지 않는 참고 질문입니다')) : null,
+    q ? questionBox(rule) : null,
+    reopenButton(rule))]
+}
+
+// Value Mapping 패널: 누른 문제 하나만 보여 준다 (value = 단위·날짜·Taxonomy 질문, outlier = 이상치 질문, missing = 빈 값)
+function valueContent(rule, focus = 'value') {
+  const q = rule.question && sectionOf(rule.question.kind) === 'Value Mapping'
+  const notes = (rule.data_notes || []).map(note => kv('단위', note))
+  if (focus === 'missing') return [h('div', {class: 'rule-card'}, missingCard(rule))]
+  if (focus === 'outlier') return [h('div', {class: 'rule-card'}, outlierCard(rule), reopenButton(rule))]
+  return [h('div', {class: 'rule-card'}, ...notes, q ? questionBox(rule) : null, reopenButton(rule))]
+}
+
+// 이상치 처리: 빈 값 패널과 같은 모양 (제목 · 예시 · 선택지 · 적용)
+function outlierCard(rule) {
+  const rows = session.files.find(f => f.name === rule.file)?.rows || 0
+  const q = rule.question?.kind === 'outlier' ? rule.question : null
+  const small = rule.outliers.filter(o => o.kind === 'small'), large = rule.outliers.filter(o => o.kind === 'large')
+  const sum = list => list.reduce((n, o) => n + o.count, 0)
+  const ex = list => list.slice(0, 3).map(o => `${o.label || '?'} ${Number(o.value).toLocaleString()}`).join(', ')
+  const name = 'outlier-' + rule.id
+  const choices = q ? q.options.map((o, i) => [String(i), o.label, optionEffect(rule, o)]) : []
+  choices.push(['each', '값마다 직접 고르기', '이상치마다 유지·빈칸·배율·직접 입력을 고르는 표를 엽니다'])
+  return h('div', {class: 'missing-card'},
+    h('b', {}, `이상치 ${rule.outlier_count.toLocaleString()}개 (전체 중 ${share(rule.outlier_count, rows)})`),
+    ...(rule.data_notes || []).map(note => h('small', {class: 'muted'}, note)),
+    small.length ? h('small', {}, `너무 작은 값 ${sum(small).toLocaleString()}개 · 예: ${ex(small)}`) : null,
+    large.length ? h('small', {}, `너무 큰 값 ${sum(large).toLocaleString()}개 · 예: ${ex(large)}`) : null,
+    h('small', {class: 'muted'}, '대부분 값과 1,000배 이상 차이 나거나 Target 범위를 벗어난 값입니다. 단위 실수인지 데이터 오류인지 보고 고르세요.'),
+    h('div', {class: 'radios'}, choices.map(([k, text, effect], i) => h('label', {class: 'row', style: 'gap:6px;align-items:flex-start'},
+      h('input', {type: 'radio', name, value: k, checked: i === 0, style: 'margin-top:4px'}),
+      h('span', {}, text, effect ? h('small', {class: 'muted', style: 'display:block'}, effect) : null)))),
+    h('div', {class: 'row end'}, h('button', {class: 'small', onclick: e => {
+      const pick = document.querySelector(`input[name="${name}"]:checked`)?.value
+      if (pick === 'each' || !q) { open[rule.id] = null; return toggle(rule.id, 'outliers') }
+      act(e.target, () => api(`${base()}/rules/${rule.id}/answer`, {option: Number(pick)}), '이상치 처리를 반영했습니다')
+    }}, '적용')))
+}
+
+// 빈 값 처리: 유지 / 평균 / 중앙값 / 최빈값 / 직접 입력 + AI 추천
+function missingCard(rule) {
+  const m = rule.missing, current = rule.params.fill_missing || 'keep'
+  const name = 'fill-' + rule.id
+  const choices = [['keep', '빈칸 그대로 유지', null]]
+  if (m.fillable) {
+    if (m.median != null) choices.push(['median', `중앙값 ${Number(m.median).toLocaleString()}`, m.median])
+    if (m.mean != null) choices.push(['mean', `평균 ${Number(m.mean).toLocaleString()}`, m.mean])
+    if (m.mode != null) choices.push(['mode', `최빈값 ${isNaN(Number(m.mode)) ? short(m.mode, 24) : Number(m.mode).toLocaleString()}`, m.mode])
+    choices.push(['value', '직접 입력', null])
+  }
+  const custom = h('input', {type: 'text', placeholder: '채울 값', value: current === 'value' ? rule.params.fill_value || '' : '', hidden: current !== 'value'})
+  const radios = choices.map(([k, text]) => h('label', {class: 'row', style: 'gap:6px'},
+    h('input', {type: 'radio', name, value: k, checked: k === current, onchange: () => { custom.hidden = k !== 'value' }}), h('span', {}, text)))
+  const rec = rule.missing_strategy && {keep: '빈칸 유지', mean: '평균', median: '중앙값', mode: '최빈값'}[rule.missing_strategy]
+  return h('div', {class: 'missing-card'},
+    h('b', {}, `빈 값 ${m.count.toLocaleString()}개 (전체 중 ${share(m.count, session.files.find(f => f.name === rule.file)?.rows || 0)})`),
+    h('div', {class: 'radios'}, radios, custom),
+    rec ? h('small', {class: 'muted'}, `AI 추천: ${rec}${rule.missing_reason ? ' · ' + rule.missing_reason : ''}`) : null,
+    !m.fillable ? h('small', {class: 'muted'}, 'ID·이름·목록 컬럼은 채우지 않습니다.') : null,
+    h('div', {class: 'row end'}, h('button', {class: 'small', onclick: e => {
+      const pick = document.querySelector(`input[name="${name}"]:checked`)?.value || 'keep'
+      const value = pick === 'value' ? custom.value.trim() : (choices.find(c => c[0] === pick)?.[2] ?? null)
+      if (pick === 'value' && !value) return status('채울 값을 입력하세요.', true)
+      const params = pick === 'keep' ? {fill_missing: null, fill_value: null} : {fill_missing: pick, fill_value: String(value)}
+      act(e.target, () => api(`${base()}/rules/${rule.id}/edit`, {patch: {params},
+        note: pick === 'keep' ? '빈 값: 빈칸 유지' : `빈 값: ${choices.find(c => c[0] === pick)[1]}로 채움`}), '빈 값 처리를 저장했습니다')
+    }}, '적용')))
+}
+
 function questionTitle(rule) {
   const [tag, label] = QUESTION_KINDS[rule.question.kind] || ['확인', '확인 필요']
   const extra = rule.question.kind === 'standard_values' && rule.table_unmapped ? ` · 미매칭 ${rule.table_unmapped.toLocaleString()}개` : ''
@@ -1237,6 +1379,11 @@ function optionEffect(rule, option) {
   if (patch == null) return 'AI가 이 답변을 규칙으로 해석합니다'
   const file = session.files.find(f => f.name === rule.file)
   const samplesOf = column => (file?.profile.columns[column]?.samples || []).filter(v => String(v).trim())
+  if (patch.params?.overrides) {
+    const before = rule.params.overrides || {}, after = patch.params.overrides
+    const changed = Object.keys(after).filter(k => after[k] !== before[k])
+    return changed.length ? `값 ${changed.length}종을 바꿉니다 · 예: ${short(changed[0], 18)} → ${after[changed[0]] == null ? '빈칸' : Number(after[changed[0]]).toLocaleString()}` : '값을 바꾸지 않고 검증 보고서에 남깁니다'
+  }
   if (patch.transform === 'none' || (Array.isArray(patch.sources) && !patch.sources.length)) return '이 Target column은 비워 둡니다'
   if (Array.isArray(patch.sources) && patch.sources.length) {
     const samples = samplesOf(patch.sources[0]).slice(0, 2)
@@ -1264,12 +1411,15 @@ function questionBox(rule) {
       open[rule.id] = null
       toggle(rule.id, 'table')
     }}, 'Taxonomy 값 직접 고르기', h('small', {}, 'Source 값마다 Taxonomy 값을 선택하는 표를 엽니다')) : null,
+
       q.options.filter(o => session.ai || o.patch != null).map(o => {
         const effect = optionEffect(rule, o)
         return h('button', {class: 'small ghost opt', onclick: e => act(e.currentTarget,
           () => api(`${base()}/rules/${rule.id}/answer`, {option: q.options.indexOf(o)}), '답변을 규칙에 반영했습니다')},
           o.label, effect ? h('small', {}, effect) : null)
-      })))
+      }),
+      q.kind === 'outlier' ? h('button', {class: 'small ghost opt', onclick: () => { open[rule.id] = null; toggle(rule.id, 'outliers') }},
+        '값마다 직접 고르기', h('small', {}, '이상치마다 유지·빈칸·배율·직접 입력을 고르는 표를 엽니다')) : null))
 }
 
 function toggle(id, kind) {
@@ -1277,18 +1427,12 @@ function toggle(id, kind) {
   highlightedRule = id
   render()
   if (open[id]) focusMappingElement(document.getElementById('sub-' + id))
-  else focusRuleRow(id)
 }
 
 function panelToggle(id, kind, label, closeLabel) {
   const expanded = open[id] === kind
   return h('button', {class: 'small ghost', 'aria-expanded': String(expanded),
     onclick: () => toggle(id, kind)}, expanded ? closeLabel : label)
-}
-
-async function approveFromRules(button, path, message) {
-  const result = await act(button, () => api(base() + path, {}), message)
-  if (result && session.run_readiness.ready) focusMappingElement($('#next-run'))
 }
 
 function previewTable(rows, sources, target = null) {
@@ -1318,13 +1462,7 @@ async function loadSub(rule, draftSource = null, draftRowId = null) {
   try {
     if (kind === 'preview') {
       const data = await api(`${base()}/rules/${rule.id}/preview`)
-      const approved = rule.status === 'APPROVED'
-      const canApprove = rule.status === 'FAILED' || (rule.status === 'READY' && rule.strength === 'weak')
-      const approvalPath = `/rules/${rule.id}/approve?approved=${!approved}`
-      cell()?.replaceChildren(...[heading('변환 전후 미리보기'), previewTable(data.rows, rule.sources, rule.target),
-        approved || canApprove ? h('button', {class: approved ? 'small danger' : 'small', onclick: e => approved
-          ? act(e.target, () => api(base() + approvalPath, {}))
-          : approveFromRules(e.target, approvalPath, '규칙을 승인했습니다')}, approved ? '승인 취소' : '이 규칙 승인') : null].filter(Boolean))
+      cell()?.replaceChildren(heading('변환 전후 미리보기'), previewTable(data.rows, rule.sources, rule.target))
     } else if (kind === 'table') {
       const data = await api(`${base()}/rules/${rule.id}/table`)
       const inputs = []
@@ -1357,6 +1495,48 @@ async function loadSub(rule, draftSource = null, draftRowId = null) {
         h('small', {}, rule.params.on_missing === 'null' ? "'원본 유지'를 고른 값은 결과에서 빈칸이 됩니다."
           : "맞는 표준값이 없는 값은 기본으로 '원본 유지'입니다. 바꾸고 싶은 값만 목록에서 골라 저장하세요."),
         h('div', {class: 'scroll', style: 'max-height:360px'}, list))
+    } else if (kind === 'column') {
+      cell()?.replaceChildren(heading(`Column Mapping · ${rule.target}`), ...columnContent(rule))
+    } else if (kind === 'value' || kind === 'outlier' || kind === 'missing') {
+      const title = {value: 'Value Mapping', outlier: 'Value Mapping · 이상치', missing: 'Value Mapping · 빈 값'}[kind]
+      cell()?.replaceChildren(heading(`${title} · ${rule.target}`), ...valueContent(rule, kind))
+    } else if (kind === 'outliers') {
+      const target = session.schema.properties[rule.target] || {}
+      const unitBase = rule.transform === 'scale' && rule.params.factor ? rule.params.factor : 1
+      const asOut = x => target.type === 'integer' ? Math.round(x).toLocaleString('en-US', {useGrouping: false}) : String(x)
+      const current = rule.params.overrides || {}
+      const items = [...rule.outliers, ...Object.keys(current).filter(k => !rule.outliers.some(o => o.value === k))
+        .map(k => ({value: k, label: '', count: null, kind: 'done'}))]
+      const controls = items.map(o => {
+        const has = Object.prototype.hasOwnProperty.call(current, o.value), now = current[o.value]
+        const factors = [1e3, 1e6, 1e9].map(f => [asOut(Number(o.value) * unitBase * f), `×${f.toLocaleString()} → ${Number(asOut(Number(o.value) * unitBase * f)).toLocaleString()}`])
+        const pickVal = !has ? 'keep' : now == null ? 'blank' : (factors.find(([v]) => v === now)?.[0] || 'custom')
+        const sel = h('select', {}, h('option', {value: 'keep', selected: pickVal === 'keep'}, '그대로 유지'),
+          h('option', {value: 'blank', selected: pickVal === 'blank'}, '빈칸'),
+          factors.map(([v, t]) => h('option', {value: v, selected: pickVal === v}, t)),
+          h('option', {value: 'custom', selected: pickVal === 'custom'}, '직접 입력'))
+        const custom = h('input', {type: 'text', value: pickVal === 'custom' ? now : '', placeholder: '결과 값', hidden: pickVal !== 'custom'})
+        sel.onchange = () => { custom.hidden = sel.value !== 'custom' }
+        return {o, sel, custom}
+      })
+      cell()?.replaceChildren(heading(`이상치 값별 처리 · ${rule.target}`, h('button', {class: 'small', onclick: e => {
+          const overrides = {}
+          for (const {o, sel, custom} of controls) {
+            if (sel.value === 'blank') overrides[o.value] = null
+            else if (sel.value === 'custom') { if (custom.value.trim()) overrides[o.value] = custom.value.trim() }
+            else if (sel.value !== 'keep') overrides[o.value] = sel.value
+          }
+          act(e.target, () => api(`${base()}/rules/${rule.id}/edit`, {patch: {params: {overrides}},
+            note: `이상치 처리 ${Object.keys(overrides).length}종`}), '이상치 처리를 저장했습니다')
+        }}, '변경 저장')),
+        h('p', {}, '대부분 값과 1,000배 이상 차이 나거나 Target 범위를 벗어난 값입니다. 단위가 다르게 적혔는지, 데이터 오류인지 보고 값마다 고르세요.'),
+        h('div', {class: 'scroll', style: 'max-height:360px'}, h('table', {},
+          h('thead', {}, h('tr', {}, h('th', {}, '행'), h('th', {}, 'Source 값'), h('th', {}, '구분'), h('th', {}, '처리'))),
+          h('tbody', {}, controls.map(({o, sel, custom}) => h('tr', {},
+            h('td', {}, o.label || '—', o.count > 1 ? h('small', {class: 'muted'}, ` 외 ${o.count - 1}행`) : null),
+            h('td', {}, Number(o.value).toLocaleString()),
+            h('td', {}, h('small', {class: o.kind === 'done' ? '' : 'unlinked'}, {small: '너무 작음', large: '너무 큼', done: '처리함'}[o.kind])),
+            h('td', {}, h('div', {class: 'row nowrap'}, sel, custom))))))))
     } else if (kind === 'edit') {
       const file = session.files.find(f => f.name === rule.file)
       const current = draftSource || rule.sources[0] || ''
@@ -1370,7 +1550,7 @@ async function loadSub(rule, draftSource = null, draftRowId = null) {
       const drawFields = () => { const f = paramFields(transform.value, rule.params); fields.replaceChildren(...f.nodes); readParams = f.read }
       transform.onchange = drawFields; drawFields()
       const note = h('input', {type: 'text', placeholder: '수정 이유 (근거로 기록됩니다)'})
-      cell()?.replaceChildren(heading(`규칙 직접 수정 · ${rule.target}`), h('small', {}, ' 수정하면 다시 승인해야 합니다.'),
+      cell()?.replaceChildren(heading(`규칙 직접 수정 · ${rule.target}`), 
         h('div', {class: 'edit-grid'},
           h('label', {}, h('small', {}, 'Source column'), source),
           h('label', {}, h('small', {}, '변환 방식'), transform)),
@@ -1380,7 +1560,7 @@ async function loadSub(rule, draftSource = null, draftRowId = null) {
           let params; try { params = readParams() } catch (err) { return status(err.message, true) }
           const sources = transform.value === 'none' || !source.value ? [] : [source.value]
           act(e.target, () => api(`${base()}/rules/${rule.id}/edit`, {patch: {sources, transform: transform.value, params},
-            note: note.value.trim() || '사용자 직접 수정'}), '규칙을 수정했습니다 · 미리보기 후 다시 승인하세요').then(result => {
+            note: note.value.trim() || '사용자 직접 수정'}), '규칙을 수정했습니다').then(result => {
               if (!result) return
               if (draftSource) draftMapping = null
               open[rule.id] = sources.length && transform.value !== 'none' ? 'preview' : null
@@ -1434,7 +1614,8 @@ function renderRun() {
   if (!session) return
   $('#run').disabled = !session.run_readiness.ready
   const approved = session.counts.APPROVED || 0, waiting = (session.counts.NEEDS_CONFIRMATION || 0) + (session.counts.CONFLICT || 0)
-  $('#run-note').textContent = `승인 ${approved}개 · 확인 필요 ${waiting}개 · 검토 대기 ${session.counts.READY || 0}개 (승인되지 않은 Target은 비워 두고 보류로 보고합니다)`
+  $('#run-note').textContent = waiting ? `답하지 않은 확인 질문 ${waiting}개는 지금 규칙(기본값)대로 적용됩니다. Source를 정하지 못한 Target은 비워 둡니다.`
+    : '3번에서 매핑된 규칙을 모두 전체 데이터에 적용합니다. Source를 정하지 못한 Target은 비워 둡니다.'
   const run = session.run, box = $('#run-body')
   if (!run) { box.replaceChildren(h('div', {class: 'banner info'}, '아직 실행하지 않았습니다. 규칙이 바뀌면 다시 실행해야 합니다.')); return }
   const s = run.summary
@@ -1496,65 +1677,28 @@ function renderResult() {
 /* ───────────── AI Assistant ───────────── */
 function renderAssistant() {
   if (!session) {
-    $('#ai-state').textContent = '파일을 분석하면 확인 질문과 대화가 여기에 표시됩니다.'
+    $('#ai-state').textContent = '파일을 분석하면 올린 데이터에 대해 물어볼 수 있습니다.'
     return
   }
-  $('#ai-state').textContent = session.ai ? `API 키 설정됨 · ${session.model}` : 'AI 미연결 · 자유 입력을 사용하려면 서버에 OpenAI API 키를 설정하세요.'
-  const rules = session.files.flatMap(f => f.rules)
-  const questions = rules.filter(r => r.question)
-  const selected = rules.find(r => r.id === focusRule)
-  // 진행 표시: 사용자가 답해서 질문이 사라진 규칙 = 완료
-  const done = rules.filter(r => !r.question && (r.answered_kinds || []).length).length
-  const total = done + questions.length
-  $('#pending-wrap').replaceChildren(total ? h('div', {},
-    h('div', {class: 'qhead'}, h('b', {}, questions.length ? `확인 질문 ${questions.length}건 남음` : '모든 확인 질문을 처리했습니다'),
-      h('small', {}, `완료 ${done} / ${total}`)),
-    h('div', {class: 'qprogress', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(done)},
-      h('i', {style: `width:${total ? done / total * 100 : 0}%`})),
-    questions.length ? h('div', {class: 'pending'}, questions.map(r => h('button', {'aria-pressed': String(r.id === focusRule),
-      onclick: () => openConversation(r), title: r.question.text},
-      h('span', {}, questionTitle(r)), h('small', {}, `${r.file} · ${LABELS[r.status]}`)))) : null,
-    // 완료한 질문: 잘못 고른 답은 '다시 선택'으로 취소하고 질문을 다시 연다
-    (session.reopenable || []).length ? h('details', {class: 'done-list', open: !questions.length},
-      h('summary', {}, `완료한 질문 ${session.reopenable.length}건 · 답을 바꾸려면 '다시 선택'`),
-      session.reopenable.map(item => h('div', {class: 'done-item'},
-        h('span', {class: 'qkind ' + (item.kind || '')}, (QUESTION_KINDS[item.kind] || ['확인'])[0]),
-        h('span', {class: 'what'}, h('b', {}, item.target), h('small', {title: item.answer}, `${item.file} · 답: ${item.answer}`)),
-        h('button', {class: 'small ghost', onclick: async e => {
-          const result = await act(e.currentTarget, () => api(`${base()}/rules/${item.rule}/reopen`, {}), '질문을 다시 열었습니다')
-          const rule = result && session.files.flatMap(f => f.rules).find(r => r.id === item.rule)
-          if (rule) openConversation(rule)
-        }}, '다시 선택')))) : null)
-    : h('small', {}, '남은 확인 질문이 없습니다.'))
+  $('#ai-state').textContent = session.ai ? `API 키 설정됨 · ${session.model}` : 'AI 미연결 · 서버에 OpenAI API 키를 설정하면 대화할 수 있습니다.'
+  $('#pending-wrap').replaceChildren()
   const proposals = Object.fromEntries(session.proposals.map(p => [p.id, p]))
   const log = $('#log')
-  const messages = session.chat.filter(m => (m.rule_id ?? null) === focusRule)
-  log.replaceChildren(...[selected?.question ? questionBox(selected) : null,
-    ...messages.map(m => h('div', {class: 'msg ' + m.role}, m.content,
-      ...(m.proposals || []).map(id => proposals[id] && proposalCard(proposals[id])))),
-    !selected && !messages.length ? h('small', {}, questions.length ? '위 목록에서 질문을 눌러 답하세요.' : '새 확인 질문이 생기면 위에 표시됩니다.') : null].filter(Boolean))
+  const messages = session.chat.filter(m => (m.rule_id ?? null) === null)
+  log.replaceChildren(...messages.map(m => h('div', {class: 'msg ' + m.role}, m.content,
+    ...(m.proposals || []).map(id => proposals[id] && proposalCard(proposals[id])))),
+    ...(sendingChat ? [h('div', {class: 'msg assistant typing'}, '답변을 작성하고 있어요…')] : []))
   log.scrollTop = log.scrollHeight
-  $('#focus').replaceChildren(selected ? h('div', {class: 'focus'}, `${selected.file} · ${selected.target}`,
-    h('button', {'aria-label': '일반 대화로 돌아가기', onclick: () => { focusRule = null; $('#chat-input').value = ''; render() }}, '✕')) : '')
-  $('#chat-input').disabled = $('#chat button').disabled = !selected || !session.ai || sendingChat
-  $('#chat-input').placeholder = !session.ai ? 'AI 연결 후 자유 입력 가능'
-    : !selected ? '대화할 규칙을 선택하세요'
-    : selected.question ? '이 질문에 답변하세요' : '이 규칙에 대해 질문하세요'
-}
-function openConversation(rule) {
-  if (focusRule !== rule.id) $('#chat-input').value = ''
-  focusRule = rule.id
-  highlightedRule = rule.id
-  fileTab = session.files.findIndex(file => file.name === rule.file)
-  render()
-  focusRuleRow(rule.id)
+  $('#focus').replaceChildren()
+  $('#chat-input').disabled = $('#chat button').disabled = !session.ai || sendingChat
+  $('#chat-input').placeholder = session.ai ? '올린 데이터·컬럼·규칙에 대해 물어보세요' : 'AI 연결 후 대화 가능'
 }
 function proposalCard(p) {
   return h('div', {class: 'proposal'}, h('b', {}, `수정안 · ${p.rule_id}`), h('div', {}, p.explanation),
     h('div', {class: 'formula'}, `${p.before}  →  ${p.after}`),
     p.preview_after.length ? previewTable(p.preview_after, Object.keys(p.preview_after[0].before)) : null,
     p.status === 'pending' ? h('div', {class: 'row'}, h('button', {class: 'small', onclick: e => act(e.target,
-      () => api(`${base()}/proposals/${p.id}?accept=true`, {}), '수정안을 적용했습니다 · 다시 승인하세요')}, '적용'),
+      () => api(`${base()}/proposals/${p.id}?accept=true`, {}), '수정안을 적용했습니다')}, '적용'),
       h('button', {class: 'small ghost', onclick: e => act(e.target, () => api(`${base()}/proposals/${p.id}?accept=false`, {}))}, '거절'))
       : h('span', {class: 'pill ' + (p.status === 'accepted' ? 'ok' : 'UNMAPPED')}, {accepted: '적용됨', rejected: '거절됨', stale: '만료됨'}[p.status]))
 }
@@ -1565,7 +1709,7 @@ $('#chat').onsubmit = async event => {
   if (!session.ai || sendingChat) return
   const input = $('#chat-input'), text = input.value.trim()
   if (!text) return
-  const ruleId = focusRule
+  const ruleId = null   // AI Assistant는 특정 규칙에 묶이지 않은 자유 대화
   const sessionId = session.id
   input.value = ''
   sendingChat = true
@@ -1575,7 +1719,7 @@ $('#chat').onsubmit = async event => {
     return session.id === sessionId ? response : {}
   })
   sendingChat = false
-  if (!result && session.id === sessionId && focusRule === ruleId) input.value = text
+  if (!result && session.id === sessionId) input.value = text
   renderAssistant()
 }
 
@@ -1590,7 +1734,8 @@ function render() {
   $('#header-start').hidden = !home
   if (home) { $('#meta').textContent = ''; return }
   renderSteps()
-  $('.layout').classList.toggle('no-ai', step !== 'rules')
+  // AI Assistant는 3번에서 매핑을 시작한 뒤부터 보인다 (처음 매핑 안내 화면에서는 숨김)
+  $('.layout').classList.toggle('no-ai', step !== 'rules' || !session?.mapping)
   $('#meta').textContent = ''   // 세션 ID·파일 수는 헤더에 표시하지 않는다
   renderProfile(); renderRules(); renderRun(); renderResult(); renderAssistant()
 }

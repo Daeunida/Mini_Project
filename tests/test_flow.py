@@ -27,7 +27,7 @@ def proposal(target, sources, transform="passthrough", **params):
     base = {"cast_to": None, "factor": None, "input_formats": None, "separator": None,
             "remove_suffixes": None, "remove_parenthetical": None, "lookup_pairs": None}
     return {"target": target, "sources": sources, "transform": transform, "params": {**base, **params},
-            "source_unit": None, "target_unit": None, "reason": "정의와 샘플이 일치합니다.", "evidence_ids": [], "confidence": "high", "confidence_reason": "이름·값·metadata가 일치합니다.",
+            "source_unit": None, "target_unit": None, "reason": "정의와 샘플이 일치합니다.", "evidence_ids": [], "confidence": "high", "confidence_reason": "이름·값·metadata가 일치합니다.", "missing_strategy": "keep", "missing_reason": "개체별 사실 값입니다.",
             "needs_confirmation": False, "question": None, "answer_options": []}
 
 
@@ -102,8 +102,7 @@ class CombinedFlowTest(unittest.TestCase):
         s = self.create([{"name": "countries.csv", "text": COUNTRIES}], ai=True)
         rules = {r.target: r for r in s.rules()}
         self.assertEqual(rules["country"].transform, "lookup")
-        self.assertEqual(rules["id"].status, "APPROVED")                    # AI 확신도 높음 + 확인할 것 없음 → 자동 승인
-        self.assertEqual(rules["id"].history[-1]["note"], "자동 승인 · AI 확신도 높음")
+        self.assertEqual(rules["id"].status, "READY")                       # 승인 단계 없음: 매핑된 규칙은 그대로 실행 대상
         # 정의서가 없으므로 자산 단위는 사용자에게 묻는다.
         self.assertEqual(rules["assets"].status, "NEEDS_CONFIRMATION")
         workflow.answer(s, rules["assets"].id, 0, None)  # 이미 US$ (×1)
@@ -161,7 +160,8 @@ class CombinedFlowTest(unittest.TestCase):
         self.assertEqual(reopened.status, before.status)
         self.assertGreater(reopened.version, before.version)      # 이력은 남는다
         self.assertEqual(session.public()["reopenable"], [])
-        self.assertEqual(workflow.answer(session, rid, 0, None).params.factor, 1)   # 이번엔 ×1
+        fixed = workflow.answer(session, rid, 0, None)             # 이번엔 ×1 → '단위 환산 ×1' 대신 정수 변환
+        self.assertEqual((fixed.transform, fixed.params.factor), ("cast", None))
         with self.assertRaises(ValueError):
             workflow.reopen(session, "f0.id")                      # 답한 적 없는 규칙
 

@@ -94,22 +94,30 @@ class SemanticTest(unittest.TestCase):
         with self.assertRaises(KeyError):
             workflow.download_path(session, "combined", None)
 
-    def test_service_run_rejects_pending_approval_across_files(self):
-        from fastapi import HTTPException
+    def test_service_run_applies_mapped_rules_without_approval(self):
         from backend.main import run_session
 
         schema = {"properties": {"id": {"type": "string"}, "name": {"type": "string"}}}
         files = [{"name": filename, "text": "id\n1\n"} for filename in ("one.csv", "two.csv")]
         session = workflow.create(files, schema, [], use_ai=False, folder=self.tmp / "approval")
         workflow.start_mapping(session)
-        workflow.approve(session, "f0.id")
-        self.assertEqual(session.public()["run_readiness"], {"ready": False, "pending": 1})
-        with self.assertRaises(HTTPException) as error:
-            run_session(session.id)
-        self.assertEqual(error.exception.status_code, 422)
-        self.assertIsNone(session.data["run"])
-        workflow.approve(session, "f1.id")
-        self.assertTrue(run_session(session.id)["run_readiness"]["ready"])
+        self.assertTrue(session.public()["run_readiness"]["ready"])          # 승인하지 않아도 4번으로 갈 수 있다
+        result = run_session(session.id)
+        self.assertEqual(result["run"]["summary"]["held"], 0)
+        with (session.folder / "output" / "two_standardized.csv").open(encoding="utf-8") as handle:
+            self.assertIn("1", handle.read())                                 # 승인하지 않은 파일의 규칙도 적용됐다
+
+    def test_edits_made_in_step3_are_applied_in_step4(self):
+        from backend.main import run_session
+
+        schema = {"properties": {"id": {"type": "string"}}}
+        session = workflow.create([{"name": "a.csv", "text": "id,note\n1,a\n,b\n3,c\n"}], schema, [], use_ai=False,
+                                  folder=self.tmp / "edits")
+        workflow.start_mapping(session)
+        workflow.edit(session, "f0.id", {"params": {"fill_missing": "value", "fill_value": "0"}}, "빈 값: 0으로 채움")
+        run_session(session.id)                                            # 수정 후 승인하지 않아도
+        with (session.folder / "output" / "a_standardized.csv").open(encoding="utf-8") as handle:
+            self.assertEqual([line.split(",")[0] for line in handle.read().split()[1:]], ["1", "0", "3"])   # 수정 내용이 반영된다
 
     def test_unresolved_standard_values_hold_approval_until_user_reviews_them(self):
         definition = {"type": "string", "x-pydi-taxonomy": "ratings.csv",

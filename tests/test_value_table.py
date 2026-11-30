@@ -5,6 +5,7 @@ from unittest.mock import patch
 from backend.ai_mapping import AIValueTable, build_value_table, review_standard_values
 from backend.knowledge import Taxonomy
 from backend.rules import Params, Rule
+from backend.semantic import unlinked_stats
 
 GICS = ("Sector Code,Sector Name,Industry Code,Industry Name,Sub-Industry Code,Sub-Industry Name\n"
         "15,Materials,151040,Metals & Mining,15104030,Gold\n"
@@ -32,7 +33,7 @@ class ValueTableTest(unittest.TestCase):
                 + [f"v{i}" for i in range(350)]]                      # 한도 없이 전부 보낸다
         sent = []
 
-        def fake(instructions, payload, model):
+        def fake(instructions, payload, model, **kw):
             sent.extend(payload["values"])
             answers = {"Gold mining": ("Gold", "high"), "Asset management": ("Asset Management & Custody Banks", "medium"),
                        "Technology": ("Biotechnology", "low")}
@@ -58,6 +59,12 @@ class ValueTableTest(unittest.TestCase):
         r2 = rule()                                                    # AI가 검토하지 못한 값(호출 실패 등)은 질문
         review_standard_values(r2, [{"sector": "Unknown thing"}], self.tax)
         self.assertEqual(r2.status, "NEEDS_CONFIRMATION")
+
+    def test_unlinked_share_counts_rows(self):
+        r = rule()
+        r.params.table, r.params.table_origin = {"Mystery": None}, {"Mystery": "ai"}
+        rows = [{"sector": "Gold"}, {"sector": "Mystery"}, {"sector": "Mystery"}, {"sector": ""}]
+        self.assertEqual(unlinked_stats(r, rows, self.tax), {"values": 1, "rows": 2, "total": 3})
 
 
 if __name__ == "__main__":
