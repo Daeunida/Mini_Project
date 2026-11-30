@@ -1,0 +1,39 @@
+%% 05. RAG: Source file metadata 색인 · 검색 · 사용처
+flowchart LR
+    subgraph In["입력"]
+        UPMETA["업로드한 Source file metadata<br/>(JSON · TXT · MD)"]
+        GBMETA["data/games/base/input/data/<br/>dbpedia · metacritic · sales_metadata.json"]
+    end
+
+    subgraph Index["색인 (업로드할 때 · workflow.create)"]
+        CHUNK["chunk_document()<br/>JSON variableMeasured: 컬럼 1개 = 조각 1개<br/>TXT: 문단 · 파일명 ↔ Source CSV 연결"]
+        KB[("세션 KnowledgeBase<br/>BM25 키워드 색인<br/>session.json의 chunks")]
+        EMB{"임베딩<br/>OpenAI 성공?"}
+        VDB[("Games base 벡터 DB<br/>workspace/themes/<br/>games-base-definitions.json")]
+        UPMETA --> CHUNK --> KB
+        GBMETA -- "Target Schema ==<br/>Games base일 때만" --> EMB
+        EMB -- 예 --> VDB
+        EMB -- "아니오 (로컬 해시 벡터)" --> VDB
+        VDB -- "해당 출처 조각 복사" --> KB
+    end
+
+    subgraph Search["검색 (매핑 시작 · ai_mapping.propose)"]
+        VS["벡터 검색<br/>컬럼명+샘플 → 같은 출처 k=2"]
+        BM["retrieve() BM25 검색<br/>컬럼명+샘플 · 컬럼명 일치 가산점<br/>다른 CSV 설명 제외 · 최대 60개"]
+        DOCS["documents"]
+        VDB --> VS --> DOCS
+        KB --> BM --> DOCS
+    end
+
+    subgraph Use["사용처"]
+        U1["① AI 매핑 프롬프트<br/>→ evidence_ids를 규칙 근거로 저장"]
+        U2["② 로컬 매핑 (mapping.suggest)<br/>metadata 설명 ↔ Target column description"]
+        U3["③ 단위 확인 (rules.assess)<br/>metadata 단위 vs 실제 값"]
+        U4["④ 의미 검사 (semantic.doc_check)<br/>다른 Target을 가리키면 질문 · 일치하면 근거 강함"]
+        U5["⑤ AI Assistant search_documents 도구"]
+    end
+
+    DOCS --> U1
+    KB --> U2 & U3 & U4 & U5
+
+    TAXNOTE["참고: Taxonomy는 RAG가 아님<br/>(knowledge.Taxonomy 정확한 사전 조회)"]

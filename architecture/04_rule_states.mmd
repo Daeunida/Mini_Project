@@ -1,0 +1,26 @@
+%% 04. 규칙(Target column 하나) 상태 변화
+stateDiagram-v2
+    [*] --> UNMAPPED: Source column 후보 없음
+    [*] --> CONFLICT: 후보가 여럿 · 숫자 Source 중복
+    [*] --> NEEDS_CONFIRMATION: 단위·날짜·의미·Taxonomy 확인 필요
+    [*] --> READY: 확인할 것 없음
+
+    CONFLICT --> READY: 질문 답변 (Source 선택)
+    CONFLICT --> UNMAPPED: '매핑하지 않음' 선택
+    NEEDS_CONFIRMATION --> READY: 질문 답변 · 수정 · Taxonomy 값 선택
+    NEEDS_CONFIRMATION --> UNMAPPED: '매핑하지 않음' 선택
+    UNMAPPED --> READY: 직접 수정 (Source 지정)
+
+    READY --> APPROVED: 승인 (근거 약함은 개별 승인만)
+    APPROVED --> READY: 승인 취소 · 규칙 수정
+    APPROVED --> FAILED: 실행 중 변환 실패 50% 이상
+    FAILED --> APPROVED: 다시 승인
+
+    READY --> NEEDS_CONFIRMATION: 다시 선택 (답변 취소)
+    READY --> CONFLICT: 다시 선택 (답변 취소)
+
+    note right of APPROVED
+        STEP 04 실행 조건:
+        모든 규칙이 APPROVED 또는 UNMAPPED
+        (확인·승인 남은 규칙 0개)
+    end note

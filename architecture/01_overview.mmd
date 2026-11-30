@@ -1,0 +1,45 @@
+%% 01. 전체 구조: 브라우저 → FastAPI → 모듈 → 저장소·OpenAI
+flowchart LR
+    subgraph Browser["브라우저 · frontend/index.html"]
+        UI["첫 페이지<br/>STEP 01 업로드 · 파일 미리보기<br/>STEP 02 데이터 프로파일<br/>STEP 03 매핑·규칙 + AI Assistant<br/>STEP 04 변환·검증 · STEP 05 결과"]
+    end
+
+    subgraph API["backend/main.py · FastAPI"]
+        EP["/api/sessions · /mapping · /rules/*<br/>/preserve-column · /chat · /proposals<br/>/run · /finalize · /download"]
+    end
+
+    subgraph Core["Workflow Controller · backend/workflow.py"]
+        WF["세션 생성 · 매핑 시작<br/>답변 · 다시 선택 · 수정 · 승인<br/>원본 컬럼 유지 · 실행 · 결과 파일"]
+    end
+
+    subgraph Modules["처리 모듈"]
+        PROF["profiling.py<br/>CSV 읽기 · 컬럼 프로파일"]
+        KNOW["knowledge.py<br/>Taxonomy 조회 · metadata 조각 · BM25"]
+        THEME["themes.py · vectors.py<br/>Games base metadata 벡터 DB"]
+        AIM["ai_mapping.py<br/>규칙 초안 · Taxonomy 매칭표"]
+        MAP["mapping.py<br/>로컬 매핑 (AI 실패 시)"]
+        RULE["rules.py<br/>규칙 구조 · 확인 질문"]
+        SEM["semantic.py<br/>값 검사 · metadata 대조 · 근거 강도"]
+        ENG["engine.py<br/>허용된 변환 실행"]
+        VAL["validation.py<br/>제약·행 보존·결측 검증"]
+        AGT["agent.py<br/>AI Assistant (도구 호출)"]
+        LLM["llm.py · config.py<br/>OpenAI 호출 · .env"]
+    end
+
+    subgraph Storage["로컬 저장소"]
+        WS["workspace/&lt;세션&gt;/<br/>session.json · sources · references · output"]
+        TH["workspace/themes/<br/>games-base-definitions.json"]
+        DATA["data/ (→ ../project/data)<br/>Games base Target Schema · metadata · Taxonomy"]
+    end
+
+    OPENAI[("OpenAI API<br/>Chat · Embeddings")]
+
+    UI -- "HTTP · JSON" --> EP --> WF
+    WF --> PROF & KNOW & AIM & RULE & SEM & ENG & VAL & AGT
+    WF --> THEME
+    AIM --> MAP & RULE & SEM & KNOW & THEME
+    SEM --> ENG & VAL
+    AIM & AGT & THEME --> LLM --> OPENAI
+    WF <--> WS
+    THEME <--> TH
+    THEME --> DATA

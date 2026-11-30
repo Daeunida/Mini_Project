@@ -1,0 +1,56 @@
+%% 02. 사용자 흐름: 화면 단계와 서버 API
+flowchart TD
+    HOME["첫 페이지<br/>파일 올리고 시작하기"] --> UP
+
+    subgraph S1["STEP 01 · Upload Files"]
+        UP["파일 선택<br/>Source Data CSV (최대 7개) · Target Schema JSON<br/>Taxonomy CSV (선택) · Source File Metadata (선택)"]
+        PV["파일 미리보기 (브라우저 안에서만)<br/>역할별 묶음 · 행·컬럼 수 · 필요한 Taxonomy 점검"]
+        UP --> PV
+    end
+
+    PV -- "분석 시작<br/>POST /api/sessions" --> CREATE
+
+    subgraph C["workflow.create() · 외부 전송 없음"]
+        CREATE["CSV 읽기 · 컬럼 프로파일"]
+        CLS{"업로드한 참고 파일 분류"}
+        TAX["Taxonomy<br/>(Target Schema가 가리키는 CSV)"]
+        META["Source file metadata<br/>(JSON·TXT·MD → 조각으로 색인)"]
+        GB{"Target Schema ==<br/>Games base?"}
+        GBY["Games base metadata 벡터 DB<br/>+ Taxonomy 자동 추가<br/>+ 출처 판단 (game_source)"]
+        CREATE --> CLS
+        CLS --> TAX & META
+        CREATE --> GB
+        GB -- 예 --> GBY
+    end
+
+    C --> S2["STEP 02 · Data Profile<br/>요약 타일 · 타입 · 결측률 막대 · 식별자 후보 · 자주 나오는 값"]
+    S2 -- "다음 →" --> S3START
+
+    subgraph S3["STEP 03 · Mapping & Rule Review"]
+        S3START["매핑 시작 카드<br/>(OpenAI로 보내는 항목 안내)"]
+        MAPRUN["POST /mapping<br/>workflow.start_mapping()"]
+        TABLE["Source column 기준 규칙 표<br/>미리보기 · 수정 · 설명·근거"]
+        ASSIST["AI Assistant<br/>확인 질문 목록 · 진행 막대 · 완료한 질문"]
+        ACT{"사용자 처리"}
+        S3START -- "매핑 시작" --> MAPRUN --> TABLE & ASSIST
+        TABLE & ASSIST --> ACT
+        ACT -- "선택지 답변 · POST /answer" --> TABLE
+        ACT -- "다시 선택 · POST /reopen" --> ASSIST
+        ACT -- "수정 · Taxonomy 값 고르기 · POST /edit" --> TABLE
+        ACT -- "원본 컬럼 유지 · POST /preserve-column" --> TABLE
+        ACT -- "승인 · POST /approve, /approve-ready" --> READY
+        ACT -- "대화 · POST /chat → 수정안 적용 /proposals" --> TABLE
+        READY{"확인·승인이<br/>모두 끝났나?<br/>(run_readiness)"}
+        READY -- 아니오 --> ACT
+    end
+
+    READY -- 예 --> RUN
+
+    subgraph S4["STEP 04 · Transform & Validate"]
+        RUN["POST /run<br/>승인된 규칙만 전체 행에 적용 (engine.py)"]
+        CHECK["검증 (validation.py)<br/>제약 위반 · 행 보존 · 신규 결측 · 필수 값 누락 · 정보 손실"]
+        RUN --> CHECK
+        CHECK -- "규칙으로 돌아가기" --> TABLE
+    end
+
+    CHECK --> S5["STEP 05 · Result<br/>최종 승인 (POST /finalize)<br/>다운로드: Source별 CSV · 통합 CSV · 규칙 JSON · 보고서"]
