@@ -1,0 +1,10 @@
+{
+  "forbes.csv": {
+    "assets": {"sources": ["asset_value"], "transform": "scale", "params": {"factor": 1, "cast_to": "integer"}},
+    "revenue": {"sources": ["sales_figure"], "transform": "scale", "params": {"factor": 1, "cast_to": "integer"}}
+  },
+  "dbpedia.csv": {
+    "assets": {"sources": ["total_assets_val"], "transform": "scale", "params": {"factor": 1, "cast_to": "integer"}},
+    "revenue": {"sources": ["annual_income"], "transform": "scale", "params": {"factor": 1, "cast_to": "integer"}}
+  }
+}

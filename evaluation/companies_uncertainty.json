@@ -1,0 +1,15 @@
+{
+  "description": "자체 정의한 '사용자 확인이 실제로 필요한 항목' 정답. 공개 벤치마크 정답이 아니라 원본 정의서와 데이터를 직접 확인해 정한 것이다.",
+  "needs_confirmation": [
+    ["forbes.csv", "assets"],
+    ["forbes.csv", "revenue"],
+    ["dbpedia.csv", "assets"],
+    ["dbpedia.csv", "revenue"]
+  ],
+  "reasons": {
+    "forbes.csv/assets": "forbes_metadata.json은 asset_value 단위를 'billion USD'로 적었지만 실제 값(예: 3124900000000)은 이미 달러 단위다. 정의서와 데이터가 충돌한다.",
+    "forbes.csv/revenue": "sales_figure도 같은 충돌이 있다.",
+    "dbpedia.csv/assets": "total_assets_val의 단위가 'monetary amount'로만 적혀 있어 통화·배율을 알 수 없다. 1, 8 같은 비정상 값도 있다.",
+    "dbpedia.csv/revenue": "annual_income의 단위가 'monetary amount'로만 적혀 있다. income(이익)과 revenue(매출)의 의미 차이도 확인이 필요하다."
+  }
+}

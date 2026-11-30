@@ -1,0 +1,1478 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SchemaBridge</title>
+<style>
+/* ── 기본 색과 글꼴 ── */
+:root{--blue:#2c3e8f;--blue-d:#1f2f6e;--ink:#1b1f2e;--muted:#5b6278;--line:#e3e6ef;--pale:#eef1fa;--bg:#f5f6fa;  /* 남색 테마 (변수 이름은 그대로 둠) */
+
+  --ok:#137a4b;--ok-bg:#e3f6ec;--warn:#8a5610;--warn-bg:#fff1d6;--bad:#a12a2a;--bad-bg:#fde8e8;--gray-bg:#f0f2f5}
+*{box-sizing:border-box}
+[hidden]{display:none!important}  /* display:flex 등이 걸린 요소도 hidden이면 숨긴다 */
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
+header{background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav.top{height:60px;display:flex;align-items:center;gap:12px;padding:0 24px;font-size:18px;letter-spacing:-.5px}
+nav.top .meta{margin-left:auto;font-size:13px;color:var(--muted);letter-spacing:0}
+.logo{position:relative;background:var(--blue);border-radius:9px;width:30px;height:30px;display:inline-block}
+.logo::before,.logo::after{content:"";position:absolute;top:8px;left:6px;width:10px;height:6px;border:2px solid white;border-radius:4px;transform:rotate(-34deg)}
+.logo::after{left:12px;top:13px}
+h1,h2,h3,p{margin:0}h2{font-size:20px;letter-spacing:-.6px}h3{font-size:16px;letter-spacing:-.3px}
+small,.muted{color:var(--muted);font-size:13px}
+
+/* ── 3단 레이아웃: 왼쪽 단계 / 가운데 작업 / 오른쪽 AI ── */
+.layout{display:grid;grid-template-columns:200px minmax(0,1fr) 340px;gap:18px;padding:20px 24px;max-width:1600px;margin:auto}
+/* AI Assistant는 매핑·규칙 단계에서만 보인다. 다른 단계에서는 가운데를 넓게 쓴다. */
+.layout.no-ai{grid-template-columns:200px minmax(0,1fr)}.layout.no-ai .assistant-panel{display:none}
+.layout:not(.no-ai){grid-template-columns:150px minmax(0,1.45fr) minmax(280px,1fr)}
+.layout:not(.no-ai) main{min-width:0}
+.steps{position:sticky;top:80px;align-self:start;display:flex;flex-direction:column;gap:6px}
+.steps button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;color:var(--muted);font-weight:600}
+.steps button .n{width:24px;height:24px;border-radius:50%;background:var(--gray-bg);display:grid;place-items:center;font-size:12px}
+.steps button[aria-current=step]{background:white;color:var(--ink);box-shadow:0 2px 10px #1b25500d}
+.steps button[aria-current=step] .n{background:var(--blue);color:white}  /* 지금 보고 있는 단계만 파란 동그라미 */
+.steps button:disabled{opacity:.4;cursor:default}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px;box-shadow:0 4px 18px #1b255006}
+.card>h2+p,.card>h2+small{margin-top:4px;display:block}
+/* ── 데이터 프로파일: 요약 타일 + 표 안의 작은 시각 요소 ── */
+.viz{--series-1:#257de0;--series-2:#f47230;--series-3:#00b894;--series-4:#f2a600;--track:#cce3fd;
+  --serious:#f18a59;--serious-track:#fde3d6;--text-primary:var(--ink);--text-secondary:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:4px 0 14px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:white}
+.kpi .label{font-size:12.5px;color:var(--text-secondary)}
+.kpi .value{font-size:24px;font-weight:700;letter-spacing:-.6px;color:var(--text-primary);line-height:1.3}
+.kpi .note{font-size:12px;color:var(--text-secondary)}
+.kpi .note.alert{color:#9a4a1f}
+.kpi .desc{font-size:11.5px;color:var(--text-secondary);line-height:1.5;margin-top:2px}
+.kpi .idlist{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.kpi .idchip{font:600 12.5px ui-monospace,Menlo,monospace;color:#1f2f6e;background:var(--pale);border:1px solid #cfd6ee;border-radius:7px;padding:2px 8px}
+.ptable tbody tr.col{cursor:pointer}.ptable tbody tr.col:hover td{background:#f8f9fd}
+.ptable td{vertical-align:middle}
+.typ{display:inline-flex;align-items:center;gap:6px;font:500 12.5px ui-monospace,Menlo,monospace;color:var(--text-primary);white-space:nowrap}
+.typ i{width:8px;height:8px;border-radius:50%;background:var(--c,#c4ccd6)}
+.role.key{display:inline-flex;align-items:center;gap:4px;color:#1f2f6e;background:var(--pale);border-color:#cfd6ee}
+.key-icon{display:inline-flex;flex:none}
+.start-card{border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(180deg,#f8f9fd,#fff);margin-top:4px}
+.start-card h3{font-size:19px;letter-spacing:-.5px}
+.start-card .lead-s{color:var(--muted);margin:6px 0 16px;font-size:14px;line-height:1.7}
+.send-box{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;background:white;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:16px;font-size:13.5px}
+.send-box ul{margin:6px 0 0;padding-left:18px;color:var(--ink);line-height:1.8}
+.send-box p{margin:6px 0 0;color:var(--muted)}
+.send-box .not-sent{border-left:1px solid var(--line);padding-left:14px}
+.send-box .not-sent b{color:var(--ok)}
+@media(max-width:760px){.send-box{grid-template-columns:1fr}.send-box .not-sent{border-left:0;padding-left:0}}
+.kpi .idchip{display:inline-flex;align-items:center;gap:4px}
+.role{display:inline-block;margin-left:6px;font-size:11px;font-weight:600;color:var(--text-secondary);border:1px solid var(--line);border-radius:6px;padding:1px 6px;vertical-align:1px}
+.meter{display:flex;align-items:center;gap:8px;min-width:150px}
+.meter .track{width:84px;height:6px;border-radius:999px;background:var(--track);overflow:hidden;flex:none}
+.meter .fill{height:100%;border-radius:999px;background:var(--series-1)}
+.meter.high .track{background:var(--serious-track)}.meter.high .fill{background:var(--serious)}
+.meter span{font-size:13px;color:var(--text-primary);font-variant-numeric:tabular-nums;white-space:nowrap}
+.meter .flag{font-size:11.5px;color:#9a4a1f;font-weight:600}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.num small{display:block;color:var(--text-secondary);font-size:11.5px}
+.chev{color:var(--text-secondary);font-size:12px;transition:transform .15s;display:inline-block}
+tr.col.open .chev{transform:rotate(90deg)}
+/* 샘플 값: 값마다 작은 블록, 긴 값은 가운데를 줄임 */
+.samples{display:flex;flex-wrap:wrap;gap:4px;max-width:420px}
+.sample{display:inline-block;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--gray-bg);
+  border:1px solid transparent;border-radius:6px;padding:2px 7px;font-size:12.5px;color:var(--ink)}
+.sample.mono{font:12px ui-monospace,Menlo,monospace;padding-top:3px;padding-bottom:3px}
+.sample.broken{border-color:#f0b38f;background:#fff6f0}
+/* 원본 파일의 깨진 글자(�) 대신 보여 주는 한국어 경고 */
+.broken-tag{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:600;color:#9a4a1f;background:#fff1e6;
+  border:1px solid #f6c9a8;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.alert-icon{display:inline-flex;color:#c2591f;flex:none}
+.broken-cell{display:inline-flex;align-items:center;gap:5px}
+.pdetail td{background:#fbfcfe}
+.pdetail .grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;padding:6px 4px}
+.pdetail h4{margin:0 0 8px;font-size:12.5px;color:var(--text-secondary);font-weight:600}
+.bars{display:grid;grid-template-columns:minmax(90px,200px) minmax(60px,220px) auto auto;column-gap:12px;row-gap:9px;align-items:center;font-size:12.5px}
+.bars .hd{font-size:11.5px;color:var(--text-secondary);font-weight:600}
+.bars .hd.r{text-align:right}
+.bars .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-primary)}
+.bars .lane{height:10px;display:flex;align-items:center}
+.bars .bar{height:10px;background:var(--series-1);border-radius:0 4px 4px 0;min-width:2px}
+.bars .cnt{text-align:right;font-variant-numeric:tabular-nums;color:var(--text-primary);font-weight:600}
+.bars .pct{text-align:right;font-variant-numeric:tabular-nums;color:var(--text-secondary);min-width:44px}
+.kv{width:100%;border-collapse:collapse;font-size:12.5px;margin:0}
+.kv th,.kv td{padding:7px 10px;border-bottom:1px solid var(--line);background:none;position:static}
+.kv th{width:42%;text-align:left;font-weight:500;color:var(--text-secondary)}
+.kv td{text-align:right;font-variant-numeric:tabular-nums;color:var(--text-primary);font-weight:600}
+.kv td small{font-weight:400;color:var(--text-secondary);margin-left:4px}
+.kv tr:last-child th,.kv tr:last-child td{border-bottom:0}
+@media(max-width:760px){.pdetail .grid{grid-template-columns:1fr}}
+/* 섹션 제목: 작은 STEP 배지 + 큰 제목 + 한 줄 설명 */
+.sec-head{margin-bottom:20px}
+.sec-step{display:inline-flex;align-items:center;gap:6px;font:700 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:var(--blue);background:var(--pale);padding:6px 10px;border-radius:999px;margin-bottom:12px}
+.sec-step::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.sec-head h2{font-size:26px;letter-spacing:-1px;line-height:1.25}
+.sec-head p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+section[data-step]{display:none}section[data-step].show{display:block}
+
+/* ── 버튼·입력 ── */
+button{border:0;background:var(--blue);color:white;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+button:hover{background:var(--blue-d)}button:disabled{opacity:.5;cursor:default}
+button.ghost{background:white;color:var(--blue);border:1px solid #cfd6ee}button.ghost:hover{background:var(--pale)}
+button.small{padding:5px 10px;font-size:13px;border-radius:8px}
+button.danger{background:white;color:var(--bad);border:1px solid #efc6c6}
+input[type=text],textarea,select{font:inherit;border:1px solid var(--line);border-radius:9px;padding:7px 10px;width:100%;background:white;color:var(--ink)}
+textarea{font:13px/1.45 ui-monospace,Menlo,monospace;min-height:90px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row.end{justify-content:flex-end}.grow{flex:1}
+
+/* ── 업로드 ── */
+.files{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+@media(max-width:1180px){.files{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.picker{position:relative;display:flex;flex-direction:column;gap:6px;border:1px dashed #a9b5de;background:#f8f9fd;border-radius:14px;padding:18px;cursor:pointer;min-width:0}
+.picker:hover,.picker:focus-within{border-color:var(--blue);background:var(--pale)}
+.picker input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.filetype{font:700 11px/26px monospace;text-align:center;width:52px;background:#e2e7f6;color:#1f2f6e;border-radius:8px}
+.filename{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+/* 선택한 파일 미리보기 */
+#preview{display:flex;flex-direction:column;gap:18px;margin:0 0 16px}
+/* 미리보기를 역할별로 묶는다: 제목(역할·개수·설명) + 카드 왼쪽의 얇은 역할 색 띠 */
+.pv-group{display:flex;flex-direction:column;gap:8px}
+.pv-group-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 2px}
+.pv-group-head b{font-size:14.5px;letter-spacing:-.2px}
+.pv-group-head .count{font-size:12px;font-weight:600;color:var(--muted);background:var(--gray-bg);border-radius:999px;padding:1px 8px}
+.pv-group-head .desc{font-size:12.5px;color:var(--muted)}
+.pv-group .pv{border-left:3px solid var(--role)}
+.pv-group.metadata{--role:#9aa3b2}.pv-group.source{--role:#257de0}.pv-group.schema{--role:#f47230}.pv-group.taxonomy{--role:#00b894}
+.pv-group-head i{width:8px;height:8px;border-radius:2px;background:var(--role);align-self:center}
+#preview:empty{display:none}
+.pv{border:1px solid var(--line);border-radius:14px;background:white}
+.pv>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;font-size:14px;color:var(--ink);letter-spacing:0}
+.pv>summary::-webkit-details-marker{display:none}
+.pv>summary::after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .15s}
+.pv[open]>summary::after{transform:rotate(180deg)}
+.pv .type{font:700 10px/20px monospace;min-width:38px;text-align:center;background:#e2e7f6;color:#1f2f6e;border-radius:7px;padding:0 6px}
+.pv .meta{color:var(--muted);font-size:13px}
+.pv .body{padding:0 14px 14px}
+.pv table{font-size:12.5px}.pv td{white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+.pv .issue{font-size:12.5px;color:var(--warn);background:var(--warn-bg);border-radius:8px;padding:6px 10px;margin:0 0 8px}
+.pv .stats{display:flex;gap:6px;flex-wrap:wrap}
+.pv .stat{display:inline-flex;align-items:baseline;gap:3px;background:var(--gray-bg);border-radius:7px;padding:3px 8px;font-size:11.5px;color:var(--muted);white-space:nowrap}
+.pv .stat b{color:var(--ink);font-size:12.5px;font-weight:700;letter-spacing:-.1px}
+.pv .stat.title b{font-size:12.5px}
+.pv .stat.use{background:var(--ok-bg);color:var(--ok)}.pv .stat.use b{color:var(--ok)}
+.pv .caption{font-size:12px;color:var(--muted);margin:0 0 6px}
+/* Target Schema 설명: 누르면 원문과 제약 조건을 펼친다 */
+.pv td.desc-cell{white-space:normal;max-width:460px;min-width:260px}
+.desc-cell details>summary{list-style:none;cursor:pointer;display:flex;gap:6px;align-items:baseline}
+.desc-cell details>summary::-webkit-details-marker{display:none}
+.desc-cell summary .txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.desc-cell summary .more{flex:none;font-size:11.5px;color:var(--blue);font-weight:600}
+.desc-cell details[open] summary .txt{display:none}
+.desc-cell details[open] summary .more::after{content:" 접기"}
+.desc-cell details:not([open]) summary .more::after{content:" 원문"}
+.desc-cell .full{margin:6px 0 2px;line-height:1.6;color:var(--ink)}
+.desc-cell dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:8px 0 2px;font-size:12px}
+.desc-cell dt{color:var(--muted)}.desc-cell dd{margin:0;font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.pv .ok{color:var(--ok)}.pv .no{color:var(--bad)}
+.picker .limit{font-size:12px;font-weight:400;color:var(--muted);margin-left:2px}
+/* 선택한 파일을 파일마다 작은 블록으로 보여준다. 블록 밖을 누르면 파일 선택 창이 열린다. */
+.chips{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:6px;pointer-events:none;margin-top:2px}
+.chips .hint{color:var(--muted);font-size:13px}
+.chip{pointer-events:auto;cursor:default;display:inline-flex;align-items:center;gap:7px;max-width:100%;background:white;border:1px solid #cfd6ee;border-radius:10px;padding:4px 6px 4px 4px;font-size:13px;box-shadow:0 1px 3px #1b25500a}
+.chip .type{font:700 10px/20px monospace;min-width:38px;text-align:center;background:#e2e7f6;color:#1f2f6e;border-radius:7px;padding:0 6px}
+.chip .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px}
+.chip .size{color:var(--muted);font-size:12px;white-space:nowrap}
+.chip .size.over{color:var(--bad);font-weight:600}
+.chip button{all:unset;cursor:pointer;color:var(--muted);font-size:14px;line-height:1;padding:0 3px;border-radius:5px}
+.chip button:hover{color:var(--bad);background:var(--bad-bg)}
+
+/* ── 표 ── */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;background:#f8f9fd;white-space:nowrap;position:sticky;top:0}
+td{overflow-wrap:anywhere}
+.definition{display:block;color:var(--muted);font-weight:400;margin-top:3px;font-size:12px;max-width:260px}
+.formula{font:12.5px ui-monospace,Menlo,monospace;color:#1f2f6e}
+tr.sub td{background:#fbfcfe;border-bottom:1px solid var(--line)}
+.pill{display:inline-block;white-space:nowrap;border-radius:7px;padding:2px 8px;font-size:12px;font-weight:700;background:#eef0f3;color:#3d4a5a}
+.pill.NEEDS_CONFIRMATION,.pill.CONFLICT,.pill.warn{background:var(--warn-bg);color:var(--warn)}
+.pill.UNMAPPED{background:var(--gray-bg);color:#576371}.pill.APPROVED,.pill.ok{background:var(--ok-bg);color:var(--ok)}
+.pill.FAILED,.pill.bad{background:var(--bad-bg);color:var(--bad)}
+.tabs{display:flex;gap:6px;margin:14px 0 8px;flex-wrap:wrap}
+.tabs button{background:var(--gray-bg);color:var(--muted)}.tabs button[aria-selected=true]{background:var(--ink);color:white}
+.question{border-left:3px solid #e0a43a;background:#fffaf0;border-radius:8px;padding:10px 12px;margin:2px 0}
+/* 확인 질문: 종류 태그 + 짧은 제목, 진행 막대, 선택지별 효과 미리보기 */
+.qkind{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:1px;background:#e8ebf3;color:#3d4a5a}
+.qkind.unit{background:#e6f0ff;color:#1d4f9f}.qkind.conflict{background:#fff1d6;color:#8a5610}.qkind.date_order{background:#e9f7ef;color:#137a4b}
+.qkind.meaning{background:#f3ecff;color:#5b3fb5}.qkind.standard_values{background:#e3f6f3;color:#0b6b5c}.qkind.ai{background:#eef0f3;color:#3d4a5a}
+.qhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+.qprogress{height:6px;border-radius:999px;background:#e3e6ef;overflow:hidden;margin:6px 0 10px}
+.qprogress i{display:block;height:100%;background:var(--blue);border-radius:999px}
+.question .qtitle{font-weight:700;margin-bottom:4px}
+.question .qtext{color:var(--muted);font-size:13px;margin-bottom:10px}
+.opts{display:grid;gap:6px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;white-space:normal;width:100%}
+.opt small{font-weight:400;color:var(--muted);font-size:12px}
+.opt small b{color:var(--ink);font-weight:600}
+.done-list{margin-top:10px}
+.done-list>summary{cursor:pointer;font-size:12.5px;color:var(--muted)}
+.done-item{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px solid var(--line);font-size:12.5px}
+.done-item:last-child{border-bottom:0}
+.done-item .what{flex:1;min-width:0}
+.done-item .what small{display:block;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.question p{margin-bottom:8px}
+.evidence{margin:4px 0 0;padding-left:16px;font-size:12px;color:var(--muted)}
+details summary{cursor:pointer;color:var(--blue);font-size:12.5px}
+.before{color:#8b3d3d}.after{color:var(--ok);font-weight:600}
+
+/* ── 결과 카드 ── */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.metric{border:1px solid var(--line);border-radius:12px;padding:12px}
+.metric b{display:block;font-size:22px;letter-spacing:-.5px}
+.banner{border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px}
+.banner.warn{background:var(--warn-bg);color:var(--warn)}.banner.ok{background:var(--ok-bg);color:var(--ok)}
+.banner.info{background:var(--pale);color:#1f2f6e}
+
+/* ── AI Assistant ── */
+.assistant-panel{position:sticky;top:80px;align-self:start;display:flex;flex-direction:column;height:calc(100dvh - 100px);min-height:380px}
+.assistant-panel .card{display:flex;flex-direction:column;min-height:0;flex:1;margin:0;padding:18px}
+.assistant-panel #ai-state{margin-top:5px}
+.assistant-panel #pending-wrap{margin:12px 0}
+.assistant-panel #focus:empty{display:none}
+.assistant-panel #chat{flex-wrap:nowrap}
+.assistant-panel #chat-input{min-width:0}
+
+.log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:12px 0;min-height:0;overflow-wrap:anywhere}
+.msg{flex:none;padding:9px 12px;border-radius:12px;font-size:13.5px;white-space:pre-wrap;max-width:92%}
+.msg.user{align-self:flex-end;background:var(--blue);color:white}
+.msg.assistant{align-self:flex-start;background:var(--gray-bg)}
+.proposal{border:1px solid #cfd6ee;border-radius:12px;padding:10px;font-size:13px;background:#f8f9fd}
+.proposal table{font-size:12px;margin:6px 0}
+.pending{display:flex;flex-direction:column;gap:6px;max-height:min(55vh,560px);overflow-y:auto;padding-right:2px}  /* 확인 질문 목록을 길게 보여 준다 */
+.pending button{font-size:13px;padding:9px 12px;border-radius:12px 12px 12px 3px;background:#eef1fa;border:1px solid #cfd6ee;color:var(--ink);text-align:left;white-space:normal;overflow-wrap:anywhere}
+.pending button:hover{background:var(--pale)}
+.pending button small{display:block}
+.pending button[aria-pressed="true"],#rule-body tr.active-rule>td{background:var(--pale)}
+.pending button[aria-pressed="true"]{border-color:var(--blue)}
+.focus{font-size:12px;background:var(--pale);border-radius:8px;padding:4px 8px;display:flex;gap:6px;align-items:center}
+.focus button{all:unset;cursor:pointer;color:var(--muted)}
+
+/* ── Target Schema 형식 예시 ── */
+.format-link{all:unset;position:relative;z-index:3;cursor:pointer;margin-left:6px;font-size:12px;font-weight:600;color:var(--blue);
+  border:1px solid #cfd6ee;background:white;border-radius:999px;padding:1px 9px;vertical-align:2px}
+.format-link:hover{background:var(--pale)}
+#modal{position:fixed;inset:0;z-index:25;display:grid;place-items:center;background:#18263b40;padding:20px}
+.modal-card{width:min(980px,100%);max-height:calc(100vh - 40px);overflow:auto;background:white;border-radius:20px;padding:22px 24px;
+  box-shadow:0 24px 60px #1b255033;animation:pop .18s ease-out}
+.modal-card h3{font-size:19px;letter-spacing:-.5px}
+.modal-lead{color:var(--muted);font-size:14px;margin:6px 0 14px}
+.modal-lead code,.keys code{font:12.5px ui-monospace,Menlo,monospace;background:var(--gray-bg);border-radius:5px;padding:1px 5px}
+.modal-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+#schema-example{margin:0;background:#0f1b2d;color:#e3ecfa;border-radius:14px;padding:14px 16px;font:12.5px/1.6 ui-monospace,Menlo,monospace;overflow:auto;max-height:440px}
+.keys th{width:auto;white-space:nowrap;vertical-align:top}.keys td{text-align:left;font-weight:400}
+@media(max-width:820px){.modal-grid{grid-template-columns:1fr}}
+/* ── 가운데 팝업: 로딩(스피너)·완료(체크)·오류(느낌표) ── */
+#popup{position:fixed;inset:0;display:grid;place-items:center;z-index:20;pointer-events:none}
+#popup.loading{background:#18263b2e;pointer-events:auto;backdrop-filter:blur(2px)}
+.popup-card{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:12px;min-width:260px;max-width:min(420px,86vw);
+  background:white;border:1px solid var(--line);border-radius:20px;padding:26px 28px 22px;text-align:center;
+  box-shadow:0 18px 50px #1b255026,0 2px 8px #1b255012;animation:pop .18s ease-out}
+.popup-card p{margin:0;font-size:15px;line-height:1.5;color:var(--ink);white-space:pre-line}
+.popup-card small{color:var(--muted)}
+.popup-icon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+.popup-icon.success{background:var(--ok-bg);color:var(--ok)}.popup-icon.error{background:var(--bad-bg);color:var(--bad)}
+.popup-icon.loading{border:4px solid var(--pale);border-top-color:var(--blue);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+
+/* ── 첫 페이지 ── */
+#home{max-width:1180px;margin:auto;padding:64px 24px 72px;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #cfd6ee;background:white;border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--pale)}
+#home h1{font-size:clamp(34px,5.6vw,62px);letter-spacing:-2.4px;line-height:1.12;margin:22px 0 18px}
+#home h1 em{font-style:normal;color:var(--blue)}
+.lead{max-width:720px;margin:0 auto;color:var(--muted);font-size:17px;line-height:1.75}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:30px 0 14px}
+.cta button{padding:14px 26px;font-size:16px;border-radius:14px}
+.promise{font-size:13px;color:var(--muted)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:14px;margin:52px 0 0;padding:26px;
+  background:white;border:1px solid var(--line);border-radius:24px;box-shadow:0 10px 40px #1b25500d;text-align:left}
+.fcard{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fbfcfe;min-width:0}
+.fcard header{all:unset;display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600}
+.fcard .type{font:700 10px/20px monospace;min-width:38px;text-align:center;background:#e2e7f6;color:#1f2f6e;border-radius:7px;padding:0 6px}
+.fcard .type.out{background:var(--ok-bg);color:var(--ok)}
+.fcard pre{margin:0;padding:12px 14px;font:12.5px/1.75 ui-monospace,Menlo,monospace;color:var(--ink);white-space:pre;overflow:hidden;text-overflow:ellipsis}
+.fcard pre b{color:var(--muted);font-weight:500}
+.fcore{border:1.5px solid #a9b5de;background:linear-gradient(180deg,#eef1fa,#fff);border-radius:18px;padding:16px;text-align:center;box-shadow:0 0 0 6px #eef1fa}
+.fcore .t{font:700 12px monospace;letter-spacing:2px;color:var(--blue)}
+.fcore .q{margin-top:10px;font-size:12.5px;text-align:left;background:#fffaf0;border:1px solid #f2dfb8;border-radius:10px;padding:8px 10px;color:var(--warn)}
+.arrow{color:#8f9dcf;font:600 18px monospace}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0 0;text-align:left}
+.feature{background:white;border:1px solid var(--line);border-radius:16px;padding:16px}
+.feature b{display:flex;align-items:center;gap:8px;font-size:14.5px;margin-bottom:6px}
+.feature b svg{color:var(--blue);flex:none}
+.feature span{font-size:13px;color:var(--muted);line-height:1.6}
+.how{margin:56px 0 0}
+.how h2{font-size:24px;letter-spacing:-.8px;margin-bottom:18px}
+.how ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}
+.how li{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}
+.how li .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:white;font-weight:700;font-size:13px;margin-bottom:10px}
+.how li b{display:block;margin-bottom:4px}.how li span{font-size:13.5px;color:var(--muted);line-height:1.6}
+nav.top .logo-link{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);justify-self:center}.features{grid-template-columns:1fr 1fr}.how ol{grid-template-columns:1fr}}
+@media(max-width:560px){.features{grid-template-columns:1fr}}
+
+@media(max-width:1180px){.layout,.layout.no-ai{grid-template-columns:180px minmax(0,1fr)}.assistant-panel{grid-column:1/-1;position:static;max-height:none}}
+@media(min-width:1001px) and (max-width:1180px){.layout:not(.no-ai) .assistant-panel{grid-column:auto;position:sticky}}
+@media(min-width:761px) and (max-width:1000px){.layout:not(.no-ai){grid-template-columns:minmax(0,1.45fr) minmax(280px,1fr)}.layout:not(.no-ai) .steps{position:static;grid-column:1/-1;flex-direction:row;overflow-x:auto}.layout:not(.no-ai) .assistant-panel{grid-column:auto;position:sticky}}
+@media(max-width:760px){.layout,.layout.no-ai{grid-template-columns:1fr;padding:12px}.steps{position:static;flex-direction:row;overflow-x:auto}.files{grid-template-columns:1fr}}
+@media(max-width:760px){.layout:not(.no-ai){grid-template-columns:minmax(0,1fr)}.assistant-panel{height:clamp(430px,75dvh,560px)}}
+/* ── 파일 종류별 아이콘 색: CSV 초록, JSON 빨강 ── */
+.filetype.t-csv,.type.t-csv{background:#e3f6ec;color:#137a4b}
+.filetype.t-json,.type.t-json{background:#fde8e8;color:#b42318}
+/* ── STEP 03 규칙 표 (yejin) ── */
+[data-step="rules"]{min-width:0}
+[data-step="rules"] .rule-table{min-width:650px}
+#rule-body .column-name{display:block;white-space:nowrap;overflow-wrap:normal}
+#rule-body .target-column{min-width:128px}
+#rule-body .rule-details{margin-top:4px}
+#rule-body .rule-details[open]{min-width:24ch}
+#rule-body .rule-details>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap;
+  font-size:12.5px;font-weight:600;color:var(--blue);padding:2px 0}
+#rule-body .rule-details>summary::-webkit-details-marker{display:none}
+#rule-body .rule-details>summary::before{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+#rule-body .rule-details[open]>summary::before{transform:rotate(45deg)}
+#rule-body .rule-details>summary:hover{text-decoration:underline}
+#rule-body .why{margin-top:8px;display:grid;gap:10px;background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:12px 14px;max-width:460px;font-size:13px;line-height:1.6}
+#rule-body .why-list{margin:0;padding-left:18px;display:grid;gap:8px}
+#rule-body .why-list>li::marker{color:var(--blue)}
+#rule-body .why .lbl{font-weight:700;color:var(--ink);margin-right:4px}
+#rule-body .why .lbl::after{content:":"}
+#rule-body .why .strength{margin-top:4px}
+#rule-body .why .strength{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#rule-body .why .strength small{color:var(--muted)}
+#rule-body .why ul{margin:0;padding-left:16px}#rule-body .why li+li{margin-top:6px}
+#rule-body .why li small{display:block;color:var(--muted);font-size:11.5px}
+#rule-body .why details summary{cursor:pointer;font-size:12px;color:var(--muted)}
+#rule-body .rule-details p{margin:8px 0 0}
+#rule-body .rule-details .evidence{font-size:13px;padding-left:16px}
+#rule-body .rule-details li+li{margin-top:7px}
+#rule-body .rule-details li small{display:block;margin-top:2px;font-size:12px}
+#rule-body .rule-row,#rule-body .rule-details summary,#rule-body .sub>td,#next-run{scroll-margin-top:78px}
+#rule-body .rule-row:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+</style>
+</head>
+<body>
+<header><nav class="top" aria-label="서비스">
+  <button class="logo-link" type="button" id="home-link" aria-label="첫 페이지로"><i class="logo" aria-hidden="true"></i><strong>SchemaBridge</strong></button>
+  <span class="meta" id="meta"></span>
+  <button class="small" type="button" id="header-start" hidden>시작하기</button></nav></header>
+
+<!-- 첫 페이지: 서비스 소개와 시작 버튼 -->
+<section id="home" hidden>
+  <span class="eyebrow"><i></i>AI가 규칙을 제안하고, 사람이 승인하는 데이터 표준화</span>
+  <h1>제각각인 데이터를<br><em>하나의 표준으로</em></h1>
+  <p class="lead">회사와 시스템마다 다른 CSV를 Target Schema에 맞춰 바꿉니다. AI가 컬럼 매핑과 변환 규칙을 제안하고,
+    단위나 의미가 불확실하면 실행 전에 먼저 묻습니다. 승인한 규칙만 전체 데이터에 적용하고 결과를 검증합니다.</p>
+  <div class="cta">
+    <button type="button" id="home-start">파일 올리고 시작하기</button>
+    <button type="button" class="ghost" id="home-how">작동 방식 보기</button>
+  </div>
+  <p class="promise">Source 전체 행은 외부로 보내지 않음 · 승인한 규칙만 실행 · 모든 변환에 근거 기록</p>
+
+  <div class="flow" aria-label="변환 예시">
+    <div class="fcard"><header><span class="type t-csv">CSV</span>forbes.csv</header>
+      <pre><b>company,region,asset_value</b>
+ICBC Ltd,China,3124900000000
+Acer Inc,"Taiwan, Province of China[a]",…</pre></div>
+    <span class="arrow" aria-hidden="true">⇢</span>
+    <div class="fcore"><div class="t">RULES</div>
+      <div style="margin-top:6px;font-size:14px">매핑 규칙 8개 · 표준값 사전</div>
+      <div class="q">확인 질문 · asset_value의 단위가 정의되지 않았습니다. 이미 US$인가요?</div></div>
+    <span class="arrow" aria-hidden="true">⇢</span>
+    <div class="fcard"><header><span class="type t-csv">CSV</span>forbes_standardized.csv</header>
+      <pre><b>name,country,assets</b>
+ICBC,China,3124900000000
+Acer,Taiwan,…</pre></div>
+  </div>
+
+  <div class="features">
+    <div class="feature"><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>최소한만 전송</b>
+      <span>AI에는 컬럼 요약과 샘플 값만 보내고, Source 전체 행은 보내지 않습니다.</span></div>
+    <div class="feature"><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg>불확실하면 먼저 질문</b>
+      <span>단위·후보 충돌·값 불일치가 있으면 실행을 멈추고 확인을 받습니다.</span></div>
+    <div class="feature"><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>승인한 규칙만 실행</b>
+      <span>미리보기로 전후 값을 확인하고, 승인한 규칙만 전체 데이터에 적용합니다.</span></div>
+    <div class="feature"><b><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>근거와 이력 기록</b>
+      <span>규칙마다 판단 근거·답변·수정 이력을 남기고 검증 보고서로 내려받습니다.</span></div>
+  </div>
+
+  <div class="how" id="how">
+    <h2>세 단계로 끝납니다</h2>
+    <ol>
+      <li><span class="n">1</span><b>파일 올리기</b><span>Source Data(CSV, 최대 7개), Target Schema(JSON), 필요하면 Taxonomy(CSV)를 올립니다. 올리기 전에 미리보기로 내용을 확인할 수 있습니다.</span></li>
+      <li><span class="n">2</span><b>규칙 확인·승인</b><span>AI가 제안한 매핑과 변환 규칙을 검토합니다. 확인 질문에 답하고, 값 검사 결과를 보고 승인합니다.</span></li>
+      <li><span class="n">3</span><b>실행·검증·다운로드</b><span>승인한 규칙으로 변환한 뒤 제약 위반, 행 보존, 결측을 검사하고 표준화 CSV와 보고서를 받습니다.</span></li>
+    </ol>
+  </div>
+</section>
+
+<div class="layout">
+  <!-- 왼쪽: 작업 단계 -->
+  <nav class="steps" aria-label="작업 단계" id="steps"></nav>
+
+  <!-- 가운데: 단계별 작업 화면 -->
+  <main>
+    <section data-step="upload" class="card">
+      <div class="sec-head"><span class="sec-step">STEP 01</span><h2>Upload Files</h2><p>변환할 Source Data와 기준이 되는 Target Schema를 올려 주세요.</p></div>
+      <form id="upload">
+        <div class="files">
+          <label class="picker"><span class="filetype t-csv">CSV</span><strong>Source Data <small class="limit">(최대 7개, 파일당 10MB)</small></strong>
+            <div class="chips" data-for="sources"><span class="hint">UTF-8 CSV 1~7개</span></div>
+            <input id="sources" type="file" accept=".csv" multiple required></label>
+          <label class="picker"><span class="filetype t-json">JSON</span><strong>Target Schema <button type="button" class="format-link" id="schema-help">형식 예시</button></strong>
+            <div class="chips" data-for="schema"><span class="hint">JSON Schema 1개</span></div>
+            <input id="schema" type="file" accept=".json" required></label>
+          <label class="picker"><span class="filetype t-csv">CSV</span><strong>Taxonomy <small class="limit">(선택)</small></strong>
+            <div class="chips" data-for="refs"></div>
+            <input id="refs" type="file" accept=".csv" multiple></label>
+          <label class="picker"><span class="filetype t-json">META</span><strong>Source File Metadata <small class="limit">(선택)</small></strong>
+            <div class="chips" data-for="meta"><span class="hint">Source 컬럼 설명 JSON·TXT</span></div>
+            <input id="meta" type="file" accept=".json,.txt,.md" multiple></label>
+        </div>
+        <div id="preview" aria-label="선택한 파일 미리보기"></div>
+        <div class="row end"><button>분석 시작</button></div>
+      </form>
+    </section>
+
+    <section data-step="profile" class="card">
+      <div class="sec-head"><span class="sec-step">STEP 02</span><h2>Data Profile</h2><p>Source Data 컬럼의 타입, 결측률, 고유값 수, 범위, 샘플입니다.</p></div>
+      <div class="tabs" id="profile-tabs"></div>
+      <div class="viz">
+        <div class="kpis" id="profile-kpis"></div>
+        <div class="scroll"><table class="ptable"><thead><tr><th></th><th>컬럼</th><th>타입</th><th>결측률</th><th>고유값</th><th>범위</th><th>샘플</th></tr></thead>
+          <tbody id="profile-body"></tbody></table></div>
+      </div>
+      <div class="row end" style="margin-top:18px"><button type="button" id="to-rules">다음 →</button></div>
+    </section>
+
+    <section data-step="rules" class="card">
+      <div class="sec-head"><span class="sec-step">STEP 03</span><h2>Mapping &amp; Rule Review</h2><p>확인 질문에 답하고, 미리보기로 전후 값을 확인한 뒤 규칙을 승인하세요. 승인된 규칙만 실행됩니다.</p></div>
+      <div class="tabs" id="rule-tabs"></div>
+      <div id="rule-head"></div>
+      <div class="scroll" id="rule-table"><table class="rule-table"><thead><tr><th>Source Column</th><th>Target Column</th><th>Transform</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="rule-body"></tbody></table></div>
+    </section>
+
+    <section data-step="run" class="card">
+      <div class="sec-head"><span class="sec-step">STEP 04</span><h2>Transform &amp; Validate</h2><p>승인된 규칙을 전체 데이터에 적용하고 Target Schema 제약, 행 보존, 신규 결측, 정보 손실을 검사합니다.</p></div>
+      <div class="row" style="margin-top:14px"><button id="run">승인된 규칙으로 실행</button><small id="run-note"></small></div>
+      <div id="run-body"></div>
+    </section>
+
+    <section data-step="result" class="card">
+      <div class="sec-head"><span class="sec-step">STEP 05</span><h2>Result</h2><p>결과를 확인하고 최종 승인한 뒤 내려받으세요. Source 파일은 바뀌지 않습니다.</p></div>
+      <div id="result-body"></div>
+    </section>
+  </main>
+
+  <!-- 오른쪽: AI Assistant -->
+  <aside class="assistant-panel" aria-label="AI Assistant">
+    <div class="card">
+      <h3>AI Assistant</h3><small id="ai-state"></small>
+      <div id="pending-wrap"></div>
+      <div class="log" id="log" role="log" aria-label="선택한 규칙의 대화"></div>
+      <div id="focus"></div>
+      <form id="chat" class="row" style="margin-top:8px">
+        <input type="text" id="chat-input" class="grow" placeholder="예: sales는 부가세 10% 포함이야" autocomplete="off">
+        <button>보내기</button>
+      </form>
+    </div>
+  </aside>
+</div>
+<div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <div class="row"><h3 id="modal-title" class="grow">Target Schema 형식 예시</h3><button type="button" class="ghost small" id="modal-close" aria-label="닫기">✕</button></div>
+    <p class="modal-lead">변환 결과가 따라야 할 컬럼을 JSON Schema 형식으로 적은 파일입니다. 아래처럼 <code>properties</code> 안에 Target column을 하나씩 정의합니다.</p>
+    <div class="modal-grid">
+      <pre id="schema-example"></pre>
+      <div>
+        <table class="kv keys"><tbody>
+          <tr><th><code>properties</code></th><td>Target column 목록 <b>(필수)</b></td></tr>
+          <tr><th><code>description</code></th><td>컬럼의 뜻과 단위·형식. <b>AI 매핑이 가장 중요하게 보는 정보</b>라 자세히 적을수록 정확해집니다</td></tr>
+          <tr><th><code>type</code></th><td>string · integer · number · array</td></tr>
+          <tr><th><code>required</code></th><td>결과에서 반드시 값이 있어야 하는 컬럼</td></tr>
+          <tr><th><code>format</code> · <code>pattern</code></th><td>날짜 형식(date), 정규식 등 값 형식 검증</td></tr>
+          <tr><th><code>minimum</code> · <code>maximum</code></th><td>숫자 허용 범위</td></tr>
+          <tr><th><code>x-pydi-taxonomy</code></th><td>표준값 목록(Taxonomy) CSV 파일 이름. <code>x-pydi-taxonomy-column</code>에 쓸 컬럼을 적습니다</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div class="row end"><button type="button" class="ghost" id="schema-download">예시 JSON 내려받기</button><button type="button" id="modal-ok">확인</button></div>
+  </div>
+</div>
+<div id="popup" hidden role="status" aria-live="polite"><div class="popup-card"><div class="popup-icon" id="popup-icon"></div><p id="popup-text"></p></div></div>
+
+<script>
+/* ───────────── 공통 도우미 ───────────── */
+const $ = selector => document.querySelector(selector)
+const STEPS = [['upload','Upload'],['profile','Profiling'],['rules','Mapping & Rules'],['run','Transform & Validate'],['result','Result']]
+const LABELS = {READY:'검토 대기',NEEDS_CONFIRMATION:'확인 필요',CONFLICT:'후보 충돌',UNMAPPED:'미매핑',APPROVED:'승인',FAILED:'실패'}
+const STRENGTH = {strong: '근거 강함', medium: '근거 보통', weak: '근거 약함'}
+const TRANSFORMS = {passthrough:'값 유지',cast:'타입 변환',scale:'단위 환산',date_format:'날짜 통일',lookup:'표준값 치환',
+  clean_text:'텍스트 정리',concatenate:'컬럼 결합',split:'목록 분리',none:'매핑 안 함'}
+let session = null, step = 'home', fileTab = 0, profileTab = 0, focusRule = null
+let highlightedRule = null
+const open = {}      // 규칙별로 펼친 보조 행 (preview / edit / table)
+
+// h('tag', {속성}, 자식...) : 안전하게 요소를 만든다. 문자열은 textContent로 들어가므로 HTML이 실행되지 않는다.
+function h(tag, props = {}, ...kids) {
+  const el = document.createElement(tag)
+  for (const [key, value] of Object.entries(props || {})) {
+    if (value == null || value === false) continue
+    if (key === 'class') el.className = value
+    else if (key.startsWith('on')) el.addEventListener(key.slice(2), value)
+    else if (key in el && typeof value !== 'string') el[key] = value
+    else el.setAttribute(key, value)
+  }
+  for (const kid of kids.flat(Infinity)) if (kid != null && kid !== false) el.append(kid instanceof Node ? kid : String(kid))
+  return el
+}
+const pct = (x, digits = 1) => (x * 100).toFixed(digits) + '%'
+const short = (v, n = 60) => { v = String(v ?? ''); return v.length > n ? v.slice(0, n) + '…' : v }
+
+// 화면 가운데 흰색 팝업. sticky=true면 로딩(스피너, 뒤 화면 잠금), error=true면 오류, 그 외는 완료.
+let statusTimer, popupKind = null
+const ICONS = {
+  success: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>',
+  error: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 7v6M12 17h.01"/></svg>',
+  loading: ''}
+function status(text, error = false, sticky = false) {
+  clearTimeout(statusTimer)
+  const popup = $('#popup')
+  if (!text) { popup.hidden = true; popupKind = null; return }
+  popupKind = sticky ? 'loading' : error ? 'error' : 'success'
+  popup.className = popupKind === 'loading' ? 'loading' : ''
+  $('#popup-icon').className = 'popup-icon ' + popupKind
+  $('#popup-icon').innerHTML = ICONS[popupKind]   // 고정된 아이콘 SVG만 넣는다 (사용자 입력 아님)
+  $('#popup-text').textContent = text.replace(/([.!?…])\s+(?=\S)/g, '$1\n')   // 문장 단위로 줄바꿈
+  popup.hidden = false
+  if (!sticky) statusTimer = setTimeout(() => status(''), error ? 6000 : 1200)
+}
+$('#popup').addEventListener('click', () => { if (popupKind !== 'loading') status('') })
+
+// 서버 호출. 오류면 서버가 보낸 한국어 사유를 보여준다.
+async function api(path, body, method = body === undefined ? 'GET' : 'POST') {
+  const response = await fetch(path, {method, headers: {'Content-Type': 'application/json'},
+    body: body === undefined ? undefined : JSON.stringify(body)})
+  let data = null
+  try { data = await response.json() } catch { /* 빈 응답 */ }
+  if (!response.ok) throw new Error(typeof data?.detail === 'string' ? data.detail : '요청을 처리하지 못했습니다.')
+  return data
+}
+// 버튼을 누르는 동안 잠그고, 끝나면 세션 상태로 화면을 다시 그린다.
+async function act(button, work, message, loading = '처리하고 있어요…') {
+  if (button) button.disabled = true
+  const slow = setTimeout(() => status(loading, false, true), 400)   // 0.4초 넘게 걸리면 로딩 팝업
+  try {
+    const result = await work()
+    if (result?.id && result?.files) session = result
+    else if (result?.session) session = result.session
+    render(); if (message) status(message)
+    return result
+  } catch (error) { status(error.message, true) }
+  finally {
+    clearTimeout(slow)
+    if (popupKind === 'loading') status('')
+    if (button) button.disabled = false
+  }
+}
+const base = () => `/api/sessions/${session.id}`
+
+/* ───────────── 단계 이동 ───────────── */
+function available(name) {
+  if (name === 'upload') return true
+  if (!session) return false
+  if (name === 'run') return !!session.mapping && (session.run_readiness.ready ||
+    (!!session.run && session.run_readiness.pending === (session.counts.FAILED || 0)))
+  if (name === 'result') return !!session.run
+  return true
+}
+function focusMappingElement(element) {
+  element?.focus({preventScroll: true})
+  element?.scrollIntoView({behavior: 'smooth', block: 'start', inline: 'nearest'})
+}
+
+function focusRuleRow(ruleId) {
+  focusMappingElement(document.getElementById('rule-' + ruleId))
+}
+
+// 특정 규칙으로 이동한다. (확인 질문 목록, 검증 결과의 '규칙으로 돌아가기'에서 사용)
+function showRule(fileName, ruleId) {
+  highlightedRule = ruleId
+  fileTab = Math.max(0, session.files.findIndex(f => f.name === fileName)); step = 'rules'; render()
+  focusRuleRow(ruleId)
+}
+function go(name) { if (name === 'home' || available(name)) { step = name; render(); window.scrollTo({top: 0}) } }
+$('#home-link').onclick = () => go('home')
+$('#home-start').onclick = $('#header-start').onclick = () => go('upload')
+$('#to-rules').onclick = () => go('rules')   // STEP 02 → STEP 03
+$('#home-how').onclick = () => $('#how').scrollIntoView({behavior: 'smooth'})
+function renderSteps() {
+  const order = STEPS.map(s => s[0])
+  $('#steps').replaceChildren(...STEPS.map(([name, label], i) => h('button', {
+    'aria-current': step === name ? 'step' : null, disabled: !available(name),
+    class: order.indexOf(step) > i ? 'done' : '', onclick: () => go(name)}, h('span', {class: 'n'}, i + 1), label)))
+  document.querySelectorAll('section[data-step]').forEach(s => s.classList.toggle('show', s.dataset.step === step))
+}
+
+/* ───────────── 1. 업로드 ───────────── */
+const HINTS = {}
+document.querySelectorAll('.chips').forEach(box => HINTS[box.dataset.for] = box.textContent)
+// 파일 크기를 읽기 쉽게: 1MB 미만은 KB, 이상은 MB (소수 첫째 자리)
+function fileSize(bytes) {
+  if (bytes < 1024 * 1024) return Math.max(1, Math.round(bytes / 1024)).toLocaleString() + 'KB'
+  return (bytes / 1024 / 1024).toFixed(1) + 'MB'
+}
+// 선택한 파일을 [CSV] dbpedia.csv 1.2MB ✕ 모양의 블록으로 그린다. ✕를 누르면 그 파일만 뺀다.
+function renderChips(input) {
+  const box = document.querySelector(`.chips[data-for="${input.id}"]`)
+  const files = [...input.files]
+  renderPreviews()
+  if (!files.length) return box.replaceChildren(h('span', {class: 'hint'}, HINTS[input.id]))
+  box.replaceChildren(...files.map((file, index) => h('span', {class: 'chip', title: file.name},
+    h('span', {class: 'type t-' + (file.name.split('.').pop() || 'file').toLowerCase()}, (file.name.split('.').pop() || 'file').toUpperCase()),
+    h('span', {class: 'name'}, file.name),
+    h('span', {class: 'size' + (file.size > 10 * 1024 * 1024 ? ' over' : ''),
+      title: file.size > 10 * 1024 * 1024 ? '10MB를 넘어 올릴 수 없습니다' : file.size.toLocaleString() + ' bytes'}, fileSize(file.size)),
+    h('button', {type: 'button', 'aria-label': file.name + ' 빼기', onclick: event => {
+      event.preventDefault(); event.stopPropagation()
+      const keep = new DataTransfer()
+      files.forEach((f, j) => j !== index && keep.items.add(f))
+      input.files = keep.files
+      renderChips(input)
+    }}, '✕'))))
+}
+$('#upload').onchange = event => { if (event.target.type === 'file') renderChips(event.target) }
+
+/* ── Target Schema 형식 예시 창 ── */
+const SCHEMA_EXAMPLE = {
+  title: 'Companies', type: 'object',
+  required: ['id', 'name', 'country'],
+  properties: {
+    id: {type: 'string', description: 'Identifier of the company. Unique within the dataset.'},
+    name: {type: 'string', description: 'Company name without legal-form suffixes such as Ltd, Inc, Corp.'},
+    country: {type: 'string', description: 'Country where the company is headquartered (CLDR standard name).',
+      'x-pydi-taxonomy': 'CLDR_Country_Taxonomy.csv', 'x-pydi-taxonomy-column': 'Country Name'},
+    founded: {type: 'string', format: 'date', pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}$', description: 'Founding date in YYYY-MM-DD.'},
+    assets: {type: 'integer', minimum: 0, description: 'Total assets in US$ as a non-negative integer.'}
+  }
+}
+$('#schema-example').textContent = JSON.stringify(SCHEMA_EXAMPLE, null, 2)
+function openModal(open) { $('#modal').hidden = !open; if (open) $('#modal-ok').focus() }
+$('#schema-help').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); openModal(true) })   // 파일 선택 창이 열리지 않게
+$('#modal-close').onclick = $('#modal-ok').onclick = () => openModal(false)
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') openModal(false) })
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#modal').hidden) openModal(false) })
+$('#schema-download').onclick = () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(SCHEMA_EXAMPLE, null, 2)], {type: 'application/json'}))
+  const link = h('a', {href: url, download: 'target_schema_example.json'}); document.body.append(link); link.click(); link.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+
+/* ── 선택한 파일 미리보기: 파일은 브라우저 안에서만 읽는다 (서버로 보내지 않음) ── */
+// 따옴표 안의 쉼표·줄바꿈을 지원하는 CSV 파서. 앞 keep개 행만 보관하고 전체 행 수와 필드 수가 다른 행을 센다.
+function parseCSV(text, keep = 5) {
+  text = text.replace(/^\uFEFF/, '')
+  const rows = []; let row = [], field = '', quoted = false, total = 0, ragged = 0, width = null
+  const endRow = () => {
+    row.push(field); field = ''
+    if (row.length === 1 && row[0] === '') { row = []; return }   // 빈 줄은 건너뜀
+    if (width === null) width = row.length
+    else { total++; if (row.length !== width) ragged++ }
+    if (rows.length <= keep) rows.push(row)
+    row = []
+  }
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i]
+    if (quoted) {
+      if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++ } else quoted = false }
+      else field += c
+    } else if (c === '"') quoted = true
+    else if (c === ',') { row.push(field); field = '' }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; endRow() }
+    else field += c
+  }
+  if (field !== '' || row.length) endRow()
+  return {headers: rows[0] || [], rows: rows.slice(1), total, ragged}
+}
+const parsedFiles = new WeakMap()   // 같은 파일을 다시 읽지 않도록 저장
+async function readParsed(file) {
+  if (!parsedFiles.has(file)) {
+    const text = await file.text()
+    let result
+    if (file.name.toLowerCase().endsWith('.json')) {
+      try { result = {json: JSON.parse(text)} } catch { result = {error: 'JSON 형식이 올바르지 않습니다.'} }
+    } else result = parseCSV(text)
+    parsedFiles.set(file, result)
+  }
+  return parsedFiles.get(file)
+}
+// Target Schema 컬럼 설명: 평소엔 한 줄로 줄이고, 누르면 원문 전체와 제약 조건(형식·범위·예시·Taxonomy)을 보여 준다.
+function schemaDescription(def) {
+  const text = def?.description || ''
+  const facts = []
+  const add = (label, value) => { if (value !== undefined && value !== null && value !== '') facts.push([label, value]) }
+  add('형식', def?.format); add('패턴', def?.pattern)
+  if (def?.minimum !== undefined || def?.maximum !== undefined) add('범위', `${def.minimum ?? ''} ~ ${def.maximum ?? ''}`)
+  if (def?.minLength !== undefined || def?.maxLength !== undefined) add('길이', `${def.minLength ?? 0} ~ ${def.maxLength ?? ''}자`)
+  if (Array.isArray(def?.enum)) add('허용 값', def.enum.join(', '))
+  if (def?.items?.type) add('항목 타입', def.items.type)
+  const range = def?.['x-pydi-consistency']
+  if (range?.minimumDate || range?.maximumDate) add('허용 기간', `${range.minimumDate ?? ''} ~ ${range.maximumDate ?? ''}`)
+  if (def?.['x-pydi-taxonomy']) add('Taxonomy', `${def['x-pydi-taxonomy'].split('/').pop()} · ${def['x-pydi-taxonomy-column'] || ''}`
+    + (def['x-pydi-taxonomy-exhaustive'] === false ? ' (목록 밖 값 허용)' : ' (목록 안 값만 허용)'))
+  if (Array.isArray(def?.examples)) add('예시', def.examples.map(x => Array.isArray(x) ? `[${x.join(', ')}]` : x).join(' · '))
+  if (!text && !facts.length) return '—'
+  return h('details', {}, h('summary', {}, h('span', {class: 'txt'}, text || '(설명 없음)'), h('span', {class: 'more'}, '▸')),
+    text ? h('p', {class: 'full'}, text) : null,
+    facts.length ? h('dl', {}, facts.map(([k, v]) => [h('dt', {}, k), h('dd', {}, String(v))])) : null)
+}
+function sampleTable(data) {
+  return h('div', {class: 'scroll'}, h('table', {}, h('thead', {}, h('tr', {}, data.headers.map(x => h('th', {}, x || '(이름 없음)')))),
+    h('tbody', {}, data.rows.map(r => h('tr', {}, data.headers.map((_, i) => isBroken(r[i])
+      ? h('td', {title: `${BROKEN_HELP}\n원래 값: ${cleanBroken(r[i])}`}, h('span', {class: 'broken-cell'}, alertIcon(), short(cleanBroken(r[i]), 40)))
+      : h('td', {title: r[i] ?? ''}, short(r[i] ?? '', 40))))))))
+}
+// stats: [[숫자, 단위, 추가 클래스]] → "10,089 행" 처럼 숫자를 굵게 보여주는 작은 블록
+function previewBox(file, kind, stats, body, issues = [], open = false, caption = '') {
+  return h('details', {class: 'pv', open},
+    h('summary', {}, h('span', {class: 'type t-' + kind.toLowerCase()}, kind), h('b', {}, file.name),
+      h('span', {class: 'stats'}, stats.map(([value, unit, cls]) => h('span', {class: 'stat ' + (cls || '')}, h('b', {}, value), unit))),
+      issues.length ? h('span', {class: 'pill warn'}, `확인 ${issues.length}`) : null),
+    h('div', {class: 'body'}, issues.map(t => h('div', {class: 'issue'}, t)), caption ? h('p', {class: 'caption'}, caption) : null, body))
+}
+let previewTimer
+function renderPreviews() { clearTimeout(previewTimer); previewTimer = setTimeout(drawPreviews, 50) }
+async function drawPreviews() {
+  const box = $('#preview'), srcBoxes = [], schemaBoxes = [], refBoxes = [], metaBoxes = []
+  const sources = [...$('#sources').files], schemaFile = $('#schema').files[0], refs = [...$('#refs').files], metas = [...$('#meta').files]
+  let schema = null, needed = {}
+  if (schemaFile) {
+    const data = await readParsed(schemaFile)
+    schema = data.json && typeof data.json.properties === 'object' ? data.json : null
+    if (schema) for (const [target, def] of Object.entries(schema.properties)) {
+      const path = def && (def['x-pydi-taxonomy'] || def['x-taxonomy'])
+      if (typeof path === 'string') needed[path.split('/').pop()] = [...(needed[path.split('/').pop()] || []), target]
+    }
+  }
+  for (const [index, file] of sources.entries()) {
+    const data = await readParsed(file), issues = []
+    if (data.ragged) issues.push(`필드 수가 머리글과 다른 행이 ${data.ragged.toLocaleString()}개 있습니다. 분석할 때 오류가 날 수 있습니다.`)
+    if (data.headers.some(x => !x.trim())) issues.push('이름이 비어 있는 컬럼이 있습니다.')
+    if (new Set(data.headers).size !== data.headers.length) issues.push('같은 이름의 컬럼이 두 번 이상 있습니다.')
+    if (file.size > 10 * 1024 * 1024) issues.push('10MB를 넘어서 올릴 수 없습니다.')
+    srcBoxes.push(previewBox(file, 'CSV', [[data.total.toLocaleString(), '행'], [data.headers.length, '컬럼']],
+      sampleTable(data), issues, index === 0, `앞 ${data.rows.length}행 미리보기`))
+  }
+  if (schemaFile) {
+    const data = await readParsed(schemaFile), issues = []
+    if (data.error) issues.push(data.error)
+    else if (!schema) issues.push('properties가 없어 Target Schema로 쓸 수 없습니다.')
+    const required = new Set(schema?.required || [])
+    const missing = Object.keys(needed).filter(name => !refs.some(f => f.name === name))
+    missing.forEach(name => issues.push(`Taxonomy ${name}가 필요합니다 (${needed[name].join(', ')}). 없으면 표준값 변환·검증을 할 수 없습니다.`))
+    const body = schema ? h('div', {class: 'scroll'}, h('table', {}, h('thead', {}, h('tr', {}, ['Target column', '타입', '필수', '설명', 'Taxonomy'].map(x => h('th', {}, x)))),
+      h('tbody', {}, Object.entries(schema.properties).map(([target, def]) => {
+        const tax = def && (def['x-pydi-taxonomy'] || def['x-taxonomy'])
+        const name = typeof tax === 'string' ? tax.split('/').pop() : null
+        return h('tr', {}, h('td', {}, h('b', {}, target)), h('td', {}, def?.type || '—'), h('td', {}, required.has(target) ? '필수' : ''),
+          h('td', {class: 'desc-cell'}, schemaDescription(def)),
+          h('td', {}, name ? h('span', {class: refs.some(f => f.name === name) ? 'ok' : 'no'}, (refs.some(f => f.name === name) ? '✓ ' : '✗ ') + name) : ''))
+      })))) : null
+    schemaBoxes.push(previewBox(schemaFile, 'JSON', schema ? [[schema.title || 'Target Schema', '', 'title'],
+      [Object.keys(schema.properties).length, 'Target column'], [required.size, '필수'], [Object.keys(needed).length, 'Taxonomy 필요']] : [],
+      body, issues, !sources.length, schema ? 'Target column 정의' : ''))
+  }
+  // Source file metadata: 어느 Source 파일을 설명하는지, 컬럼 설명 몇 개인지
+  const stems = sources.map(f => f.name.replace(/\.[^.]+$/, '').toLowerCase())
+  for (const file of metas) {
+    const text = await file.text(), issues = []
+    const stem = file.name.replace(/\.[^.]+$/, '').toLowerCase().replace(/[_\-. ]*(metadata|meta|definition|definitions|dictionary|schema)$/, '')
+    let vars = null
+    if (file.name.toLowerCase().endsWith('.json')) {
+      try { const data = JSON.parse(text); vars = Array.isArray(data.variableMeasured) ? data.variableMeasured : null }
+      catch { issues.push('JSON 형식이 올바르지 않습니다.') }
+    }
+    const target = stems.includes(stem) ? `${stem} 설명` : '공통 설명'
+    const body = vars ? h('div', {class: 'scroll'}, h('table', {}, h('thead', {}, h('tr', {}, ['Source column', '설명', '단위'].map(x => h('th', {}, x)))),
+      h('tbody', {}, vars.slice(0, 50).map(v => h('tr', {}, h('td', {}, h('b', {}, v.name || '—')),
+        h('td', {class: 'desc-cell'}, short(v.description || '', 90)), h('td', {}, v.unitText || '')))))) : h('pre', {style: 'white-space:pre-wrap;font-size:12px;margin:0'}, short(text, 600))
+    metaBoxes.push(previewBox(file, 'META', vars ? [[vars.length, '컬럼 설명'], [target, '', 'title']] : [[target, '', 'title']], body, issues, false,
+      vars ? 'Source column별 설명 (AI 매핑의 근거로 검색됩니다)' : '앞부분 미리보기'))
+  }
+  for (const file of refs) {
+    const data = await readParsed(file), issues = []
+    const used = needed[file.name]
+    if (schema && !used) issues.push('Target Schema가 가리키지 않는 파일이라 사용되지 않습니다.')
+    refBoxes.push(previewBox(file, 'CSV', [[data.total.toLocaleString(), '행'], [data.headers.length, '컬럼'],
+      ...(used ? [[used.join(', '), '에 사용', 'use']] : [])],
+      sampleTable(data), issues, false, `앞 ${data.rows.length}행 미리보기`))
+  }
+  const group = (role, title, desc, items, showCount) => items.length ? h('section', {class: 'pv-group ' + role, 'aria-label': title},
+    h('div', {class: 'pv-group-head'}, h('i', {'aria-hidden': 'true'}), h('b', {}, title),
+      showCount ? h('span', {class: 'count'}, items.length + '개') : null, h('span', {class: 'desc'}, desc)), items) : null
+  box.replaceChildren(...[
+    group('source', 'Source Data', '변환할 Source 데이터', srcBoxes, true),
+    group('schema', 'Target Schema', '변환 결과가 따라야 할 기준', schemaBoxes, false),
+    group('taxonomy', 'Taxonomy', '표준값 목록', refBoxes, true),
+    group('metadata', 'Source File Metadata', 'Source 컬럼 설명 (RAG 근거)', metaBoxes, true)].filter(Boolean))
+}
+$('#upload').onsubmit = async event => {
+  event.preventDefault()
+  const button = event.submitter || $('#upload button')
+  const read = async list => Promise.all([...list].map(async f => ({name: f.name, text: await f.text()})))
+  button.disabled = true
+  status('파일을 읽고 데이터 프로파일을 계산하고 있어요.', false, true)
+  try {
+    const sources = $('#sources').files
+    if (sources.length > 7) throw new Error(`Source CSV는 최대 7개까지 선택할 수 있습니다. (지금 ${sources.length}개)`)
+    if (!$('#schema').files[0]) throw new Error('Target Schema 파일을 선택하세요.')
+    const payload = {files: await read(sources), references: [...await read($('#refs').files), ...await read($('#meta').files)]}
+    try { payload.target_schema = JSON.parse(await $('#schema').files[0].text()) } catch { throw new Error('Target Schema의 JSON 형식을 확인하세요.') }
+    session = await api('/api/sessions', payload)
+    focusRule = null
+    highlightedRule = null
+    location.hash = 'session=' + session.id
+    fileTab = profileTab = 0; step = 'profile'; render()   // 분석 후 먼저 데이터 프로파일을 보여 준다
+    status('')   // 분석이 끝나면 로딩 팝업만 닫는다 (완료 팝업은 띄우지 않음)
+  } catch (error) { status(error.message, true) }
+  finally { button.disabled = false }
+}
+
+/* ───────────── 2. 프로파일링 ───────────── */
+function tabs(container, current, onPick) {
+  container.replaceChildren(...session.files.map((f, i) => h('button', {type: 'button', 'aria-selected': String(i === current),
+    onclick: () => onPick(i)}, `${f.name} · ${f.rows.toLocaleString()}행`)))
+}
+// 타입별 색 점(범주형 팔레트, 고정 순서) + 항상 글자 표시 (색만으로 구분하지 않음)
+const TYPES = {integer: ['int', 'var(--series-1)'], number: ['float', 'var(--series-2)'], date: ['date', 'var(--series-3)'],
+  string: ['str', 'var(--series-4)'], empty: ['empty', '#c4ccd6']}
+const ROLE_HELP = {
+  '식별자 후보': '빈칸 없이 모든 행의 값이 서로 다릅니다. 행을 구분하는 ID(기본 키)로 쓸 수 있는 컬럼입니다. 회사명처럼 우연히 겹치지 않는 컬럼도 포함될 수 있습니다.',
+  '범주형': '서로 다른 값이 적어 같은 값이 반복되는 문자 컬럼입니다. 국가·산업처럼 표준값(Taxonomy)으로 바꿀 대상일 가능성이 큽니다.',
+  '빈 컬럼': '값이 하나도 없습니다.'}
+// 열쇠 아이콘: 식별자(기본 키) 후보 표시용. 고정된 SVG만 넣는다.
+function keyIcon(size = 12) {
+  const icon = h('span', {class: 'key-icon', 'aria-hidden': 'true'})
+  icon.innerHTML = `<svg width="${size + 2}" height="${size + 2}" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="m10.7 12.3 9.8-9.8M17 6l3 3M14.5 8.5l2.5 2.5" stroke="#f0b400" stroke-width="3.4"/><circle cx="7.5" cy="15.5" r="4.6" fill="#ffd43b" stroke="#f0b400" stroke-width="3"/><circle cx="7.5" cy="15.5" r="1.4" fill="#fff8d6"/></svg>`
+  return icon
+}
+const profileOpen = new Set()   // 펼친 컬럼 (파일:컬럼)
+function columnRole(c, rows) {
+  const filled = rows - c.missing
+  if (c.type === 'empty' || !filled) return '빈 컬럼'
+  if (c.missing === 0 && c.distinct === rows && rows > 1) return '식별자 후보'
+  if (c.type === 'string' && c.distinct < filled && c.distinct <= Math.max(20, filled * 0.05)) return '범주형'   // 날짜·숫자는 제외
+  return ''
+}
+// note는 글자 또는 요소(배열)도 받는다.
+function kpi(label, value, note = '', alert = false) {
+  return h('div', {class: 'kpi'}, h('div', {class: 'label'}, label), h('div', {class: 'value'}, value),
+    note ? (typeof note === 'string' ? h('div', {class: 'note' + (alert ? ' alert' : '')}, note) : note) : null)
+}
+function missingMeter(rate) {
+  const high = rate >= 0.5
+  return h('div', {class: 'meter' + (high ? ' high' : ''), title: `빈칸 ${pct(rate, 2)}`},
+    h('div', {class: 'track'}, h('div', {class: 'fill', style: `width:${Math.max(rate * 100, rate ? 2 : 0)}%`})),
+    h('span', {}, pct(rate)), high ? h('span', {class: 'flag'}, '⚠ 높음') : null)
+}
+function columnDetail(c, rows) {
+  c = {...c, top_values: c.top_values || [], samples: c.samples || []}
+  const filled = rows - c.missing
+  const unique = c.top_values.length && c.top_values[0][1] === 1
+  const max = Math.max(1, ...c.top_values.map(v => v[1]))
+  // 왼쪽: 자주 나오는 값. 막대는 1위 대비 길이, 숫자는 건수(굵게)와 비율(회색)을 따로 오른쪽 정렬
+  const left = c.top_values.length && !unique
+    ? [h('h4', {}, `자주 나오는 값 (상위 ${c.top_values.length}개)`),
+       h('div', {class: 'bars', role: 'table'},
+         h('span', {class: 'hd'}, '값'), h('span', {class: 'hd'}, ''), h('span', {class: 'hd r'}, '건수'), h('span', {class: 'hd r'}, '비율'),
+         c.top_values.map(([value, count]) => [
+           h('span', {class: 'name', title: value}, midShort(value, 36)),
+           h('span', {class: 'lane', title: `${value} · ${count.toLocaleString()}건 · 값이 있는 행의 ${pct(count / filled)}`},
+             h('span', {class: 'bar', style: `width:${count / max * 100}%`})),
+           h('span', {class: 'cnt'}, count.toLocaleString()),
+           h('span', {class: 'pct'}, pct(count / filled))]))]
+    : [h('h4', {}, '값 분포'), h('small', {class: 'muted'}, c.top_values.length ? '모든 값이 서로 달라 막대로 보여 줄 분포가 없습니다.' : '값이 없습니다.')]
+  // 오른쪽: 세부 정보 (예시는 표의 '샘플' 칸에 이미 있으므로 다시 보여 주지 않는다)
+  const num = v => typeof v === 'number' ? v.toLocaleString(undefined, {maximumFractionDigits: 2}) : String(v)
+  const facts = [
+    ['값이 있는 행', [filled.toLocaleString(), h('small', {}, `/ ${rows.toLocaleString()}`)]],
+    ['빈칸', [c.missing.toLocaleString(), h('small', {}, pct(c.missing_rate))]],
+    ['고유값', [c.distinct.toLocaleString(), filled ? h('small', {}, `값의 ${pct(c.distinct / filled, 0)}`) : null]]]
+  if (c.min != null) facts.push(['최솟값', num(c.min)], ['최댓값', num(c.max)])
+  if (c.median != null) facts.push(['중앙값', num(c.median)])
+  return h('div', {class: 'grid'}, h('div', {}, left),
+    h('div', {}, h('h4', {}, '세부 정보'),
+      h('table', {class: 'kv'}, h('tbody', {}, facts.map(([k, v]) => h('tr', {}, h('th', {scope: 'row'}, k), h('td', {}, v)))))))
+}
+// 긴 값은 앞뒤를 남기고 가운데를 줄인다. URL은 'http://'를 빼고 주소 끝(값을 구분하는 부분)을 남긴다.
+function midShort(value, max = 30) {
+  let v = String(value ?? '')
+  if (/^https?:\/\//i.test(v)) {
+    v = v.replace(/^https?:\/\/(www\.)?/i, '')
+    const parts = v.split('/').filter(Boolean)
+    if (v.length <= max || parts.length < 2) return v.length <= max ? v : v.slice(0, max - 1) + '…'
+    let last = parts[parts.length - 1]
+    try { last = decodeURIComponent(last) } catch { /* 잘못된 % 인코딩은 그대로 */ }
+    const withHost = parts[0] + '/…/' + last
+    if (withHost.length <= max) return withHost
+    return '…/' + (last.length > max - 3 ? last.slice(0, max - 4) + '…' : last)   // 이름의 앞부분이 보이게
+  }
+  if (v.length <= max) return v
+  const head = Math.ceil((max - 1) * 0.45), tail = max - 1 - head
+  return v.slice(0, head) + '…' + v.slice(-tail)
+}
+// 원본 파일에서 인코딩이 깨진 글자(U+FFFD, 화면에 �로 보임)를 □로 바꿔 보여 주고, 한국어 경고를 붙인다.
+const BROKEN_HELP = 'Source 파일에서 일부 글자가 깨져 있습니다 (인코딩 오류). 깨진 글자는 □로 표시했습니다.'
+const isBroken = v => String(v ?? '').includes('\uFFFD')
+const cleanBroken = v => String(v ?? '').replace(/\uFFFD\??/g, '□')
+function alertIcon() {
+  const icon = h('span', {class: 'alert-icon', 'aria-hidden': 'true'})
+  icon.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>'
+  return icon   // 고정된 SVG만 넣는다 (사용자 입력 아님)
+}
+const brokenTag = () => h('span', {class: 'broken-tag', title: BROKEN_HELP}, alertIcon(), '글자 깨짐')
+function sampleChips(values, type, limit = 3) {
+  const mono = ['integer', 'number', 'date'].includes(type)
+  const shown = values.slice(0, limit)
+  return h('div', {class: 'samples'}, shown.some(isBroken) ? brokenTag() : null, shown.map(v => {
+    const broken = isBroken(v)
+    return h('span', {class: 'sample' + (mono ? ' mono' : '') + (broken ? ' broken' : ''),
+      title: broken ? `${BROKEN_HELP}\n원래 값: ${cleanBroken(v)}` : v}, midShort(broken ? cleanBroken(v) : v))
+  }))
+}
+function renderProfile() {
+  if (!session) return
+  tabs($('#profile-tabs'), profileTab, i => { profileTab = i; render() })
+  const file = session.files[profileTab], rows = file.rows
+  const cols = Object.entries(file.profile.columns)
+  const avg = cols.length ? cols.reduce((a, [, c]) => a + c.missing_rate, 0) / cols.length : 0
+  const high = cols.filter(([, c]) => c.missing_rate >= 0.5).length
+  const ids = cols.filter(([, c]) => columnRole(c, rows) === '식별자 후보').map(([n]) => n)
+  $('#profile-kpis').replaceChildren(
+    kpi('행', rows.toLocaleString()), kpi('컬럼', cols.length.toLocaleString()),
+    kpi('평균 결측률', pct(avg)),
+    kpi('결측 50% 이상 컬럼', high + '개', high ? '⚠ 값이 절반 넘게 비어 있습니다' : '모두 절반 이상 채워져 있습니다', !!high),
+    kpi('식별자 후보', ids.length + '개', [
+      h('div', {class: 'desc'}, '빈칸이 없고 모든 값이 서로 다른 컬럼 (행을 구분하는 ID로 쓸 수 있음)'),
+      ids.length ? h('div', {class: 'idlist'}, ids.map(n => h('span', {class: 'idchip', title: ROLE_HELP['식별자 후보']}, keyIcon(12), n)))
+        : h('div', {class: 'note'}, '조건을 만족하는 컬럼이 없습니다')]))
+  const body = $('#profile-body'); body.replaceChildren()
+  for (const [name, c] of cols) {
+    const key = file.name + ':' + name, open = profileOpen.has(key)
+    const [typeLabel, color] = TYPES[c.type] || [c.type, '#c4ccd6']
+    const role = columnRole(c, rows)
+    const filled = rows - c.missing
+    body.append(h('tr', {class: 'col' + (open ? ' open' : ''), 'aria-expanded': String(open), tabindex: '0',
+      onclick: () => { open ? profileOpen.delete(key) : profileOpen.add(key); renderProfile() },
+      onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click() } }},
+      h('td', {}, h('span', {class: 'chev'}, '▸')),
+      h('td', {}, h('b', {}, name), role ? h('span', {class: 'role' + (role === '식별자 후보' ? ' key' : ''), title: ROLE_HELP[role] || ''},
+        role === '식별자 후보' ? keyIcon() : null, role) : null),
+      h('td', {}, h('span', {class: 'typ', style: `--c:${color}`}, h('i', {}), typeLabel)),
+      h('td', {}, missingMeter(c.missing_rate)),
+      h('td', {class: 'num'}, c.distinct.toLocaleString(), filled ? h('small', {}, `값의 ${pct(c.distinct / filled, 0)}가 서로 다름`) : null),
+      h('td', {class: 'num'}, c.min == null ? '—' : `${short(c.min, 16)} ~ ${short(c.max, 16)}`),
+      h('td', {}, sampleChips(c.samples || [], c.type))))
+    if (open) body.append(h('tr', {class: 'pdetail'}, h('td', {colspan: 7}, columnDetail(c, rows))))
+  }
+}
+
+/* ───────────── 3. 매핑·규칙 검토 ───────────── */
+// STEP 03에 처음 들어오면 '매핑 시작' 카드를 보여 준다. AI(OpenAI) 호출은 이 버튼을 누를 때 처음 일어난다.
+function mappingStartCard() {
+  const usesAI = session.ai
+  return h('div', {class: 'start-card'},
+    h('h3', {}, 'AI 매핑 시작'),
+    h('p', {class: 'lead-s'}, 'Target Schema의 Target column마다 어떤 Source column을 어떻게 바꿔 넣을지 규칙 초안을 만듭니다. ',
+      '단위나 의미가 불확실하면 확인 질문을 함께 만듭니다. 만든 규칙은 승인하기 전까지 실행되지 않습니다.'),
+    h('div', {class: 'send-box'},
+      h('div', {}, h('b', {}, usesAI ? `OpenAI(${session.model})로 보내는 것` : 'AI 미연결 · 외부로 보내지 않습니다'),
+        usesAI ? h('ul', {},
+          h('li', {}, 'Target 정의: Target Schema 컬럼의 설명·타입·범위·예시'),
+          h('li', {}, '컬럼 프로파일: Source column별 타입·빈칸 비율·고유값 수·최솟값/최댓값'),
+          h('li', {}, '값 예시: 컬럼당 최대 5개 (값 하나는 160자까지)'),
+          h('li', {}, 'Taxonomy 컬럼: 표준값과 바로 일치하지 않는 Source 값 (빈도순 최대 300개)'),
+          h('li', {}, '관련 Source file metadata 일부 (업로드했거나 Target Schema가 Games base인 경우)'))
+          : h('p', {}, '이름·설명 비교로 규칙을 만드는 로컬 매핑으로 진행합니다. .env에 OPENAI_API_KEY를 넣으면 AI 매핑을 쓸 수 있습니다.')),
+      usesAI ? h('div', {class: 'not-sent'}, h('b', {}, '보내지 않는 것'), h('ul', {}, h('li', {}, '파일 전체'), h('li', {}, '행 단위 데이터'))) : null),
+    h('div', {class: 'row end'}, h('button', {onclick: e => act(e.target, () => api(base() + '/mapping', {}), null,
+      usesAI ? 'AI가 매핑 규칙을 만들고 있어요. 파일 수에 따라 1~2분 걸릴 수 있습니다.' : '매핑 규칙을 만들고 있어요.')}, '매핑 시작')))
+}
+let draftMapping = null
+
+// 근거 강도: 이 규칙을 얼마나 믿을 수 있는지 (backend/semantic.py의 strength_of)
+const STRENGTH_HELP = {
+  strong: ['ok', '사용자가 직접 답하거나 수정해 확정했거나, Source file metadata의 설명이 Target column description과 일치합니다.'],
+  medium: ['', 'AI가 Target column description과 Source 값 예시로 뜻을 판단했고, Source 값의 80% 이상이 Target column 형식에 맞습니다.'],
+  weak: ['warn', 'Source column과 Target column의 이름(또는 Target column description 속 단어)만 맞춰 본 결과입니다. Source 값의 뜻이 Target column과 같은지는 아직 확인되지 않았으니, 미리보기로 값을 보고 승인하세요.']}
+function ruleDetails(rule, definition) {
+  const evidenceLabels = {document: 'Source file metadata', sample: 'Source 값 예시', user_answer: '사용자 확인',
+    ai: 'AI 판단', system: '시스템 검사'}
+  const evidence = rule.evidence.filter(item => item.kind !== 'schema' && item.text !== rule.reason)
+  const [tone, help] = STRENGTH_HELP[rule.strength] || ['', '']
+  const section = (label, ...body) => h('li', {}, h('span', {class: 'lbl'}, label), ...body)   // 항목마다 글머리 기호
+  // 그 자리에서 펼치기만 한다. (화면 스크롤·포커스 이동 없음)
+  return h('details', {class: 'rule-details'}, h('summary', {}, '설명·근거'),
+    h('div', {class: 'why'}, h('ul', {class: 'why-list'},
+      definition.description ? section('Target column description', definition.description) : null,
+      rule.reason ? section('매칭 이유', rule.reason) : null,
+      rule.sources.length ? section('근거 강도', h('div', {class: 'strength'},
+        h('span', {class: 'pill ' + tone}, STRENGTH[rule.strength]), h('small', {}, help))) : null,
+      evidence.length ? section('추가 근거', h('ul', {}, evidence.map(item =>
+        h('li', {}, h('b', {}, evidenceLabels[item.kind] || '참고 자료'), ' · ', item.text,
+          item.kind === 'document' ? h('small', {}, item.ref) : null)))) : null,
+      rule.history.length ? h('li', {}, h('details', {}, h('summary', {}, `변경 이력 ${rule.history.length}건`),
+        h('ul', {}, rule.history.map(item => h('li', {}, item.note))))) : null)))
+}
+
+function transformDescription(rule) {
+  if (!rule.sources.length) return '—'
+  const params = rule.params
+  if (rule.transform === 'date_format') return '날짜를 YYYY-MM-DD 형식으로 통일'
+  if (rule.transform === 'cast') {
+    return {integer: '정수로 변환', number: '숫자로 변환', string: '문자열로 변환'}[params.cast_to || 'string']
+  }
+  if (rule.transform === 'scale' && params.factor != null) return `단위 환산 · Source 값에 ${params.factor} 곱하기`
+  if (rule.transform === 'lookup') {
+    const field = {platform: '플랫폼', genres: '장르', ESRB: '연령 등급'}[rule.target]
+    return field ? `${field} 표준값으로 통일` : '값을 표준 표기로 통일'
+  }
+  return TRANSFORMS[rule.transform]
+}
+
+// STEP 03 규칙 표 (yejin): 원본 컬럼 기준으로 규칙을 보여 준다
+function renderRules() {
+  if (!session) return
+  const mapped = !!session.mapping   // daeun: 매핑 시작 전에는 안내 카드만 보여 준다
+  $('#rule-tabs').hidden = !mapped
+  $('#rule-table').hidden = !mapped
+  if (!mapped) { $('#rule-head').replaceChildren(mappingStartCard()); $('#rule-body').replaceChildren(); return }
+  tabs($('#rule-tabs'), fileTab, i => { fileTab = i; render() })
+  const file = session.files[fileTab]
+  const preservedColumns = new Set(file.preserved_columns || [])
+  const readiness = session.run_readiness
+  const sourceColumns = rule => rule.sources.length ? rule.sources : rule.question ? rule.candidates : []
+  const visibleRules = file.rules.filter(rule => sourceColumns(rule).length)
+  const counts = {}; visibleRules.forEach(r => counts[r.status] = (counts[r.status] || 0) + 1)
+  const ready = session.files.flatMap(f => f.rules).filter(r => r.status === 'READY' && r.sources.length && r.strength !== 'weak').length
+  const weak = file.rules.filter(r => r.status === 'READY' && r.sources.length && r.strength === 'weak').length
+  const unassignedTargets = file.rules.filter(rule => !sourceColumns(rule).length)
+  const rulesByColumn = new Map()
+  const representedColumns = new Set(visibleRules.flatMap(sourceColumns))
+  for (const rule of visibleRules) {
+    const firstColumn = file.columns.find(column => sourceColumns(rule).includes(column))
+    if (!rulesByColumn.has(firstColumn)) rulesByColumn.set(firstColumn, [])
+    rulesByColumn.get(firstColumn).push(rule)
+  }
+  const unusedCount = file.columns.filter(column => !representedColumns.has(column) && !preservedColumns.has(column)).length
+  $('#rule-head').replaceChildren(...[
+    h('div', {class: 'row', style: 'margin:4px 0 10px'},
+      h('small', {class: 'grow'}, `방법: ${file.method}`),
+      ...Object.entries(counts).map(([s, n]) => h('span', {class: 'pill ' + s}, `${LABELS[s]} ${n}`)),
+      unusedCount ? h('span', {class: 'pill UNMAPPED'}, `미연결 Source ${unusedCount}`) : null,
+      ready ? h('button', {class: 'small', onclick: e => approveFromRules(e.target, '/approve-ready',
+        `${ready}개 규칙을 승인했습니다`)}, `근거 충분한 ${ready}개 모두 승인`) : null,
+      readiness.ready ? h('button', {id: 'next-run', class: 'small', onclick: () => go('run')}, '4번 변환·검증으로 이동') : null),
+    readiness.pending ? h('small', {}, `전체 파일에서 승인 또는 확인이 필요한 규칙 ${readiness.pending}개를 처리하면 4번으로 이동할 수 있습니다.`) : null,
+    weak ? h('div', {class: 'banner warn'}, `근거 약함 ${weak}개는 이름·설명 단어만 일치한 규칙입니다. 이름이 같아도 뜻이 다를 수 있으니 미리보기로 값을 확인하고 하나씩 승인하세요.`) : null,
+    h('small', {}, `읽은 Source column ${file.columns.length}개`),
+    ...session.notes.map(n => h('div', {class: 'banner info'}, n))].filter(Boolean))
+  const body = $('#rule-body'); body.replaceChildren()
+  for (const [columnIndex, column] of file.columns.entries()) {
+    const related = rulesByColumn.get(column) || []
+    const preserving = preservedColumns.has(column)
+    if (!representedColumns.has(column) || preserving) {
+      const rowId = `source-column-${columnIndex}`
+      const canPreserve = column !== '_source' && !Object.hasOwn(session.schema.properties, column)
+      const draft = draftMapping?.sessionId === session.id && draftMapping.file === file.name && draftMapping.column === column
+        ? unassignedTargets.find(rule => rule.id === draftMapping.ruleId) : null
+      body.append(h('tr', {id: rowId, class: 'rule-row', tabindex: '-1'},
+        h('td', {}, h('b', {class: 'column-name'}, column)), h('td', {}, preserving ? h('b', {class: 'column-name'}, column) : '—'),
+        h('td', {}, preserving ? '이름과 값 유지' : '—'),
+        h('td', {}, h('span', {class: preserving ? 'pill ok' : 'pill UNMAPPED'}, preserving ? 'Source 유지' : '미연결')),
+        h('td', {}, canPreserve || unassignedTargets.length ? h('select', {'aria-label': `${column} 처리 방식`,
+          onchange: async event => {
+            const control = event.target
+            const ruleId = control.value
+            if (ruleId === ':preserve' || preserving) {
+              draftMapping = null
+              const result = await act(control, () => api(base() + '/preserve-column',
+                {file: file.name, column, preserve: ruleId === ':preserve'}), ruleId ? 'Source 그대로 유지합니다' : '미연결로 변경했습니다')
+              if (!result) control.value = preserving ? ':preserve' : ''
+              focusMappingElement(document.getElementById(rowId))
+              return
+            }
+            draftMapping = ruleId ? {sessionId: session.id, file: file.name, column, ruleId} : null
+            renderRules()
+            focusMappingElement(document.getElementById(ruleId ? 'sub-' + ruleId : rowId))
+          }},
+        h('option', {value: '', selected: !draft && !preserving}, '미연결로 두기'),
+        canPreserve ? h('option', {value: ':preserve', selected: preserving}, 'Source 그대로 유지') : null,
+        !preserving ? unassignedTargets.map(rule => h('option', {value: rule.id, selected: draft?.id === rule.id}, rule.target)) : null) : null)))
+      if (draft) {
+        body.append(h('tr', {class: 'sub'}, h('td', {colspan: 5, id: 'sub-' + draft.id, tabindex: '-1'})))
+        loadSub(draft, column, rowId)
+      }
+    }
+    for (const rule of related) {
+      const definition = session.schema.properties[rule.target] || {}
+      body.append(h('tr', {id: 'rule-' + rule.id, tabindex: '-1',
+        class: highlightedRule === rule.id ? 'rule-row active-rule' : 'rule-row'},
+        h('td', {}, rule.sources.length ? h('b', {class: 'column-name'}, rule.sources.join(' + ')) :
+          [h('small', {}, `Source 후보 ${rule.candidates.length}개`), rule.candidates.map(name => h('small', {class: 'column-name'}, name))]),
+        h('td', {class: 'target-column'}, h('b', {class: 'column-name'}, rule.target), ruleDetails(rule, definition)),
+        h('td', {}, transformDescription(rule),
+          rule.table_size ? h('div', {}, h('small', {}, `표준값 사전 ${rule.table_size}개 · 미연결 ${rule.table_unmapped}개 `),
+            panelToggle(rule.id, 'table', '표준값 연결 보기', '표준값 연결 닫기')) : null),
+        h('td', {}, h('span', {class: 'pill ' + rule.status}, LABELS[rule.status])),
+        h('td', {}, h('div', {class: 'row'},
+          rule.sources.length ? panelToggle(rule.id, 'preview', '미리보기', '미리보기 닫기') : null,
+          panelToggle(rule.id, 'edit', '수정', '수정 닫기')))))
+      if (open[rule.id]) {
+        body.append(h('tr', {class: 'sub'}, h('td', {colspan: 5, id: 'sub-' + rule.id, tabindex: '-1'}, '불러오는 중…')))
+        loadSub(rule)
+      }
+    }
+  }
+}
+
+// 확인 질문 종류별 태그와 짧은 제목
+const QUESTION_KINDS = {conflict: ['후보', 'Source column 선택'], unit: ['단위', '단위 확인'], date_order: ['날짜', '날짜 순서 확인'],
+  meaning: ['의미', '의미 확인'], standard_values: ['Taxonomy', 'Taxonomy 매칭'], ai: ['AI', 'AI 질문']}
+function questionTitle(rule) {
+  const [tag, label] = QUESTION_KINDS[rule.question.kind] || ['확인', '확인 필요']
+  const extra = rule.question.kind === 'standard_values' && rule.table_unmapped ? ` · 미매칭 ${rule.table_unmapped.toLocaleString()}개` : ''
+  return [h('span', {class: 'qkind ' + rule.question.kind}, tag), `${rule.target} ${label}${extra}`]
+}
+// 선택지를 고르면 값이 어떻게 되는지 Source 값 예시로 보여 준다
+function optionEffect(rule, option) {
+  const patch = option.patch
+  if (patch == null) return 'AI가 이 답변을 규칙으로 해석합니다'
+  const file = session.files.find(f => f.name === rule.file)
+  const samplesOf = column => (file?.profile.columns[column]?.samples || []).filter(v => String(v).trim())
+  if (patch.transform === 'none' || (Array.isArray(patch.sources) && !patch.sources.length)) return '이 Target column은 비워 둡니다'
+  if (Array.isArray(patch.sources) && patch.sources.length) {
+    const samples = samplesOf(patch.sources[0]).slice(0, 2)
+    return samples.length ? ['예: ', h('b', {}, samples.map(v => short(v, 24)).join(', '))] : `${patch.sources[0]} 값을 사용합니다`
+  }
+  if (patch.params?.factor != null) {
+    const raw = samplesOf(rule.sources[0]).find(v => !isNaN(parseFloat(String(v).replace(/,/g, ''))))
+    if (raw == null) return `Source 값에 ${patch.params.factor.toLocaleString()}을 곱합니다`
+    const value = parseFloat(String(raw).replace(/,/g, '')) * patch.params.factor
+    return ['예: ', h('b', {}, short(raw, 20)), ' → ', h('b', {}, value.toLocaleString(undefined, {maximumFractionDigits: 2}))]
+  }
+  if (patch.params?.input_formats) {
+    const last = patch.params.input_formats[patch.params.input_formats.length - 1] || ''
+    return ['예: ', h('b', {}, '01/02/2000'), ' → ', h('b', {}, last.startsWith('%m') ? '2000-01-02' : '2000-02-01')]
+  }
+  if (patch.params?.on_missing === 'keep') return '매칭하지 못한 값은 Source 값 그대로 남깁니다'
+  if (!Object.keys(patch).length) return '지금 규칙 그대로 진행합니다'
+  return null
+}
+function questionBox(rule) {
+  const q = rule.question
+  return h('div', {class: 'question'},
+    h('div', {class: 'qtitle'}, questionTitle(rule)), h('div', {class: 'qtext'}, q.text),
+    h('div', {class: 'opts'}, q.kind === 'standard_values' ? h('button', {class: 'small opt', onclick: () => {
+      open[rule.id] = null
+      toggle(rule.id, 'table')
+    }}, 'Taxonomy 값 직접 고르기', h('small', {}, 'Source 값마다 Taxonomy 값을 선택하는 표를 엽니다')) : null,
+      q.options.filter(o => session.ai || o.patch != null).map(o => {
+        const effect = optionEffect(rule, o)
+        return h('button', {class: 'small ghost opt', onclick: e => act(e.currentTarget,
+          () => api(`${base()}/rules/${rule.id}/answer`, {option: q.options.indexOf(o)}), '답변을 규칙에 반영했습니다')},
+          o.label, effect ? h('small', {}, effect) : null)
+      })))
+}
+
+function toggle(id, kind) {
+  open[id] = open[id] === kind ? null : kind
+  highlightedRule = id
+  render()
+  if (open[id]) focusMappingElement(document.getElementById('sub-' + id))
+  else focusRuleRow(id)
+}
+
+function panelToggle(id, kind, label, closeLabel) {
+  const expanded = open[id] === kind
+  return h('button', {class: 'small ghost', 'aria-expanded': String(expanded),
+    onclick: () => toggle(id, kind)}, expanded ? closeLabel : label)
+}
+
+async function approveFromRules(button, path, message) {
+  const result = await act(button, () => api(base() + path, {}), message)
+  if (result && session.run_readiness.ready) focusMappingElement($('#next-run'))
+}
+
+function previewTable(rows, sources, target = null) {
+  if (!rows.length) return h('small', {}, '값이 있는 행이 없습니다.')
+  return h('table', {}, h('thead', {}, h('tr', {}, sources.map(s => h('th', {}, 'Source ' + s)),
+    h('th', {}, target ? '변환 후 ' + target : '변환 결과'), h('th', {}, '메모'))),
+    h('tbody', {}, rows.map(r => h('tr', {}, sources.map(s => h('td', {class: 'before'}, short(r.before[s], 80))),
+      h('td', {class: 'after'}, short(r.after, 80) || '(빈 값)'), h('td', {},
+        r.note === 'unmatched' ? '표준값을 찾지 못함' : r.note || '')))))
+}
+
+async function loadSub(rule, draftSource = null, draftRowId = null) {
+  const kind = draftSource ? 'edit' : open[rule.id]
+  const panel = document.getElementById('sub-' + rule.id)
+  const cell = () => panel?.isConnected ? panel : null
+  const close = () => {
+    if (draftSource) {
+      draftMapping = null
+      renderRules()
+      focusMappingElement(document.getElementById(draftRowId)?.querySelector('select'))
+    } else toggle(rule.id, kind)
+  }
+  const heading = (label, action = null) => h('div', {class: 'row'},
+    h('b', {class: 'grow'}, label), action,
+    h('button', {class: 'small ghost', onclick: close}, '닫기'))
+  if (!draftSource) cell()?.replaceChildren(heading('불러오는 중…'))
+  try {
+    if (kind === 'preview') {
+      const data = await api(`${base()}/rules/${rule.id}/preview`)
+      const approved = rule.status === 'APPROVED'
+      const canApprove = rule.status === 'FAILED' || (rule.status === 'READY' && rule.strength === 'weak')
+      const approvalPath = `/rules/${rule.id}/approve?approved=${!approved}`
+      cell()?.replaceChildren(...[heading('변환 전후 미리보기'), previewTable(data.rows, rule.sources, rule.target),
+        approved || canApprove ? h('button', {class: approved ? 'small danger' : 'small', onclick: e => approved
+          ? act(e.target, () => api(base() + approvalPath, {}))
+          : approveFromRules(e.target, approvalPath, '규칙을 승인했습니다')}, approved ? '승인 취소' : '이 규칙 승인') : null].filter(Boolean))
+    } else if (kind === 'table') {
+      const data = await api(`${base()}/rules/${rule.id}/table`)
+      const inputs = []
+      const originLabels = {ai: 'AI 제안', fuzzy: '유사 표기', user: '직접 입력'}
+      const listId = 'standards-' + rule.id
+      const rows = [...data.rows].sort((a, b) =>
+        Number(a[1] != null || a[2] === 'user') - Number(b[1] != null || b[2] === 'user'))
+      const list = h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Source 값'), h('th', {}, '바꿀 표준값'), h('th', {}, '입력 출처'))),
+        h('tbody', {}, rows.slice(0, 400).map(([k, v, origin]) => {
+          const input = h('input', {type: 'text', value: v ?? '', list: data.standards?.length ? listId : null,
+            'aria-label': `${k}에 연결할 표준값`}); input.dataset.key = k; input.dataset.orig = v ?? ''
+          inputs.push(input)
+          return h('tr', {}, h('td', {}, k), h('td', {}, input),
+            h('td', {}, h('small', {}, v == null ? '미연결' : originLabels[origin] || origin || '—')))
+        })))
+      cell()?.replaceChildren(heading(`표준값 연결 · ${rule.target}`,
+        h('button', {class: 'small', onclick: e => {
+          const table = Object.fromEntries(inputs.filter(i => i.value !== i.dataset.orig)
+            .map(i => [i.dataset.key, i.value.trim() || null]))
+          if (!Object.keys(table).length) return status('바뀐 값이 없습니다.')
+          act(e.target, () => api(`${base()}/rules/${rule.id}/edit`, {patch: {params: {table}}, note: `표준값 사전 ${Object.keys(table).length}개 수정`}), '사전을 수정했습니다')
+        }}, '변경 저장')),
+        h('p', {}, '왼쪽의 Source 값이 오른쪽에 입력한 표준값으로 바뀝니다. 분류표에서 바로 찾은 값은 이 목록에서 생략합니다.'),
+        h('small', {}, rule.question?.kind === 'standard_values' ? '분류표의 표준값을 선택해 저장하세요. 확인이 필요한 값은 위에 표시됩니다.'
+          : rule.params.on_missing === 'null' ? '표준값을 비워 두면 결과도 빈칸으로 남습니다.' : '표준값을 비워 두면 Source 값을 유지합니다.'),
+        data.standards?.length ? h('datalist', {id: listId}, data.standards.map(value => h('option', {value}))) : h('span'),
+        h('div', {class: 'scroll', style: 'max-height:360px'}, list))
+    } else if (kind === 'edit') {
+      const file = session.files.find(f => f.name === rule.file)
+      const boxes = file.columns.map(c => h('label', {class: 'row', style: 'gap:4px'}, h('input', {type: 'checkbox', value: c, checked: draftSource ? c === draftSource : rule.sources.includes(c)}), c))
+      const initialTransform = draftSource && rule.transform === 'none' ? 'passthrough' : rule.transform
+      const transform = h('select', {}, Object.entries(TRANSFORMS).map(([k, v]) => h('option', {value: k, selected: initialTransform === k}, `${k} · ${v}`)))
+      const params = {...rule.params}; delete params.table; delete params.table_origin
+      Object.keys(params).forEach(k => params[k] == null && delete params[k])
+      const text = h('textarea', {}, JSON.stringify(params, null, 1))
+      const note = h('input', {type: 'text', placeholder: '수정 이유 (근거로 기록됩니다)'})
+      cell()?.replaceChildren(heading(`규칙 직접 수정 · ${rule.target}`), h('small', {}, ' 수정하면 다시 승인해야 합니다.'),
+        h('div', {class: 'row', style: 'margin:8px 0'}, h('small', {}, 'Source:'), boxes),
+        h('div', {class: 'row'}, h('div', {style: 'width:220px'}, transform), h('div', {class: 'grow'}, note)),
+        h('div', {style: 'margin-top:8px'}, h('small', {}, 'params (JSON) · factor, cast_to, input_formats, separator, remove_suffixes, remove_parenthetical, on_missing'), text),
+        h('div', {class: 'row end', style: 'margin-top:8px'}, h('button', {class: 'small', onclick: e => {
+          let parsed; try { parsed = JSON.parse(text.value || '{}') } catch { return status('params JSON 형식을 확인하세요.', true) }
+          const sources = boxes.map(b => b.querySelector('input')).filter(i => i.checked).map(i => i.value)
+          act(e.target, () => api(`${base()}/rules/${rule.id}/edit`, {patch: {sources, transform: transform.value, params: parsed},
+            note: note.value.trim() || '사용자 직접 수정'}), '규칙을 수정했습니다 · 미리보기 후 다시 승인하세요').then(result => {
+              if (!result) return
+              if (draftSource) draftMapping = null
+              open[rule.id] = sources.length && transform.value !== 'none' ? 'preview' : null
+              render()
+            })
+        }}, '저장')))
+    }
+  } catch (error) { cell()?.replaceChildren(heading('내용을 불러올 수 없습니다'), h('span', {class: 'pill bad'}, error.message)) }
+}
+
+/* ───────────── 4. 변환·검증 ───────────── */
+$('#run').onclick = e => act(e.target, () => api(base() + '/run', {}), '실행·검증을 마쳤습니다')
+function metric(label, value, tone) { return h('div', {class: 'metric'}, h('small', {}, label), h('b', {style: tone ? `color:var(--${tone})` : ''}, value)) }
+function renderRun() {
+  if (!session) return
+  $('#run').disabled = !session.run_readiness.ready
+  const approved = session.counts.APPROVED || 0, waiting = (session.counts.NEEDS_CONFIRMATION || 0) + (session.counts.CONFLICT || 0)
+  $('#run-note').textContent = `승인 ${approved}개 · 확인 필요 ${waiting}개 · 검토 대기 ${session.counts.READY || 0}개 (승인되지 않은 Target은 비워 두고 보류로 보고합니다)`
+  const run = session.run, box = $('#run-body')
+  if (!run) { box.replaceChildren(h('div', {class: 'banner info'}, '아직 실행하지 않았습니다. 규칙이 바뀌면 다시 실행해야 합니다.')); return }
+  const s = run.summary
+  box.replaceChildren(
+    h('div', {class: 'banner ' + (s.fully_verified ? 'ok' : 'warn')}, s.fully_verified ? '필수 값이 모두 채워졌고 제약 위반과 신규 결측이 없습니다.'
+      : `검증에서 확인할 항목이 있습니다 · 보류 ${s.held}개, 필수 Target 미매핑 ${s.required_unmapped}개`
+        + (s.required_missing != null ? `, 필수 값 누락 ${s.required_missing}건` : '')
+        + `, 제약 위반율 ${pct(s.constraint_violation_rate, 2)}`),
+    h('div', {class: 'metrics'}, metric('행 보존율', pct(s.row_preservation), s.row_preservation === 1 ? 'ok' : 'bad'),
+      metric('제약 위반율', pct(s.constraint_violation_rate, 2), s.constraint_violation_rate ? 'warn' : 'ok'),
+      metric('의도하지 않은 신규 결측', pct(s.unexpected_null_rate, 2), s.unexpected_null_rate ? 'warn' : 'ok'),
+      metric('승인 규칙 추적률', pct(s.traceability, 0)), metric('보류된 Target', s.held + '개', s.held ? 'warn' : 'ok')),
+    ...run.reports.map(report => {
+      const loss = report.information_loss
+      const rules = session.files.find(f => f.name === report.file).rules
+      const preservedRows = (loss.preserved_columns || []).map(column => h('tr', {},
+        h('td', {}, h('b', {}, column)),
+        h('td', {}, h('span', {class: 'pill ok'}, 'Source 유지')),
+        h('td', {}, loss.preserved_filled?.[column]?.toLocaleString() ?? '—'),
+        h('td', {}, '—'), h('td', {}, '—'),
+        h('td', {}, h('small', {}, '이름과 값을 그대로 내보냄')), h('td', {})))
+      return h('div', {class: 'card', style: 'box-shadow:none'}, h('h3', {}, report.file),
+        h('small', {}, `행 ${report.rows_in.toLocaleString()} → ${report.rows_out.toLocaleString()} · 중복 식별자 ${report.duplicate_ids ?? '—'} · 반올림 ${loss.rounded_cells} · 표준값 미일치 ${loss.unmatched_cells} · 변환 실패 ${loss.failed_cells}`),
+        h('div', {}, h('small', {}, `제외된 Source column(Source 파일엔 그대로 있음): ${loss.excluded_columns.join(', ') || '없음'}`)),
+        h('div', {class: 'scroll'}, h('table', {style: 'margin-top:8px'}, h('thead', {}, h('tr', {}, ['결과 컬럼', '상태', '채움', '위반', '신규 결측', '검증 내용', ''].map(t => h('th', {}, t)))),
+          h('tbody', {}, Object.entries(report.columns).map(([target, c]) => h('tr', {}, h('td', {}, h('b', {}, target), c.required ? h('small', {}, ' 필수') : null),
+            h('td', {}, h('span', {class: 'pill ' + c.status}, LABELS[c.status])), h('td', {}, c.filled.toLocaleString()),
+            h('td', {}, c.violations ? h('span', {class: 'pill warn'}, c.violations) : '0'), h('td', {}, c.unexpected_nulls),
+            h('td', {}, c.required_missing ? h('div', {}, h('small', {}, `필수 값 누락 ${c.required_missing.toLocaleString()}건`)) : null,
+              c.problems.slice(0, 2).map(p => h('div', {}, h('small', {}, `${p.reason} ${p.count}건: ${p.examples.map(x => short(x, 30)).join(', ')}`)))),
+            h('td', {}, (() => {
+              const rule = rules.find(r => r.target === target)
+              const trouble = c.status !== 'APPROVED' || c.violations || c.unexpected_nulls || c.required_missing
+              const hasRow = rule && (rule.sources.length || (rule.question && rule.candidates.length))
+              return hasRow && trouble ? h('button', {class: 'small ghost', onclick: () => showRule(report.file, rule.id)}, '규칙으로 돌아가기') : null
+            })()))), preservedRows))),
+        h('details', {}, h('summary', {}, '규칙별 전후 비교'), rules.filter(r => run.samples[r.id]?.length).map(r =>
+          h('div', {style: 'margin:10px 0'}, h('div', {class: 'formula'}, r.formula), previewTable(run.samples[r.id], r.sources)))))
+    }))
+}
+
+/* ───────────── 5. 결과 ───────────── */
+function renderResult() {
+  if (!session?.run) return
+  const s = session.run.summary, link = (label, kind, file) => h('a', {class: 'ghost', href: `${base()}/download/${kind}${file ? '?file=' + encodeURIComponent(file) : ''}`},
+    h('button', {class: 'ghost', type: 'button'}, label))
+  $('#result-body').replaceChildren(
+    session.finalized ? h('div', {class: 'banner ok'}, `최종 승인됨 · ${session.finalized.at}` + (session.finalized.fully_verified ? '' : ' (보류·위반 항목 포함 상태로 승인)'))
+      : h('div', {class: 'banner ' + (s.fully_verified ? 'info' : 'warn')}, s.fully_verified ? '검증을 통과했습니다. 최종 승인하세요.'
+        : '보류·위반 항목이 남아 있습니다. 그대로 승인하면 보고서에 미해결 항목으로 기록됩니다.'),
+    h('div', {class: 'row', style: 'margin:12px 0'}, h('button', {disabled: !!session.finalized,
+      onclick: e => act(e.target, () => api(base() + '/finalize', {}), '최종 승인했습니다')}, session.finalized ? '최종 승인 완료' : '최종 승인')),
+    h('h3', {style: 'margin-top:10px'}, '내려받기'),
+    h('div', {class: 'row', style: 'margin-top:8px'}, session.files.map(f => link(`${f.name} 표준화 CSV`, 'file', f.name)),
+      link('통합 CSV (행 결합)', 'combined'), link('규칙 JSON', 'rules'), link('검증 보고서 JSON', 'report'), link('검증 보고서 Markdown', 'report_md')),
+    h('p', {style: 'margin-top:12px'}, h('small', {}, '통합 CSV는 출처(_source)를 유지한 단순 행 결합입니다. 동일 기업 식별(JOIN)이나 중복 병합은 하지 않습니다.')))
+}
+
+/* ───────────── AI Assistant ───────────── */
+function renderAssistant() {
+  if (!session) {
+    $('#ai-state').textContent = '파일을 분석하면 확인 질문과 대화가 여기에 표시됩니다.'
+    return
+  }
+  $('#ai-state').textContent = session.ai ? `API 키 설정됨 · ${session.model}` : 'AI 미연결 · 자유 입력을 사용하려면 서버에 OpenAI API 키를 설정하세요.'
+  const rules = session.files.flatMap(f => f.rules)
+  const questions = rules.filter(r => r.question)
+  const selected = rules.find(r => r.id === focusRule)
+  // 진행 표시: 사용자가 답해서 질문이 사라진 규칙 = 완료
+  const done = rules.filter(r => !r.question && r.evidence.some(e => e.kind === 'user_answer')).length
+  const total = done + questions.length
+  $('#pending-wrap').replaceChildren(total ? h('div', {},
+    h('div', {class: 'qhead'}, h('b', {}, questions.length ? `확인 질문 ${questions.length}건 남음` : '모든 확인 질문을 처리했습니다'),
+      h('small', {}, `완료 ${done} / ${total}`)),
+    h('div', {class: 'qprogress', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(done)},
+      h('i', {style: `width:${total ? done / total * 100 : 0}%`})),
+    questions.length ? h('div', {class: 'pending'}, questions.map(r => h('button', {'aria-pressed': String(r.id === focusRule),
+      onclick: () => openConversation(r), title: r.question.text},
+      h('span', {}, questionTitle(r)), h('small', {}, `${r.file} · ${LABELS[r.status]}`)))) : null,
+    // 완료한 질문: 잘못 고른 답은 '다시 선택'으로 취소하고 질문을 다시 연다
+    (session.reopenable || []).length ? h('details', {class: 'done-list', open: !questions.length},
+      h('summary', {}, `완료한 질문 ${session.reopenable.length}건 · 답을 바꾸려면 '다시 선택'`),
+      session.reopenable.map(item => h('div', {class: 'done-item'},
+        h('span', {class: 'qkind ' + (item.kind || '')}, (QUESTION_KINDS[item.kind] || ['확인'])[0]),
+        h('span', {class: 'what'}, h('b', {}, item.target), h('small', {title: item.answer}, `${item.file} · 답: ${item.answer}`)),
+        h('button', {class: 'small ghost', onclick: async e => {
+          const result = await act(e.currentTarget, () => api(`${base()}/rules/${item.rule}/reopen`, {}), '질문을 다시 열었습니다')
+          const rule = result && session.files.flatMap(f => f.rules).find(r => r.id === item.rule)
+          if (rule) openConversation(rule)
+        }}, '다시 선택')))) : null)
+    : h('small', {}, '남은 확인 질문이 없습니다.'))
+  const proposals = Object.fromEntries(session.proposals.map(p => [p.id, p]))
+  const log = $('#log')
+  const messages = session.chat.filter(m => (m.rule_id ?? null) === focusRule)
+  log.replaceChildren(...[selected?.question ? questionBox(selected) : null,
+    ...messages.map(m => h('div', {class: 'msg ' + m.role}, m.content,
+      ...(m.proposals || []).map(id => proposals[id] && proposalCard(proposals[id])))),
+    !selected && !messages.length ? h('small', {}, questions.length ? '위 목록에서 질문을 눌러 답하세요.' : '새 확인 질문이 생기면 위에 표시됩니다.') : null].filter(Boolean))
+  log.scrollTop = log.scrollHeight
+  $('#focus').replaceChildren(selected ? h('div', {class: 'focus'}, `${selected.file} · ${selected.target}`,
+    h('button', {'aria-label': '일반 대화로 돌아가기', onclick: () => { focusRule = null; $('#chat-input').value = ''; render() }}, '✕')) : '')
+  $('#chat-input').disabled = $('#chat button').disabled = !selected || !session.ai || sendingChat
+  $('#chat-input').placeholder = !session.ai ? 'AI 연결 후 자유 입력 가능'
+    : !selected ? '대화할 규칙을 선택하세요'
+    : selected.question ? '이 질문에 답변하세요' : '이 규칙에 대해 질문하세요'
+}
+function openConversation(rule) {
+  if (focusRule !== rule.id) $('#chat-input').value = ''
+  focusRule = rule.id
+  highlightedRule = rule.id
+  fileTab = session.files.findIndex(file => file.name === rule.file)
+  render()
+  focusRuleRow(rule.id)
+}
+function proposalCard(p) {
+  return h('div', {class: 'proposal'}, h('b', {}, `수정안 · ${p.rule_id}`), h('div', {}, p.explanation),
+    h('div', {class: 'formula'}, `${p.before}  →  ${p.after}`),
+    p.preview_after.length ? previewTable(p.preview_after, Object.keys(p.preview_after[0].before)) : null,
+    p.status === 'pending' ? h('div', {class: 'row'}, h('button', {class: 'small', onclick: e => act(e.target,
+      () => api(`${base()}/proposals/${p.id}?accept=true`, {}), '수정안을 적용했습니다 · 다시 승인하세요')}, '적용'),
+      h('button', {class: 'small ghost', onclick: e => act(e.target, () => api(`${base()}/proposals/${p.id}?accept=false`, {}))}, '거절'))
+      : h('span', {class: 'pill ' + (p.status === 'accepted' ? 'ok' : 'UNMAPPED')}, {accepted: '적용됨', rejected: '거절됨', stale: '만료됨'}[p.status]))
+}
+let sendingChat = false
+$('#chat').onsubmit = async event => {
+  event.preventDefault()
+  if (!session) return status('먼저 파일을 분석하세요.', true)
+  if (!session.ai || sendingChat) return
+  const input = $('#chat-input'), text = input.value.trim()
+  if (!text) return
+  const ruleId = focusRule
+  const sessionId = session.id
+  input.value = ''
+  sendingChat = true
+  renderAssistant()
+  const result = await act(null, async () => {
+    const response = await api(`/api/sessions/${sessionId}/chat`, {message: text, rule_id: ruleId})
+    return session.id === sessionId ? response : {}
+  })
+  sendingChat = false
+  if (!result && session.id === sessionId && focusRule === ruleId) input.value = text
+  renderAssistant()
+}
+
+/* ───────────── 전체 그리기 ───────────── */
+function render() {
+  const home = step === 'home'
+  $('#home').hidden = home ? false : true
+  $('.layout').hidden = home
+  $('#header-start').hidden = !home
+  if (home) { $('#meta').textContent = ''; return }
+  renderSteps()
+  $('.layout').classList.toggle('no-ai', step !== 'rules')
+  $('#meta').textContent = ''   // 세션 ID·파일 수는 헤더에 표시하지 않는다
+  renderProfile(); renderRules(); renderRun(); renderResult(); renderAssistant()
+}
+
+// 주소의 #session=… 으로 이전 작업을 이어서 연다.
+(async () => {
+  const sid = new URLSearchParams(location.hash.slice(1)).get('session')
+  if (sid) {
+    try { session = await api('/api/sessions/' + sid); step = 'rules' } catch (error) { status(error.message, true) }
+  }
+  render()
+})()
+</script>
+</body></html>
