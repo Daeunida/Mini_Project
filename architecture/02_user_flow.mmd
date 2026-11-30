@@ -15,12 +15,8 @@ flowchart TD
         CLS{"업로드한 참고 파일 분류"}
         TAX["Taxonomy<br/>(Target Schema가 가리키는 CSV)"]
         META["Source file metadata<br/>(JSON·TXT·MD → 조각으로 색인)"]
-        GB{"Target Schema ==<br/>Games base?"}
-        GBY["Games base metadata 벡터 DB<br/>+ Taxonomy 자동 추가<br/>+ 출처 판단 (game_source)"]
         CREATE --> CLS
         CLS --> TAX & META
-        CREATE --> GB
-        GB -- 예 --> GBY
     end
 
     C --> S2["STEP 02 · Data Profile<br/>요약 타일 · 타입 · 결측률 막대 · 식별자 후보 · 자주 나오는 값"]

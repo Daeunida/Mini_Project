@@ -12,8 +12,7 @@ rules.assess()가 단위·후보 충돌·날짜 순서를 본 뒤, READY로 남�
 """
 from .engine import CellError, apply_cell
 from .knowledge import KnowledgeBase, Taxonomy
-from .mapping import doc_similarity
-from .rules import Evidence, Option, Question, Rule
+from .rules import Option, Question, Rule
 from .validation import check_value
 
 CHECK_ROWS = 5000
@@ -68,76 +67,36 @@ def value_check(rule: Rule, definition: dict, rows: list[dict], taxonomy: Taxono
             "problems": [{"reason": r, "count": len(v), "examples": list(dict.fromkeys(v))[:3]} for r, v in top]}
 
 
-def doc_check(rule: Rule, properties: dict, kb: KnowledgeBase | None, dataset: str) -> dict | None:
-    """Source file metadata 설명이 어느 Target과 가장 가까운지 본다. Source file metadata가 없거나 어떤 Target과도 안 겹치면 None."""
-    if not kb or not rule.sources:
-        return None
-    doc = kb.column_doc(dataset, rule.sources[0])
-    if not doc:
-        return None
-    scores = {t: doc_similarity(t, d, doc.text) for t, d in properties.items() if isinstance(d, dict)}
-    best = max(scores, key=scores.get)
-    if scores[best] == 0:
-        return None  # 'First source attribute…'처럼 아무 Target과도 겹치지 않는 Source file metadata는 판단에 쓰지 않는다
-    return {"doc": doc.id, "text": doc.text, "own": scores[rule.target], "best": best, "best_score": scores[best]}
+CONFIDENCE_TO_STRENGTH = {"high": "strong", "medium": "medium", "low": "weak"}
 
 
-def strength_of(rule: Rule, docs: dict | None) -> tuple[str, str]:
-    kinds = {e.kind for e in rule.evidence}
-    refs = [e.ref for e in rule.evidence]
-    if "user_answer" in kinds:
-        return "strong", "사용자 답변·수정"
-    if any(r.startswith("theme:") and "#rule:" in r for r in refs):
-        return "strong", "같은 테마에서 이전에 승인된 규칙"
-    if any(r.startswith("theme:") and "#glossary:" in r for r in refs):
-        passed = (rule.check or {}).get("pass_rate")
-        if passed is None or passed >= PASS_RATE:
-            return "medium", "테마 용어 사전" + (" + 값 검사 통과" if passed is not None else "")
-    if docs and docs["own"] >= 0.5:
-        return "strong", "Source file metadata 설명이 Target과 일치"
-    passed = (rule.check or {}).get("pass_rate")
-    if rule.origin == "ai" and (passed is None or passed >= PASS_RATE):
-        return "medium", "AI 의미 분석" + (" + 값 검사 통과" if passed is not None else "")
-    return "weak", "이름·설명 단어 일치만 확인됨"
+def strength_of(rule: Rule) -> tuple[str, str]:
+    """근거 강도는 LLM이 매긴 확신도만으로 정한다. (사용자 답변·승인과는 별개)"""
+    if rule.confidence:
+        return CONFIDENCE_TO_STRENGTH[rule.confidence], rule.confidence_reason
+    return "weak", "AI 확신도 없음 (평가용 로컬 규칙)"
 
 
 def review(rule: Rule, properties: dict, kb: KnowledgeBase | None, dataset: str, rows: list[dict],
            taxonomy: Taxonomy | None) -> Rule:
-    """READY 규칙의 의미를 검사한다. 문제가 있으면 NEEDS_CONFIRMATION + 'meaning' 질문."""
+    """근거 강도(= AI 확신도)를 매기고, 값 검사로 Target 형식에 맞지 않는 값이 많으면 확인 질문을 만든다."""
     if not rule.sources or rule.transform == "none":
         rule.check, rule.strength = None, "weak"
         return rule
     definition = properties[rule.target]
-    answered = {e.ref.split(":")[0] for e in rule.evidence if e.kind == "user_answer"}
-    docs = doc_check(rule, properties, kb, dataset)
     rule.check = value_check(rule, definition, rows, taxonomy)
-    if docs:
-        rule.check["document"] = {k: docs[k] for k in ("doc", "own", "best", "best_score")}
-        if docs["own"] >= 0.5 and not any(e.ref == docs["doc"] for e in rule.evidence):
-            rule.evidence.append(Evidence(kind="document", ref=docs["doc"],
-                                          text=f"Source file metadata 설명이 Target과 일치: {docs['text'][:200]}"))
-    rule.strength, rule.check["strength_reason"] = strength_of(rule, docs)
-
-    if rule.status != "READY" or "meaning" in answered:
-        return rule
-    keep = Option(label="맞습니다, 이대로 진행", patch={})
-    drop = Option(label="이 컬럼은 매핑하지 않음", patch={"sources": [], "transform": "none"})
-    source = rule.sources[0]
-    if docs and docs["best"] != rule.target and docs["best_score"] >= 0.5 and docs["own"] == 0:
-        rule.status, rule.question = "NEEDS_CONFIRMATION", Question(
-            kind="meaning",
-            text=(f"Source file metadata({docs['doc']})는 {source}를 '{docs['text'].split(':', 1)[-1].strip()[:120]}'로 설명합니다. "
-                  f"Target '{rule.target}'보다 '{docs['best']}'의 의미에 가깝습니다. 이 매핑이 맞나요?"),
-            options=[keep, drop])
+    rule.strength, rule.check["strength_reason"] = strength_of(rule)
+    if rule.status != "READY" or "meaning" in rule.answered_kinds:
         return rule
     rate = rule.check["pass_rate"]
     if rate is not None and rule.check["checked"] >= MIN_VALUES and rate < PASS_RATE:
         problem = rule.check["problems"][0]
-        hint = " 표준값 사전을 보완하면 해결될 수 있습니다." if rule.transform == "lookup" else ""
+        hint = " Taxonomy 매칭표를 보완하면 해결될 수 있습니다." if rule.transform == "lookup" else ""
         rule.status, rule.question = "NEEDS_CONFIRMATION", Question(
             kind="meaning",
-            text=(f"{source}를 '{rule.target}'에 넣으면 값 {rule.check['checked']:,}개 중 {1 - rate:.0%}가 Target 제약을 어깁니다 "
-                  f"(주된 문제: {problem['reason']}, 예: {', '.join(problem['examples'])}). "
-                  f"이름이 비슷해도 뜻이 다를 수 있습니다. 이 컬럼이 '{rule.target}'의 의미가 맞나요?{hint}"),
-            options=[Option(label="맞습니다, 위반 값은 검증 보고서에 남김", patch={}), drop])
+            text=(f"{rule.sources[0]}를 '{rule.target}'에 넣으면 값 {rule.check['checked']:,}개 중 {1 - rate:.0%}가 Target column 제약을 "
+                  f"어깁니다 (주된 문제: {problem['reason']}, 예: {', '.join(problem['examples'])}). "
+                  f"이 Source column이 '{rule.target}'의 의미가 맞나요?{hint}"),
+            options=[Option(label="맞습니다, 위반 값은 검증 보고서에 남김", patch={}),
+                     Option(label="이 컬럼은 매핑하지 않음", patch={"sources": [], "transform": "none"})])
     return rule

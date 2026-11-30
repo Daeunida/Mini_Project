@@ -10,7 +10,7 @@
 
 업로드한 파일(Source CSV 최대 7개, Target Schema JSON, Taxonomy CSV, Source file metadata JSON·TXT)을 사용합니다. 테마 선택은 없습니다.
 
-**RAG (예진 버전과 같음):** 업로드한 Source file metadata를 컬럼 단위로 나눠 BM25로 검색하고, Target Schema가 Games base와 같으면 Games base Source file metadata 벡터 DB(`workspace/themes/games-base-definitions.json`)를 자동으로 씁니다. 검색한 metadata는 AI 매핑의 근거, 로컬 매핑의 설명 비교, 단위 확인, metadata 대조 질문, AI Assistant 검색 도구에 쓰입니다. 임베딩은 OpenAI가 실패하면 로컬 벡터로 자동 전환합니다.
+**RAG:** 업로드한 Source file metadata를 컬럼 단위로 나눠 두고, Source column과 이름이 같은 설명을 검색 없이 바로 가져와(같은 이름이 없으면 경고 팝업) AI 매핑 요청에 함께 보냅니다. 규칙의 근거에는 LLM이 인용한 조각만 남깁니다. 데이터셋에 따라 자동으로 붙는 자료나 벡터 DB는 없습니다.
 
 ## 실행
 

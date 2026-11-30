@@ -27,7 +27,7 @@ def proposal(target, sources, transform="passthrough", **params):
     base = {"cast_to": None, "factor": None, "input_formats": None, "separator": None,
             "remove_suffixes": None, "remove_parenthetical": None, "lookup_pairs": None}
     return {"target": target, "sources": sources, "transform": transform, "params": {**base, **params},
-            "source_unit": None, "target_unit": None, "reason": "정의와 샘플이 일치합니다.", "evidence_ids": [],
+            "source_unit": None, "target_unit": None, "reason": "정의와 샘플이 일치합니다.", "evidence_ids": [], "confidence": "high", "confidence_reason": "이름·값·metadata가 일치합니다.",
             "needs_confirmation": False, "question": None, "answer_options": []}
 
 
@@ -53,11 +53,20 @@ class CombinedFlowTest(unittest.TestCase):
     def create(self, refs, ai=False, mapping=True):
         key = ("test", "fake") if ai else ("", "none")
         with patch("backend.llm.openai_settings", return_value=key), patch("backend.llm._post", side_effect=fake_openai):
-            session = workflow.create([{"name": "forbes.csv", "text": CSV}], SCHEMA, refs,
+            session = workflow.create([{"name": "forbes.csv", "text": CSV}], SCHEMA, refs, use_ai=ai,
                                             folder=self.tmp / f"s{len(list(self.tmp.iterdir()))}")
             if mapping:
                 workflow.start_mapping(session)
             return session
+
+    def test_mapping_without_api_shows_error_instead_of_local(self):
+        with patch("backend.llm.openai_settings", return_value=("", "none")):
+            s = workflow.create([{"name": "forbes.csv", "text": CSV}], SCHEMA, [], folder=self.tmp / "noai")
+            with self.assertRaises(ValueError) as error:
+                workflow.start_mapping(s)          # 화면 경로: 로컬 매핑으로 바꾸지 않는다
+        self.assertIn("OpenAI API에 연결할 수 없습니다", str(error.exception))
+        self.assertEqual(s.rules(), [])
+        self.assertIsNone(s.public()["mapping"])   # 매핑하지 않은 상태 그대로 (키를 고친 뒤 다시 시도)
 
     def test_upload_profiles_only_without_llm(self):
         calls = []
@@ -119,6 +128,20 @@ class CombinedFlowTest(unittest.TestCase):
         session = self.create([{"name": "countries.csv", "text": COUNTRIES}])
         with self.assertRaises(HTTPException):
             run_session(session.id)   # 확인·승인이 남아 있으면 실행하지 않는다
+
+    def test_strength_comes_only_from_llm_confidence(self):
+        session = self.create([{"name": "countries.csv", "text": COUNTRIES}], ai=True)
+        for rule in session.rules():
+            self.assertTrue(all(e.kind == "document" for e in rule.evidence))   # 근거 = LLM이 인용한 metadata만
+            if rule.sources:
+                self.assertEqual(rule.confidence, "high")                        # 가짜 LLM 응답의 확신도
+                self.assertEqual(rule.strength, "strong")
+        rid = next(r.id for r in session.rules() if r.target == "assets")
+        answered = workflow.answer(session, rid, 0, None)
+        self.assertEqual(answered.strength, "strong")                            # 사용자 답변은 강도를 바꾸지 않는다
+        self.assertEqual(answered.answered_kinds, ["unit"])                     # 답한 질문 종류로만 기록
+        self.assertTrue(all(e.kind == "document" for e in answered.evidence))
+        self.assertTrue(any("질문 답변" in h["note"] for h in answered.history)) # 변경 이력에 남는다
 
     def test_wrong_answer_can_be_reopened(self):
         session = self.create([{"name": "countries.csv", "text": COUNTRIES}], ai=True)   # assets ← asset_value는 AI가 매칭

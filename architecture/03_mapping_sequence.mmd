@@ -4,7 +4,6 @@ sequenceDiagram
     actor U as 사용자
     participant M as main.py
     participant W as workflow.py
-    participant T as themes.py / vectors.py
     participant A as ai_mapping.propose()
     participant K as knowledge.py (BM25)
     participant L as llm.py → OpenAI
@@ -14,38 +13,31 @@ sequenceDiagram
 
     U->>M: POST /api/sessions/{id}/mapping
     M->>W: start_mapping(session)
-    opt Target Schema가 Games base인 세션
-        W->>T: base_game_definitions() (벡터 DB 준비)
-    end
     loop Source 파일마다
-        W->>A: propose(파일, 프로파일, 행, Target Schema, kb, Taxonomy, definition_db, 출처)
-        opt Games base 벡터 DB가 있으면
-            A->>T: search(컬럼명+샘플, 같은 출처, k=2)
-            T-->>A: 비슷한 metadata 조각
-        end
-        A->>K: retrieve() — 컬럼마다 BM25 검색 (최대 60개)
+        W->>A: propose(파일, 프로파일, 행, Target Schema, kb, Taxonomy, 출처)
+        A->>K: retrieve() — Source column과 이름이 같은 metadata 설명 (검색 없음)
         K-->>A: documents (Source file metadata 조각)
         alt API 키 있음
             A->>L: structured(지시문, Target column 정의 + 컬럼 프로파일 + documents)
             alt 성공 + 서버 검증 통과
-                L-->>A: 규칙 초안 (sources · transform · params · reason · evidence_ids · 질문)
+                L-->>A: 규칙 초안 (sources · transform · reason · evidence_ids · confidence · 질문)
             else 실패 (401·429·형식 오류·없는 컬럼)
-                A->>P: suggest() — 이름 · description 단어 · metadata 설명 · 철자 비교
-                P-->>A: 로컬 규칙 초안
+                A-->>U: ⚠ 경고 팝업 "OpenAI API에 연결할 수 없습니다" (매핑 저장 안 함)
             end
         else API 키 없음
-            A->>P: suggest()
-            P-->>A: 로컬 규칙 초안
+            A-->>U: ⚠ 매핑 시작 버튼 비활성 · 연결 안 됨 안내
         end
+        Note over A,P: mapping.py 로컬 매핑은 평가기 Baseline A에서만 사용
         loop 규칙(Target column)마다
             A->>A: build_value_table() — Taxonomy 매칭표 (바로 일치 → 철자 유사 → AI, 상위 300개)
             A->>R: assess() — 후보 충돌 · 단위(metadata 단위 참고) · 날짜 순서 질문
             A->>A: review_standard_values() — 매칭 못 한 값이 있으면 Taxonomy 확인 질문
-            A->>S: review() — metadata 대조 · 값 검사(80%) · 근거 강도
+            A->>S: review() — 값 검사(80%) · 근거 강도 = LLM 확신도
         end
         A->>S: review_shared_numeric_sources() — 숫자 Source 하나를 여러 Target에 쓰면 확인 질문
         A-->>W: 규칙 목록 · 방법(OpenAI/로컬) · 안내
     end
+    W->>W: missing_metadata() — 같은 이름 설명이 없는 컬럼 → 경고 목록
     W->>W: session.json 저장 (mapping 완료)
     W-->>M: 세션 상태
-    M-->>U: 규칙 표 + 확인 질문 목록
+    M-->>U: 규칙 표 + 확인 질문 목록 (+ ⚠ metadata 누락 경고 팝업)

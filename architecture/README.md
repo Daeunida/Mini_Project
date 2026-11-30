@@ -32,11 +32,10 @@ flowchart LR
     subgraph Modules["처리 모듈"]
         PROF["profiling.py<br/>CSV 읽기 · 컬럼 프로파일"]
         KNOW["knowledge.py<br/>Taxonomy 조회 · metadata 조각 · BM25"]
-        THEME["themes.py · vectors.py<br/>Games base metadata 벡터 DB"]
         AIM["ai_mapping.py<br/>규칙 초안 · Taxonomy 매칭표"]
-        MAP["mapping.py<br/>로컬 매핑 (AI 실패 시)"]
+        MAP["mapping.py<br/>로컬 매핑 (평가 기준선 전용)"]
         RULE["rules.py<br/>규칙 구조 · 확인 질문"]
-        SEM["semantic.py<br/>값 검사 · metadata 대조 · 근거 강도"]
+        SEM["semantic.py<br/>값 검사 · 근거 강도(= AI 확신도)"]
         ENG["engine.py<br/>허용된 변환 실행"]
         VAL["validation.py<br/>제약·행 보존·결측 검증"]
         AGT["agent.py<br/>AI Assistant (도구 호출)"]
@@ -45,21 +44,16 @@ flowchart LR
 
     subgraph Storage["로컬 저장소"]
         WS["workspace/&lt;세션&gt;/<br/>session.json · sources · references · output"]
-        TH["workspace/themes/<br/>games-base-definitions.json"]
-        DATA["data/ (→ ../project/data)<br/>Games base Target Schema · metadata · Taxonomy"]
     end
 
-    OPENAI[("OpenAI API<br/>Chat · Embeddings")]
+    OPENAI[("OpenAI API<br/>Chat")]
 
     UI -- "HTTP · JSON" --> EP --> WF
     WF --> PROF & KNOW & AIM & RULE & SEM & ENG & VAL & AGT
-    WF --> THEME
-    AIM --> MAP & RULE & SEM & KNOW & THEME
+    AIM --> MAP & RULE & SEM & KNOW
     SEM --> ENG & VAL
-    AIM & AGT & THEME --> LLM --> OPENAI
+    AIM & AGT --> LLM --> OPENAI
     WF <--> WS
-    THEME <--> TH
-    THEME --> DATA
 ```
 
 ## 2. 사용자 흐름 (STEP 01 → 05)
@@ -84,12 +78,8 @@ flowchart TD
         CLS{"업로드한 참고 파일 분류"}
         TAX["Taxonomy<br/>(Target Schema가 가리키는 CSV)"]
         META["Source file metadata<br/>(JSON·TXT·MD → 조각으로 색인)"]
-        GB{"Target Schema ==<br/>Games base?"}
-        GBY["Games base metadata 벡터 DB<br/>+ Taxonomy 자동 추가<br/>+ 출처 판단 (game_source)"]
         CREATE --> CLS
         CLS --> TAX & META
-        CREATE --> GB
-        GB -- 예 --> GBY
     end
 
     C --> S2["STEP 02 · Data Profile<br/>요약 타일 · 타입 · 결측률 막대 · 식별자 후보 · 자주 나오는 값"]
@@ -127,7 +117,7 @@ flowchart TD
 
 ## 3. 매핑 시작 순서
 
-AI 매핑이 성공하면 그 결과를 쓰고, 실패하면 로컬 매핑으로 대신합니다. 어느 쪽이든 Taxonomy 매칭표 → 단위·후보 질문 → Taxonomy 확인 → 의미 검사 → 숫자 Source 중복 확인을 똑같이 거칩니다.
+컬럼 매칭은 LLM만 합니다. AI를 쓸 수 없으면 로컬 매핑으로 바꾸지 않고 경고를 띄웁니다. LLM 결과는 Taxonomy 매칭표 → 단위·후보 질문 → Taxonomy 확인 → 값 검사 → 숫자 Source 중복 확인을 거칩니다. 근거 강도는 LLM이 매긴 확신도입니다.
 
 ```mermaid
 %% 03. '매핑 시작'을 눌렀을 때 함수 호출 순서 (Source 파일마다, 최대 3개 동시)
@@ -136,7 +126,6 @@ sequenceDiagram
     actor U as 사용자
     participant M as main.py
     participant W as workflow.py
-    participant T as themes.py / vectors.py
     participant A as ai_mapping.propose()
     participant K as knowledge.py (BM25)
     participant L as llm.py → OpenAI
@@ -146,46 +135,39 @@ sequenceDiagram
 
     U->>M: POST /api/sessions/{id}/mapping
     M->>W: start_mapping(session)
-    opt Target Schema가 Games base인 세션
-        W->>T: base_game_definitions() (벡터 DB 준비)
-    end
     loop Source 파일마다
-        W->>A: propose(파일, 프로파일, 행, Target Schema, kb, Taxonomy, definition_db, 출처)
-        opt Games base 벡터 DB가 있으면
-            A->>T: search(컬럼명+샘플, 같은 출처, k=2)
-            T-->>A: 비슷한 metadata 조각
-        end
-        A->>K: retrieve() — 컬럼마다 BM25 검색 (최대 60개)
+        W->>A: propose(파일, 프로파일, 행, Target Schema, kb, Taxonomy, 출처)
+        A->>K: retrieve() — Source column과 이름이 같은 metadata 설명 (검색 없음)
         K-->>A: documents (Source file metadata 조각)
         alt API 키 있음
             A->>L: structured(지시문, Target column 정의 + 컬럼 프로파일 + documents)
             alt 성공 + 서버 검증 통과
-                L-->>A: 규칙 초안 (sources · transform · params · reason · evidence_ids · 질문)
+                L-->>A: 규칙 초안 (sources · transform · reason · evidence_ids · confidence · 질문)
             else 실패 (401·429·형식 오류·없는 컬럼)
-                A->>P: suggest() — 이름 · description 단어 · metadata 설명 · 철자 비교
-                P-->>A: 로컬 규칙 초안
+                A-->>U: ⚠ 경고 팝업 "OpenAI API에 연결할 수 없습니다" (매핑 저장 안 함)
             end
         else API 키 없음
-            A->>P: suggest()
-            P-->>A: 로컬 규칙 초안
+            A-->>U: ⚠ 매핑 시작 버튼 비활성 · 연결 안 됨 안내
         end
+        Note over A,P: mapping.py 로컬 매핑은 평가기 Baseline A에서만 사용
         loop 규칙(Target column)마다
             A->>A: build_value_table() — Taxonomy 매칭표 (바로 일치 → 철자 유사 → AI, 상위 300개)
             A->>R: assess() — 후보 충돌 · 단위(metadata 단위 참고) · 날짜 순서 질문
             A->>A: review_standard_values() — 매칭 못 한 값이 있으면 Taxonomy 확인 질문
-            A->>S: review() — metadata 대조 · 값 검사(80%) · 근거 강도
+            A->>S: review() — 값 검사(80%) · 근거 강도 = LLM 확신도
         end
         A->>S: review_shared_numeric_sources() — 숫자 Source 하나를 여러 Target에 쓰면 확인 질문
         A-->>W: 규칙 목록 · 방법(OpenAI/로컬) · 안내
     end
+    W->>W: missing_metadata() — 같은 이름 설명이 없는 컬럼 → 경고 목록
     W->>W: session.json 저장 (mapping 완료)
     W-->>M: 세션 상태
-    M-->>U: 규칙 표 + 확인 질문 목록
+    M-->>U: 규칙 표 + 확인 질문 목록 (+ ⚠ metadata 누락 경고 팝업)
 ```
 
 ## 4. 규칙 상태
 
-규칙 하나는 Target column 하나입니다. 확인 질문이 남은 규칙(CONFLICT, NEEDS_CONFIRMATION)은 승인할 수 없고, 답을 잘못 골랐으면 **다시 선택**으로 질문 상태로 되돌릴 수 있습니다.
+규칙 하나는 Target column 하나입니다. 확인 질문이 남은 규칙(CONFLICT, NEEDS_CONFIRMATION)은 승인할 수 없고, 답을 잘못 골랐으면 **다시 선택**으로 질문 상태로 되돌릴 수 있습니다. 사용자 답변은 근거 강도를 바꾸지 않고 변경 이력에만 남습니다.
 
 ```mermaid
 %% 04. 규칙(Target column 하나) 상태 변화
@@ -201,7 +183,7 @@ stateDiagram-v2
     NEEDS_CONFIRMATION --> UNMAPPED: '매핑하지 않음' 선택
     UNMAPPED --> READY: 직접 수정 (Source 지정)
 
-    READY --> APPROVED: 승인 (근거 약함은 개별 승인만)
+    READY --> APPROVED: 승인 (AI 확신도 낮음은 개별 승인만)
     APPROVED --> READY: 승인 취소 · 규칙 수정
     APPROVED --> FAILED: 실행 중 변환 실패 50% 이상
     FAILED --> APPROVED: 다시 승인
@@ -218,46 +200,34 @@ stateDiagram-v2
 
 ## 5. RAG (Source file metadata)
 
-업로드한 Source file metadata는 BM25로, Games base metadata는 벡터 DB로 검색합니다. 검색 결과는 AI 매핑 근거, 로컬 매핑, 단위 확인, 의미 검사, AI Assistant 검색에 쓰입니다. Taxonomy는 RAG가 아니라 정확한 사전 조회입니다.
+업로드한 Source file metadata에서 Source column과 이름이 같은 설명을 바로 가져와 LLM에 보냅니다. 데이터셋에 따라 다르게 처리하지 않습니다. 규칙의 근거에는 LLM이 실제로 인용한 조각만 남깁니다. Taxonomy는 RAG가 아니라 정확한 사전 조회입니다.
 
 ```mermaid
-%% 05. RAG: Source file metadata 색인 · 검색 · 사용처
+%% 05. RAG: 업로드한 Source file metadata 색인 · 검색 · 사용처 (모든 데이터셋 동일)
 flowchart LR
-    subgraph In["입력"]
-        UPMETA["업로드한 Source file metadata<br/>(JSON · TXT · MD)"]
-        GBMETA["data/games/base/input/data/<br/>dbpedia · metacritic · sales_metadata.json"]
-    end
+    UPMETA["업로드한 Source file metadata<br/>(JSON · TXT · MD)"]
 
     subgraph Index["색인 (업로드할 때 · workflow.create)"]
-        CHUNK["chunk_document()<br/>JSON variableMeasured: 컬럼 1개 = 조각 1개<br/>TXT: 문단 · 파일명 ↔ Source CSV 연결"]
-        KB[("세션 KnowledgeBase<br/>BM25 키워드 색인<br/>session.json의 chunks")]
-        EMB{"임베딩<br/>OpenAI 성공?"}
-        VDB[("Games base 벡터 DB<br/>workspace/themes/<br/>games-base-definitions.json")]
+        CHUNK["chunk_document()<br/>JSON variableMeasured: 컬럼 1개 = 조각 1개<br/>'컬럼 이름: 설명 (단위: …)'<br/>파일명 ↔ Source CSV 연결 (forbes_metadata ↔ forbes.csv)"]
+        KB[("세션 KnowledgeBase<br/>session.json의 chunks<br/>(BM25 색인은 AI Assistant 검색용)")]
         UPMETA --> CHUNK --> KB
-        GBMETA -- "Target Schema ==<br/>Games base일 때만" --> EMB
-        EMB -- 예 --> VDB
-        EMB -- "아니오 (로컬 해시 벡터)" --> VDB
-        VDB -- "해당 출처 조각 복사" --> KB
     end
 
-    subgraph Search["검색 (매핑 시작 · ai_mapping.propose)"]
-        VS["벡터 검색<br/>컬럼명+샘플 → 같은 출처 k=2"]
-        BM["retrieve() BM25 검색<br/>컬럼명+샘플 · 컬럼명 일치 가산점<br/>다른 CSV 설명 제외 · 최대 60개"]
+    subgraph Search["가져오기 (매핑 시작 · ai_mapping.retrieve)"]
+        BM["Source column마다 같은 이름의 컬럼 설명을 바로 가져옴 (검색 없음)<br/>+ 데이터셋 설명 · 최대 60개<br/>같은 이름이 없으면 매핑 후 ⚠ 경고 팝업"]
         DOCS["documents"]
-        VDB --> VS --> DOCS
         KB --> BM --> DOCS
     end
 
     subgraph Use["사용처"]
-        U1["① AI 매핑 프롬프트<br/>→ evidence_ids를 규칙 근거로 저장"]
-        U2["② 로컬 매핑 (mapping.suggest)<br/>metadata 설명 ↔ Target column description"]
-        U3["③ 단위 확인 (rules.assess)<br/>metadata 단위 vs 실제 값"]
-        U4["④ 의미 검사 (semantic.doc_check)<br/>다른 Target을 가리키면 질문 · 일치하면 근거 강함"]
-        U5["⑤ AI Assistant search_documents 도구"]
+        U1["① AI 매핑 요청에 함께 보냄<br/>→ LLM이 인용한 조각(evidence_ids)만 규칙 근거로 저장"]
+        U2["② 단위 확인 (rules.assess)<br/>metadata 단위 vs 실제 값"]
+        U3["③ AI Assistant search_documents 도구"]
+        U4["④ 로컬 매핑 (평가 기준선 전용)"]
     end
 
     DOCS --> U1
-    KB --> U2 & U3 & U4 & U5
+    KB --> U2 & U3 & U4
 
-    TAXNOTE["참고: Taxonomy는 RAG가 아님<br/>(knowledge.Taxonomy 정확한 사전 조회)"]
+    TAXNOTE["참고: Taxonomy는 RAG가 아님<br/>(업로드한 Taxonomy CSV를 정확히 사전 조회)"]
 ```

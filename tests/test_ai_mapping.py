@@ -5,6 +5,8 @@ import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
 
+from fastapi import HTTPException
+
 from backend.main import AnalysisInput, analyze
 
 
@@ -17,7 +19,7 @@ def proposal(target, sources, transform="passthrough", **extra):
               "remove_suffixes": None, "remove_parenthetical": None, "lookup_pairs": None}
     params.update(extra.pop("params", {}))
     item = {"target": target, "sources": sources, "transform": transform, "params": params, "source_unit": None,
-            "target_unit": None, "reason": "정의가 국가 코드를 지정합니다.", "evidence_ids": [],
+            "target_unit": None, "reason": "정의가 국가 코드를 지정합니다.", "evidence_ids": [], "confidence": "high", "confidence_reason": "이름·값·metadata가 일치합니다.",
             "needs_confirmation": False, "question": None, "answer_options": []}
     item.update(extra)
     return item
@@ -37,10 +39,10 @@ class MappingFlowTest(unittest.TestCase):
             self.assertEqual(openai_settings()[0], "file-test")
 
     @patch.dict("os.environ", {"OPENAI_API_KEY": ""})
-    def test_local_description_before_name(self):
-        result = analyze(self.request)
-        self.assertEqual(result["mapping"][0]["candidates"], ["country_code"])
-        self.assertIn("로컬", result["method"])
+    def test_no_api_key_is_reported(self):
+        with self.assertRaises(HTTPException) as error:
+            analyze(self.request)
+        self.assertIn("OpenAI API에 연결할 수 없습니다", error.exception.detail)
 
     def run_model(self, names):
         body = {"choices": [{"message": ai_message([proposal("city", names)])}]}
@@ -57,15 +59,17 @@ class MappingFlowTest(unittest.TestCase):
     def test_model_candidate(self):
         self.assertTrue(self.run_model(["country_code"])["method"].startswith("OpenAI"))
 
-    def test_unknown_column_uses_local(self):
-        result = self.run_model(["unknown"])
-        self.assertIn("AI 응답 검증 실패", result["method"])
-        self.assertEqual(result["mapping"][0]["candidates"], ["country_code"])
+    def test_unknown_column_is_reported(self):
+        with self.assertRaises(HTTPException) as error:
+            self.run_model(["unknown"])
+        self.assertIn("AI 응답 검증 실패", error.exception.detail)
 
     def test_quota_error_is_reported(self):
         error = HTTPError("u", 429, "x", {}, io.BytesIO(b'{"error": {"code": "insufficient_quota"}}'))
-        with patch.dict("os.environ", {"OPENAI_API_KEY": "test"}), patch("backend.llm.urlopen", side_effect=error):
-            self.assertIn("insufficient_quota", analyze(self.request)["method"])
+        with patch.dict("os.environ", {"OPENAI_API_KEY": "test"}), patch("backend.llm.urlopen", side_effect=error), \
+                self.assertRaises(HTTPException) as raised:
+            analyze(self.request)
+        self.assertIn("insufficient_quota", raised.exception.detail)
 
 
 if __name__ == "__main__":

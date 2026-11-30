@@ -994,41 +994,36 @@ function mappingStartCard() {
     h('p', {class: 'lead-s'}, 'Target Schema의 Target column마다 어떤 Source column을 어떻게 바꿔 넣을지 규칙 초안을 만듭니다. ',
       '단위나 의미가 불확실하면 확인 질문을 함께 만듭니다. 만든 규칙은 승인하기 전까지 실행되지 않습니다.'),
     h('div', {class: 'send-box'},
-      h('div', {}, h('b', {}, usesAI ? `OpenAI(${session.model})로 보내는 것` : 'AI 미연결 · 외부로 보내지 않습니다'),
+      h('div', {}, h('b', {}, usesAI ? `OpenAI(${session.model})로 보내는 것` : '⚠ OpenAI API 연결 안 됨'),
         usesAI ? h('ul', {},
           h('li', {}, 'Target 정의: Target Schema 컬럼의 설명·타입·범위·예시'),
           h('li', {}, '컬럼 프로파일: Source column별 타입·빈칸 비율·고유값 수·최솟값/최댓값'),
           h('li', {}, '값 예시: 컬럼당 최대 5개 (값 하나는 160자까지)'),
           h('li', {}, 'Taxonomy 컬럼: 표준값과 바로 일치하지 않는 Source 값 (빈도순 최대 300개)'),
-          h('li', {}, '관련 Source file metadata 일부 (업로드했거나 Target Schema가 Games base인 경우)'))
-          : h('p', {}, '이름·설명 비교로 규칙을 만드는 로컬 매핑으로 진행합니다. .env에 OPENAI_API_KEY를 넣으면 AI 매핑을 쓸 수 있습니다.')),
+          h('li', {}, '관련 Source file metadata 일부 (업로드한 경우)'))
+          : h('p', {}, 'OpenAI API 키가 설정되지 않아 매핑을 시작할 수 없습니다. 서버의 .env에 OPENAI_API_KEY를 넣은 뒤 새로고침하세요.')),
       usesAI ? h('div', {class: 'not-sent'}, h('b', {}, '보내지 않는 것'), h('ul', {}, h('li', {}, '파일 전체'), h('li', {}, '행 단위 데이터'))) : null),
-    h('div', {class: 'row end'}, h('button', {onclick: e => act(e.target, () => api(base() + '/mapping', {}), null,
-      usesAI ? 'AI가 매핑 규칙을 만들고 있어요. 파일 수에 따라 1~2분 걸릴 수 있습니다.' : '매핑 규칙을 만들고 있어요.')}, '매핑 시작')))
+    h('div', {class: 'row end'}, h('button', {disabled: !usesAI, onclick: e => act(e.target, () => api(base() + '/mapping', {}), null,
+      'AI가 매핑 규칙을 만들고 있어요. 파일 수에 따라 1~2분 걸릴 수 있습니다.')
+      .then(() => { const warnings = session.mapping?.warnings || []; if (warnings.length) status('⚠ ' + warnings.join(' '), true) })}, '매핑 시작')))
 }
 let draftMapping = null
 
-// 근거 강도: 이 규칙을 얼마나 믿을 수 있는지 (backend/semantic.py의 strength_of)
-const STRENGTH_HELP = {
-  strong: ['ok', '사용자가 직접 답하거나 수정해 확정했거나, Source file metadata의 설명이 Target column description과 일치합니다.'],
-  medium: ['', 'AI가 Target column description과 Source 값 예시로 뜻을 판단했고, Source 값의 80% 이상이 Target column 형식에 맞습니다.'],
-  weak: ['warn', 'Source column과 Target column의 이름(또는 Target column description 속 단어)만 맞춰 본 결과입니다. Source 값의 뜻이 Target column과 같은지는 아직 확인되지 않았으니, 미리보기로 값을 보고 승인하세요.']}
+// AI 확신도: LLM이 매칭마다 직접 매긴 값 (사용자 승인과는 별개)
+const CONFIDENCE = {high: ['높음', 'ok'], medium: ['보통', ''], low: ['낮음', 'warn']}
 function ruleDetails(rule, definition) {
-  const evidenceLabels = {document: 'Source file metadata', sample: 'Source 값 예시', user_answer: '사용자 확인',
-    ai: 'AI 판단', system: '시스템 검사'}
-  const evidence = rule.evidence.filter(item => item.kind !== 'schema' && item.text !== rule.reason)
-  const [tone, help] = STRENGTH_HELP[rule.strength] || ['', '']
-  const section = (label, ...body) => h('li', {}, h('span', {class: 'lbl'}, label), ...body)   // 항목마다 글머리 기호
+  const docs = rule.evidence.filter(item => item.kind === 'document')   // 근거 = LLM이 인용한 Source file metadata
+  const [label, tone] = CONFIDENCE[rule.confidence] || ['없음', 'UNMAPPED']
+  const section = (title, ...body) => h('li', {}, h('span', {class: 'lbl'}, title), ...body)
   // 그 자리에서 펼치기만 한다. (화면 스크롤·포커스 이동 없음)
   return h('details', {class: 'rule-details'}, h('summary', {}, '설명·근거'),
     h('div', {class: 'why'}, h('ul', {class: 'why-list'},
       definition.description ? section('Target column description', definition.description) : null,
       rule.reason ? section('매칭 이유', rule.reason) : null,
-      rule.sources.length ? section('근거 강도', h('div', {class: 'strength'},
-        h('span', {class: 'pill ' + tone}, STRENGTH[rule.strength]), h('small', {}, help))) : null,
-      evidence.length ? section('추가 근거', h('ul', {}, evidence.map(item =>
-        h('li', {}, h('b', {}, evidenceLabels[item.kind] || '참고 자료'), ' · ', item.text,
-          item.kind === 'document' ? h('small', {}, item.ref) : null)))) : null,
+      rule.sources.length || rule.candidates.length ? section('AI 확신도', h('div', {class: 'strength'},
+        h('span', {class: 'pill ' + tone}, label), rule.confidence_reason ? h('small', {}, rule.confidence_reason) : null)) : null,
+      section('근거', docs.length ? h('ul', {}, docs.map(item => h('li', {}, item.text, h('small', {}, item.ref))))
+        : h('small', {class: 'muted'}, ' AI가 인용한 Source file metadata 없음')),
       rule.history.length ? h('li', {}, h('details', {}, h('summary', {}, `변경 이력 ${rule.history.length}건`),
         h('ul', {}, rule.history.map(item => h('li', {}, item.note))))) : null)))
 }
@@ -1079,10 +1074,10 @@ function renderRules() {
       ...Object.entries(counts).map(([s, n]) => h('span', {class: 'pill ' + s}, `${LABELS[s]} ${n}`)),
       unusedCount ? h('span', {class: 'pill UNMAPPED'}, `미연결 Source ${unusedCount}`) : null,
       ready ? h('button', {class: 'small', onclick: e => approveFromRules(e.target, '/approve-ready',
-        `${ready}개 규칙을 승인했습니다`)}, `근거 충분한 ${ready}개 모두 승인`) : null,
+        `${ready}개 규칙을 승인했습니다`)}, `AI 확신도 높음·보통 ${ready}개 모두 승인`) : null,
       readiness.ready ? h('button', {id: 'next-run', class: 'small', onclick: () => go('run')}, '4번 변환·검증으로 이동') : null),
     readiness.pending ? h('small', {}, `전체 파일에서 승인 또는 확인이 필요한 규칙 ${readiness.pending}개를 처리하면 4번으로 이동할 수 있습니다.`) : null,
-    weak ? h('div', {class: 'banner warn'}, `근거 약함 ${weak}개는 이름·설명 단어만 일치한 규칙입니다. 이름이 같아도 뜻이 다를 수 있으니 미리보기로 값을 확인하고 하나씩 승인하세요.`) : null,
+    weak ? h('div', {class: 'banner warn'}, `AI 확신도가 낮은 규칙 ${weak}개는 '모두 승인'에서 빠집니다. 미리보기로 값을 확인하고 하나씩 승인하세요.`) : null,
     h('small', {}, `읽은 Source column ${file.columns.length}개`),
     ...session.notes.map(n => h('div', {class: 'banner info'}, n))].filter(Boolean))
   const body = $('#rule-body'); body.replaceChildren()
@@ -1126,7 +1121,9 @@ function renderRules() {
       const definition = session.schema.properties[rule.target] || {}
       body.append(h('tr', {id: 'rule-' + rule.id, tabindex: '-1',
         class: highlightedRule === rule.id ? 'rule-row active-rule' : 'rule-row'},
-        h('td', {}, rule.sources.length ? h('b', {class: 'column-name'}, rule.sources.join(' + ')) :
+        h('td', {}, rule.sources.length ? [h('b', {class: 'column-name'}, rule.sources.join(' + ')),
+            rule.origin === 'ai' && rule.candidates.length && rule.candidates.join() !== rule.sources.join()
+              ? h('small', {class: 'muted', style: 'display:block'}, `사용자 변경 · AI 제안: ${rule.candidates.join(', ')}`) : null] :
           [h('small', {}, `Source 후보 ${rule.candidates.length}개`), rule.candidates.map(name => h('small', {class: 'column-name'}, name))]),
         h('td', {class: 'target-column'}, h('b', {class: 'column-name'}, rule.target), ruleDetails(rule, definition)),
         h('td', {}, transformDescription(rule),
@@ -1378,7 +1375,7 @@ function renderAssistant() {
   const questions = rules.filter(r => r.question)
   const selected = rules.find(r => r.id === focusRule)
   // 진행 표시: 사용자가 답해서 질문이 사라진 규칙 = 완료
-  const done = rules.filter(r => !r.question && r.evidence.some(e => e.kind === 'user_answer')).length
+  const done = rules.filter(r => !r.question && (r.answered_kinds || []).length).length
   const total = done + questions.length
   $('#pending-wrap').replaceChildren(total ? h('div', {},
     h('div', {class: 'qhead'}, h('b', {}, questions.length ? `확인 질문 ${questions.length}건 남음` : '모든 확인 질문을 처리했습니다'),

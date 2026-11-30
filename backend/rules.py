@@ -87,7 +87,10 @@ class Rule(BaseModel):
     history: list[dict] = Field(default_factory=list)
     run: dict | None = None      # 마지막 실행 통계 (성공·실패 셀 수 등)
     check: dict | None = None    # 승인 전 값 검사·Source file metadata 대조 결과 (semantic.py)
-    strength: Literal["strong", "medium", "weak"] = "weak"  # 근거 강도. weak는 일괄 승인에서 제외
+    strength: Literal["strong", "medium", "weak"] = "weak"  # 근거 강도 = AI 확신도(high/medium/low). weak는 일괄 승인에서 제외
+    confidence: Literal["high", "medium", "low"] | None = None   # LLM이 직접 매긴 확신도 (로컬 규칙은 None)
+    confidence_reason: str = ""                                 # LLM이 쓴 확신도 이유
+    answered_kinds: list[str] = Field(default_factory=list)     # 사용자가 이미 답한 질문 종류 (같은 질문을 다시 묻지 않기 위함)
 
 
 def now() -> str:
@@ -185,7 +188,7 @@ def assess(rule: Rule, definition: dict, profile: dict, kb: KnowledgeBase | None
 
     AI가 만든 규칙이든 로컬 규칙이든 같은 정책을 거친다. 이미 같은 종류의 질문에 답했다면 다시 묻지 않는다.
     """
-    answered = {e.ref.split(":")[0] for e in rule.evidence if e.kind == "user_answer"}
+    answered = set(rule.answered_kinds)
     if rule.question and rule.question.kind not in answered and rule.status == "NEEDS_CONFIRMATION":
         return rule  # AI가 이미 질문을 만들었다
 
@@ -236,8 +239,6 @@ def assess(rule: Rule, definition: dict, profile: dict, kb: KnowledgeBase | None
                 return rule
             # 정의서와 데이터가 일치 → 정의서 근거로 자동 제안
             rule.transform, rule.params.factor, rule.source_unit = "scale", doc_factor, doc_unit
-            rule.evidence.append(Evidence(kind="document", ref=doc.id if doc else "rule",
-                                          text=f"{source} 단위 '{doc_unit}' → ×{doc_factor:g}"))
             return rule
         vague = (doc_unit or "").strip().casefold() in VAGUE_UNITS
         factor = rule.params.factor if rule.transform == "scale" else None

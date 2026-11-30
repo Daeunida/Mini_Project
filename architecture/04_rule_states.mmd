@@ -11,7 +11,7 @@ stateDiagram-v2
     NEEDS_CONFIRMATION --> UNMAPPED: '매핑하지 않음' 선택
     UNMAPPED --> READY: 직접 수정 (Source 지정)
 
-    READY --> APPROVED: 승인 (근거 약함은 개별 승인만)
+    READY --> APPROVED: 승인 (AI 확신도 낮음은 개별 승인만)
     APPROVED --> READY: 승인 취소 · 규칙 수정
     APPROVED --> FAILED: 실행 중 변환 실패 50% 이상
     FAILED --> APPROVED: 다시 승인

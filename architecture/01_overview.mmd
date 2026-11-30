@@ -15,11 +15,10 @@ flowchart LR
     subgraph Modules["처리 모듈"]
         PROF["profiling.py<br/>CSV 읽기 · 컬럼 프로파일"]
         KNOW["knowledge.py<br/>Taxonomy 조회 · metadata 조각 · BM25"]
-        THEME["themes.py · vectors.py<br/>Games base metadata 벡터 DB"]
         AIM["ai_mapping.py<br/>규칙 초안 · Taxonomy 매칭표"]
-        MAP["mapping.py<br/>로컬 매핑 (AI 실패 시)"]
+        MAP["mapping.py<br/>로컬 매핑 (평가 기준선 전용)"]
         RULE["rules.py<br/>규칙 구조 · 확인 질문"]
-        SEM["semantic.py<br/>값 검사 · metadata 대조 · 근거 강도"]
+        SEM["semantic.py<br/>값 검사 · 근거 강도(= AI 확신도)"]
         ENG["engine.py<br/>허용된 변환 실행"]
         VAL["validation.py<br/>제약·행 보존·결측 검증"]
         AGT["agent.py<br/>AI Assistant (도구 호출)"]
@@ -28,18 +27,13 @@ flowchart LR
 
     subgraph Storage["로컬 저장소"]
         WS["workspace/&lt;세션&gt;/<br/>session.json · sources · references · output"]
-        TH["workspace/themes/<br/>games-base-definitions.json"]
-        DATA["data/ (→ ../project/data)<br/>Games base Target Schema · metadata · Taxonomy"]
     end
 
-    OPENAI[("OpenAI API<br/>Chat · Embeddings")]
+    OPENAI[("OpenAI API<br/>Chat")]
 
     UI -- "HTTP · JSON" --> EP --> WF
     WF --> PROF & KNOW & AIM & RULE & SEM & ENG & VAL & AGT
-    WF --> THEME
-    AIM --> MAP & RULE & SEM & KNOW & THEME
+    AIM --> MAP & RULE & SEM & KNOW
     SEM --> ENG & VAL
-    AIM & AGT & THEME --> LLM --> OPENAI
+    AIM & AGT --> LLM --> OPENAI
     WF <--> WS
-    THEME <--> TH
-    THEME --> DATA

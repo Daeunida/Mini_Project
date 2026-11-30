@@ -18,8 +18,8 @@ import uuid
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path, PurePath
 
-from . import llm, themes
-from .ai_mapping import build_value_table, propose, review_standard_values
+from . import llm
+from .ai_mapping import build_value_table, missing_metadata, propose, review_standard_values
 from .config import MAX_FILE_BYTES, MAX_FILES, WORKSPACE
 from .engine import preview, run_rule
 from .knowledge import Chunk, KnowledgeBase, check_reference, chunk_document, load_taxonomies, taxonomy_spec
@@ -177,17 +177,9 @@ def create(files: list[dict], schema: dict | None, references: list[dict], use_a
 
     # Taxonomy: Target Schema가 이름으로 가리키는 CSV. 그 밖의 JSON·TXT·MD는 Source file metadata로 색인한다. (RAG)
     wanted = {spec["file"] for d in properties.values() if (spec := taxonomy_spec(d))}
-    # Target Schema가 Games base와 같으면 Games base Source file metadata 벡터 DB와 Taxonomy를 자동으로 쓴다. (yejin)
-    definition_theme = False
-    if (themes.schema_dir("games/base") / "target_schema.json").is_file():
-        games_schema, games_refs = themes.load_theme("games/base")
-        if schema == games_schema:
-            definition_theme = True
-            have = {safe_name(r["name"]) for r in references}
-            references = [*references, *[r for r in games_refs if r["name"] not in have]]
-    definition_db = themes.base_game_definitions() if definition_theme else None
-    source_datasets = {name: themes.game_source(definition_db, name, parsed[name][0]) if definition_db
-                       else name.rsplit(".", 1)[0].casefold() for name in names}
+    # 모든 경우 똑같이: 업로드한 파일만 쓴다. (데이터셋별 자동 추가·벡터 DB 없음)
+    # 출처 이름 = Source 파일 이름 (forbes_metadata.json → forbes.csv 를 설명)
+    source_datasets = {name: name.rsplit(".", 1)[0].casefold() for name in names}
     datasets = set(source_datasets.values())
     ref_texts, ref_meta, notes, chunks = {}, [], [], []
     for ref in references:
@@ -206,10 +198,6 @@ def create(files: list[dict], schema: dict | None, references: list[dict], use_a
             ref_meta.append({"name": name, "role": "metadata", "chunks": len(parts)})
         else:
             notes.append(f"{name}: Target Schema가 가리키는 Taxonomy도, Source file metadata(JSON·TXT·MD)도 아니어서 사용하지 않았습니다.")
-    if definition_db:
-        with definition_db.lock:
-            chunks += [Chunk(id=e["id"], text=e["text"], **e["meta"]) for e in definition_db.entries
-                       if e["meta"]["dataset"] in datasets and e["meta"]["doc"] not in ref_texts]
     taxonomies, taxonomy_notes = load_taxonomies(schema, ref_texts)
     notes += [re.sub(r"^(.+?): 분류표 (.+?)를 참고 자료로 올리면 표준 ?값 검증을 할 수 있습니다\.$",
                      r"\1: Taxonomy \2를 올리면 표준값 변환·검증을 할 수 있습니다.", n) for n in taxonomy_notes]
@@ -220,7 +208,7 @@ def create(files: list[dict], schema: dict | None, references: list[dict], use_a
             "rules": {}, "notes": notes, "chat": [], "chunks": [c.model_dump() for c in chunks],
             "source_datasets": source_datasets,
             "proposals": [], "run": None, "finalized": None, "log": [], "answers": [],
-            "options": {"use_ai": use_ai, "definition_db": definition_theme}, "version": "combine"}
+            "options": {"use_ai": use_ai}, "version": "combine"}
     for sub in ("sources", "references", "output"):
         (folder / sub).mkdir(parents=True, exist_ok=True)
     for name, f in zip(names, files):
@@ -258,14 +246,13 @@ def start_mapping(session: Session) -> dict:
         if mapping_done(session):
             raise ValueError("이미 매핑을 실행했습니다.")
         use_ai = session.data["options"].get("use_ai", True)
-        definition_db = themes.base_game_definitions() if session.data["options"].get("definition_db") else None
 
         def analyze(item):
             index, info = item
             rows = session.file_rows(info["name"])
             rules, method, file_notes = propose(index, info["name"], info["profile"], rows, session.schema, session.kb,
                                                 session.taxonomies, use_ai=use_ai, use_rag=True,
-                                                definition_db=definition_db, dataset=session.source_dataset(info["name"]))
+                                                dataset=session.source_dataset(info["name"]))
             return info, rules, method, file_notes
 
         with ThreadPoolExecutor(max_workers=3) as pool:
@@ -276,7 +263,13 @@ def start_mapping(session: Session) -> dict:
             for rule in rules:
                 session.put(rule)
             session.log("analyze", f"{info['name']}: {len(rules)}개 Target 규칙 초안 · {method}")
-        session.data["mapping"] = {"at": now(), "ai": any(f["method"].startswith("OpenAI") for f in session.data["files"])}
+        warnings = []
+        for info in session.data["files"]:
+            missing = missing_metadata(session.kb, session.source_dataset(info["name"]), info["profile"])
+            if missing:
+                warnings.append(f"{info['name']}: Source file metadata에 같은 이름의 설명이 없는 컬럼 {len(missing)}개 ({', '.join(missing)}). 이 컬럼은 설명 없이 매핑했습니다.")
+        session.data["mapping"] = {"at": now(), "ai": any(f["method"].startswith("OpenAI") for f in session.data["files"]),
+                                   "warnings": warnings}
         session.save()
         return session.data["mapping"]
 
@@ -329,8 +322,7 @@ def answer(session: Session, rid: str, option_index: int | None, text: str | Non
                   "at": now(), "kind": question.kind,
                   "before": rule.model_dump()}   # '다시 선택'할 때 이 상태로 되돌린다
         session.data["answers"].append(record)
-        evidence = Evidence(kind="user_answer", ref=f"{question.kind}:answer-{number}",
-                            text=f"Q. {question.text} A. {reply}")
+        evidence = None   # 사용자 답변은 근거가 아니다 → 변경 이력(history)과 answered_kinds에만 남긴다
         columns = session.headers.get(rule.file) or next(f["columns"] for f in session.data["files"]
                                                           if f["name"] == rule.file)
         if option and option.patch is not None:
@@ -345,6 +337,7 @@ def answer(session: Session, rid: str, option_index: int | None, text: str | Non
             patch, explanation = interpret_answer(session, rule, reply)
             updated = apply_patch(rule, patch, columns, by, f"질문 답변(AI 해석): {reply} → {explanation}", evidence)
         updated.question = None
+        updated.answered_kinds = sorted({*updated.answered_kinds, question.kind})
         updated = reassess(session, updated)
         session.put(updated)
         session.invalidate_run()
@@ -422,7 +415,9 @@ def edit(session: Session, rid: str, patch: dict, note: str = "사용자 직접 
         if by == "user":
             # 질문이 걸린 규칙을 직접 고치면 그 수정이 곧 질문에 대한 답이다. (같은 질문을 다시 묻지 않는다)
             kind = rule.question.kind if rule.question else "edit"
-            evidence = Evidence(kind="user_answer", ref=f"{kind}:edit-v{rule.version + 1}", text=note)
+            evidence = None
+            if rule.question:
+                rule.answered_kinds = sorted({*rule.answered_kinds, kind})   # 질문이 걸린 규칙을 고치면 그 질문에 답한 것으로 본다
         updated = apply_patch(rule, patch, columns, by, note, evidence)
         updated.question = None
         updated = reassess(session, updated)

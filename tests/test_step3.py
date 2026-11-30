@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from backend import themes, workflow
-from backend.vectors import LOCAL, VectorStore
+import pathlib
 from tests.test_ai_mapping import proposal
 
 SCHEMA = {"required": ["id"], "properties": {
@@ -24,8 +24,8 @@ class SemanticTest(unittest.TestCase):
         self.enterContext(patch("backend.themes.WORKSPACE", self.tmp))   # Games base metadata 벡터 DB를 임시 폴더에
         themes._stores.clear()
 
-    def create(self, csv_text, refs=(), schema=SCHEMA, name="a.csv"):
-        session = workflow.create([{"name": name, "text": csv_text}], schema, list(refs),
+    def create(self, csv_text, refs=(), schema=SCHEMA, name="a.csv", ai=False):
+        session = workflow.create([{"name": name, "text": csv_text}], schema, list(refs), use_ai=ai,
                                   folder=self.tmp / f"s{len(list(self.tmp.iterdir()))}")
         workflow.start_mapping(session)   # 통합 버전: 규칙은 STEP 03의 '매핑 시작'에서 만든다
         return session
@@ -142,65 +142,39 @@ class SemanticTest(unittest.TestCase):
         self.assertEqual(summary["required_missing"], 1)
         self.assertFalse(summary["fully_verified"])
 
-
-    def test_definition_points_to_other_target(self):
-        meta = {"variableMeasured": [{"name": "id", "description": "Company name as listed by Forbes"}]}
-        s = self.create("id,name\nAcme,Acme\nBeta,Beta\n", [{"name": "a_metadata.json", "text": json.dumps(meta)}])
-        rule = next(r for r in s.rules() if r.target == "id")
-        self.assertEqual(rule.question.kind, "meaning")
-        self.assertIn("'name'", rule.question.text)
-
-
-    def test_games_base_indexes_source_definitions_and_cites_them(self):
+    def test_uploaded_metadata_is_sent_to_llm_and_cited(self):
+        base = pathlib.Path(themes.schema_dir("games/base"))
+        schema = json.loads((base / "target_schema.json").read_text())
+        meta = {"name": "metacritic_metadata.json", "text": (base.parent / "data" / "metacritic_metadata.json").read_text()}
         csv_text = "mc_id,game_title,press_rating,player_rating\n1,Halo,90,8.5\n2,Zelda,96,9.2\n"
         reference = "metacritic_metadata.json#press_rating"
 
         def suggest_rules(instructions, payload, response_model):
-            document_ids = {item["id"] for item in payload["documents"]}
-            self.assertIn(reference, document_ids)
-            self.assertFalse(any(doc.startswith(("sales_metadata.json", "dbpedia_metadata.json"))
-                                 for doc in document_ids))
+            self.assertIn(reference, {item["id"] for item in payload["documents"]})   # 업로드한 metadata를 LLM에 보낸다
             return response_model.model_validate({"rules": [
                 proposal(target, ["press_rating"], "cast", evidence_ids=[reference])
                 if target == "criticScore" else proposal(target, [])
-                for target in payload["targets"]
-            ]})
+                for target in payload["targets"]]})
 
-        with (patch("backend.llm.available", return_value=True),
-              patch("backend.vectors.current_embedder", return_value=LOCAL),
-              patch("backend.llm.structured", side_effect=suggest_rules)):
-            schema = json.loads((themes.schema_dir("games/base") / "target_schema.json").read_text())
-            session = self.create(csv_text, schema=schema, name="metacritic.csv")
-        db = VectorStore(self.tmp / "themes" / "games-base-definitions.json")
-        self.assertEqual({entry["meta"]["doc"] for entry in db.entries}, {
-            "dbpedia_metadata.json", "metacritic_metadata.json", "sales_metadata.json",
-        })
-        self.assertTrue(all(entry["vectors"] for entry in db.entries))
-        self.assertIsNone(session.kb.column_doc("metacritic", "press_score"))
-        self.assertIn("벡터 Source file metadata", session.data["files"][0]["method"])
+        with (patch("backend.llm.available", return_value=True), patch("backend.llm.structured", side_effect=suggest_rules)):
+            session = self.create(csv_text, [meta], schema=schema, name="metacritic.csv", ai=True)
+        self.assertFalse((self.tmp / "themes").exists())                        # 벡터 DB를 만들지 않는다
         rule = next(rule for rule in session.rules() if rule.target == "criticScore")
         self.assertEqual(rule.sources, ["press_rating"])
-        self.assertIn(reference, {item.ref for item in rule.evidence})
+        self.assertEqual([e.ref for e in rule.evidence], [reference])           # LLM이 인용한 조각만 근거
 
-
-    def test_uploaded_games_schema_connects_renamed_sales_to_its_definitions(self):
+    def test_games_schema_is_treated_like_any_other_upload(self):
         schema = json.loads((themes.schema_dir("games/base") / "target_schema.json").read_text())
-        csv_text = ("rec_id,prod_title,launch_dt,studio,dist,hw,genre,press_score,SCORE,age_classification,units_sold_mm\n"
-                    "1,Halo,2001-11-15,Bungie,Microsoft,Xbox,Action,97,8.0,M,1\n")
-        session = self.create(csv_text, schema=schema, name="sales_score_conflict.csv")
-        self.assertEqual(session.schema, schema)
-        self.assertEqual(session.source_dataset("sales_score_conflict.csv"), "sales")
-        self.assertIn("platform", session.taxonomies)
-        publisher = next(rule for rule in session.rules() if rule.target == "publisher")
-        self.assertEqual(publisher.sources, ["dist"])
-        self.assertIn("sales_metadata.json#dist", {item.ref for item in publisher.evidence})
-
+        session = self.create("rec_id,hw\n1,Wii\n", schema=schema, name="sales.csv")
+        self.assertEqual(session.data["chunks"], [])           # metadata를 올리지 않으면 검색할 것도 없다
+        self.assertEqual(session.taxonomies, {})                 # Taxonomy도 자동으로 붙지 않는다
 
     def test_sales_metadata_distinguishes_scores_and_maps_abbreviated_headers(self):
         base = themes.schema_dir("games/base")
         schema = json.loads((base / "target_schema.json").read_text())
         source = (base.parent / "data" / "sales.csv").read_text()
-        session = self.create(source, schema=schema, name="sales.csv")
+        meta = {"name": "sales_metadata.json", "text": (base.parent / "data" / "sales_metadata.json").read_text()}
+        session = self.create(source, [meta], schema=schema, name="sales.csv")   # metadata를 직접 올린 경우
         rules = {rule.target: rule.sources for rule in session.rules()}
         self.assertEqual(len(session.data["files"][0]["columns"]), 11)
         for target, expected in {"id": ["rec_id"], "platform": ["hw"], "criticScore": ["press_score"],

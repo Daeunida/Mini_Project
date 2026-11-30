@@ -358,7 +358,6 @@ Source file metadata(Source CSV의 컬럼별 뜻·단위를 적은 파일, 예: 
 | 층 | 대상 | 저장·검색 |
 | --- | --- | --- |
 | 세션 metadata | 업로드한 Source file metadata (JSON·TXT·MD) | 컬럼·문단 단위 분할 → BM25 키워드 색인 → 출처 필터링 검색 |
-| Games base metadata 벡터 DB | Target Schema가 Games base와 같을 때 3개 출처의 metadata | 임베딩(OpenAI, 실패 시 로컬 벡터) → JSON 벡터 저장소 → 유사도 검색. 컬럼명이 바뀐 파일도 어느 출처인지 찾는다 |
 
 검색한 metadata는 AI 매핑의 근거(evidence), 로컬 매핑의 설명 비교, 단위 확인 질문, metadata 대조(설명이 다른 Target column을 가리키면 질문), AI Assistant 검색 도구에 쓰인다. Target Schema는 검색하지 않고 전체를 직접 전달한다.
 
@@ -606,7 +605,7 @@ https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safet
 | 항목 | 원본 기획서 | daeun 버전 |
 | --- | --- | --- |
 | 목표 스키마 입력 | 테마 선택 또는 파일 업로드 | 파일 업로드만 |
-| RAG | 세션 정의서 검색(BM25) + 테마 지식 벡터 DB | 세션 Source file metadata 검색(BM25) + Games base metadata 벡터 DB (12.2). 테마 지식 없음 |
+| RAG | 세션 정의서 검색(BM25) + 테마 지식 벡터 DB | 업로드한 Source file metadata 검색(BM25)만 (12.2). 벡터 DB·테마 지식 없음 |
 | 참고 자료 | 정의서 JSON·TXT, 분류표 CSV | 분류표 CSV만 (스키마가 가리키는 파일) |
 | 의미 검사 | 값 검사 + 정의서 대조 + 근거 강도 | 값 검사 + 근거 강도 |
 | 근거 강도 '강함' | 사용자 답변, 정의서 일치, 이전 승인 규칙 | 사용자 답변·수정 |
